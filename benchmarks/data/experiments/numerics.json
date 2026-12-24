@@ -1,0 +1,600 @@
+{
+  "teacher": {
+    "python": {
+      "n": 128,
+      "same": 128,
+      "pct": 100,
+      "mean_kl": 0.0,
+      "reference_nll": 0.7172159919320775,
+      "tuned_nll": 0.7172159919320775
+    },
+    "prose": {
+      "n": 128,
+      "same": 128,
+      "pct": 100,
+      "mean_kl": 0.0,
+      "reference_nll": 2.8740899787565053,
+      "tuned_nll": 2.8740899787565053
+    },
+    "json": {
+      "n": 128,
+      "same": 128,
+      "pct": 100,
+      "mean_kl": 0.0,
+      "reference_nll": 0.8384232666627509,
+      "tuned_nll": 0.8384232666627509
+    },
+    "long": {
+      "n": 128,
+      "same": 128,
+      "pct": 100,
+      "mean_kl": 0.0,
+      "reference_nll": 0.8554363712909477,
+      "tuned_nll": 0.8554363712909477
+    },
+    "diff": {
+      "n": 128,
+      "same": 128,
+      "pct": 100,
+      "mean_kl": 0.0,
+      "reference_nll": 0.45754102402754965,
+      "tuned_nll": 0.45754102402754965
+    },
+    "overall": {
+      "n": 640,
+      "same": 640,
+      "pct": 100,
+      "mean_kl": 0.0,
+      "reference_nll": 1.1485413265339663,
+      "tuned_nll": 1.1485413265339663
+    },
+    "settings": {
+      "BAR_PROJECTION": "i8",
+      "BAR_WINDOW": 1,
+      "BAR_PREFILL": 512,
+      "BAR_WIDTH": 16,
+      "BAR_DRAFT_WIDTH": 16,
+      "BAR_TRACE": 0,
+      "BAR_TREE_TEMP": 1.5,
+      "BAR_CACHE_MB": 2048,
+      "BAR_I8_SHORT": "r2",
+      "BAR_I8_LONG": "joint",
+      "BAR_HEAD_SKIP": 1,
+      "BAR_COMPILE_LAYERS": 1,
+      "BAR_BUFFER_AT": 4096,
+      "BAR_BUFFER_STEP": 8192,
+      "BAR_BRANCH_AT": 8192,
+      "BAR_EDIT_TAIL": 2047,
+      "BAR_COPY_MIN": 6,
+      "BAR_I8_DRAFT": 3,
+      "BAR_COPY_GUESS": 1,
+      "BAR_COPY_START": 32,
+      "BAR_BRANCH_PARTS": 192,
+      "BAR_ARCHIVE_AT": 4096,
+      "BAR_LONG_AT": 98304,
+      "BAR_LONG_WIDTH": 8
+    },
+    "mode": "full-reply",
+    "prefixes": {
+      "python": 23,
+      "prose": 18,
+      "json": 26,
+      "long": 3072,
+      "diff": 24
+    }
+  },
+  "teacher-verify": {
+    "python": {
+      "n": 128,
+      "same": 127,
+      "pct": 99.21875,
+      "mean_kl": 0.007435533869073819,
+      "reference_nll": 0.7147035642298825,
+      "tuned_nll": 0.7115172027157796
+    },
+    "prose": {
+      "n": 128,
+      "same": 108,
+      "pct": 84.375,
+      "mean_kl": 0.03985730102232917,
+      "reference_nll": 2.8915860985811963,
+      "tuned_nll": 2.9114352261487015
+    },
+    "json": {
+      "n": 128,
+      "same": 123,
+      "pct": 96.09375,
+      "mean_kl": 0.008170295597488978,
+      "reference_nll": 0.8413619138645593,
+      "tuned_nll": 0.8292550026627002
+    },
+    "long": {
+      "n": 128,
+      "same": 125,
+      "pct": 97.65625,
+      "mean_kl": 0.0029267466008128375,
+      "reference_nll": 0.8501320990749536,
+      "tuned_nll": 0.8513758675307698
+    },
+    "diff": {
+      "n": 128,
+      "same": 125,
+      "pct": 97.65625,
+      "mean_kl": 0.007880878288866138,
+      "reference_nll": 0.4711302915306872,
+      "tuned_nll": 0.4460088153426615
+    },
+    "overall": {
+      "n": 640,
+      "same": 608,
+      "pct": 95.0,
+      "mean_kl": 0.013254151075714189,
+      "reference_nll": 1.1537827934562557,
+      "tuned_nll": 1.1499184228801225
+    },
+    "settings": {
+      "BAR_PROJECTION": "i8",
+      "BAR_WINDOW": 1,
+      "BAR_PREFILL": 512,
+      "BAR_WIDTH": 16,
+      "BAR_DRAFT_WIDTH": 16,
+      "BAR_TRACE": 0,
+      "BAR_TREE_TEMP": 1.5,
+      "BAR_CACHE_MB": 2048,
+      "BAR_I8_SHORT": "r2",
+      "BAR_I8_LONG": "joint",
+      "BAR_HEAD_SKIP": 1,
+      "BAR_COMPILE_LAYERS": 1,
+      "BAR_BUFFER_AT": 4096,
+      "BAR_BUFFER_STEP": 8192,
+      "BAR_BRANCH_AT": 8192,
+      "BAR_EDIT_TAIL": 2047,
+      "BAR_COPY_MIN": 6,
+      "BAR_I8_DRAFT": 3,
+      "BAR_COPY_GUESS": 1,
+      "BAR_COPY_START": 32,
+      "BAR_BRANCH_PARTS": 192,
+      "BAR_ARCHIVE_AT": 4096,
+      "BAR_LONG_AT": 98304,
+      "BAR_LONG_WIDTH": 8
+    },
+    "mode": "verification-width",
+    "prefixes": {
+      "python": 23,
+      "prose": 18,
+      "json": 26,
+      "long": 3072,
+      "diff": 24
+    }
+  },
+  "teacher-deep": {
+    "python": {
+      "n": 128,
+      "same": 126,
+      "pct": 98.4375,
+      "mean_kl": 0.008854110146159378,
+      "reference_nll": 0.6639799983688853,
+      "tuned_nll": 0.6413858568567284
+    },
+    "prose": {
+      "n": 128,
+      "same": 114,
+      "pct": 89.0625,
+      "mean_kl": 0.02501405277613926,
+      "reference_nll": 2.6927149252428473,
+      "tuned_nll": 2.6822265969297363
+    },
+    "overall": {
+      "n": 256,
+      "same": 240,
+      "pct": 93.75,
+      "mean_kl": 0.016934081461149317,
+      "reference_nll": 1.6783474618058662,
+      "tuned_nll": 1.6618062268932323
+    },
+    "settings": {
+      "BAR_PROJECTION": "i8",
+      "BAR_WINDOW": 1,
+      "BAR_PREFILL": 512,
+      "BAR_WIDTH": 16,
+      "BAR_DRAFT_WIDTH": 16,
+      "BAR_TRACE": 0,
+      "BAR_TREE_TEMP": 1.5,
+      "BAR_CACHE_MB": 2048,
+      "BAR_I8_SHORT": "r2",
+      "BAR_I8_LONG": "joint",
+      "BAR_HEAD_SKIP": 1,
+      "BAR_COMPILE_LAYERS": 1,
+      "BAR_BUFFER_AT": 4096,
+      "BAR_BUFFER_STEP": 8192,
+      "BAR_BRANCH_AT": 8192,
+      "BAR_EDIT_TAIL": 2047,
+      "BAR_COPY_MIN": 6,
+      "BAR_I8_DRAFT": 3,
+      "BAR_COPY_GUESS": 1,
+      "BAR_COPY_START": 32,
+      "BAR_BRANCH_PARTS": 192,
+      "BAR_ARCHIVE_AT": 4096,
+      "BAR_LONG_AT": 98304,
+      "BAR_LONG_WIDTH": 8
+    },
+    "mode": "verification-width",
+    "prefixes": {
+      "python": 10280,
+      "prose": 16417
+    }
+  },
+  "gguf-teacher": {
+    "diff": {
+      "n": 128,
+      "same": 128,
+      "pct": 100.0,
+      "mean_kl": 0.00037134512649931637,
+      "reference_nll": 0.45895475974842903,
+      "tuned_nll": 0.45804210288113617
+    },
+    "json": {
+      "n": 128,
+      "same": 128,
+      "pct": 100.0,
+      "mean_kl": 0.00038175944972770686,
+      "reference_nll": 0.8397541068542936,
+      "tuned_nll": 0.8446337630897542
+    },
+    "long": {
+      "n": 128,
+      "same": 127,
+      "pct": 99.21875,
+      "mean_kl": 0.0003980235246680035,
+      "reference_nll": 0.853333783286297,
+      "tuned_nll": 0.8577495238361528
+    },
+    "prose": {
+      "n": 128,
+      "same": 122,
+      "pct": 95.3125,
+      "mean_kl": 0.007197437183426059,
+      "reference_nll": 2.9256728861815438,
+      "tuned_nll": 2.926548850322256
+    },
+    "python": {
+      "n": 128,
+      "same": 128,
+      "pct": 100.0,
+      "mean_kl": 0.00045780399414685946,
+      "reference_nll": 0.7090531432991035,
+      "tuned_nll": 0.7119571604467394
+    },
+    "overall": {
+      "n": 640,
+      "same": 633,
+      "pct": 98.90625,
+      "mean_kl": 0.001761273855693589,
+      "reference_nll": 1.1573537358739334,
+      "tuned_nll": 1.1597862801152077
+    },
+    "settings": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu",
+        "--spec-ngram-simple-size-n",
+        "7",
+        "--spec-ngram-simple-size-m",
+        "127"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_TENSOR_TILE": 1,
+        "GLIMMER_UNIFORM_PROMPT": 1,
+        "GLIMMER_UNIFORM_VERIFY": 2,
+        "GLIMMER_MMA_NSG": 8,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_BRANCH_TEMP": 1.5,
+        "GLIMMER_FA_PROMPT": 1,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_I8_PROMPT": 7,
+        "GLIMMER_I8_GROUP": 1,
+        "GLIMMER_I8_VERIFY": 7,
+        "GLIMMER_I8_HILO": 1,
+        "GLIMMER_I8_SMALL": 7,
+        "GLIMMER_I8_OUTPUT": 7,
+        "GLIMMER_BRANCH_PREFIX": 1,
+        "GLIMMER_TREE_ROWS": 8,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_COPY_PROMPT": 1
+      },
+      "spec": "ngram-simple,draft-dflash"
+    },
+    "width": 128,
+    "history": false,
+    "deep": false,
+    "prefixes": {
+      "python": 23,
+      "prose": 18,
+      "json": 26,
+      "long": 3072,
+      "diff": 24
+    }
+  },
+  "gguf-verify": {
+    "diff": {
+      "n": 128,
+      "same": 128,
+      "pct": 100.0,
+      "mean_kl": 7.128973042512124e-05,
+      "reference_nll": 0.4589297309014375,
+      "tuned_nll": 0.45889933074387423
+    },
+    "json": {
+      "n": 128,
+      "same": 128,
+      "pct": 100.0,
+      "mean_kl": 4.633353621408827e-05,
+      "reference_nll": 0.8398480710204962,
+      "tuned_nll": 0.8410866350668701
+    },
+    "long": {
+      "n": 128,
+      "same": 127,
+      "pct": 99.21875,
+      "mean_kl": 0.0002965539763017724,
+      "reference_nll": 0.8533693289521179,
+      "tuned_nll": 0.8572026151330412
+    },
+    "prose": {
+      "n": 128,
+      "same": 126,
+      "pct": 98.4375,
+      "mean_kl": 0.004218600099712382,
+      "reference_nll": 2.9255419725054,
+      "tuned_nll": 2.921213939895625
+    },
+    "python": {
+      "n": 128,
+      "same": 128,
+      "pct": 100.0,
+      "mean_kl": 2.9170716966774274e-05,
+      "reference_nll": 0.7090074615041411,
+      "tuned_nll": 0.7085012588301226
+    },
+    "overall": {
+      "n": 640,
+      "same": 637,
+      "pct": 99.53125,
+      "mean_kl": 0.0009323896119240277,
+      "reference_nll": 1.1573393129767187,
+      "tuned_nll": 1.1573807559339067
+    },
+    "settings": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu",
+        "--spec-ngram-simple-size-n",
+        "7",
+        "--spec-ngram-simple-size-m",
+        "127"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_TENSOR_TILE": 1,
+        "GLIMMER_UNIFORM_PROMPT": 1,
+        "GLIMMER_UNIFORM_VERIFY": 2,
+        "GLIMMER_MMA_NSG": 8,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_BRANCH_TEMP": 1.5,
+        "GLIMMER_FA_PROMPT": 1,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_I8_PROMPT": 7,
+        "GLIMMER_I8_GROUP": 1,
+        "GLIMMER_I8_VERIFY": 7,
+        "GLIMMER_I8_HILO": 1,
+        "GLIMMER_I8_SMALL": 7,
+        "GLIMMER_I8_OUTPUT": 7,
+        "GLIMMER_BRANCH_PREFIX": 1,
+        "GLIMMER_TREE_ROWS": 8,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_COPY_PROMPT": 1
+      },
+      "spec": "ngram-simple,draft-dflash"
+    },
+    "width": 8,
+    "history": false,
+    "deep": false,
+    "prefixes": {
+      "python": 23,
+      "prose": 18,
+      "json": 26,
+      "long": 3072,
+      "diff": 24
+    }
+  },
+  "gguf-history": {
+    "diff": {
+      "n": 128,
+      "same": 128,
+      "pct": 100.0,
+      "mean_kl": 0.00011605496176109697,
+      "reference_nll": 0.4635926016149993,
+      "tuned_nll": 0.46124453478473365
+    },
+    "json": {
+      "n": 128,
+      "same": 128,
+      "pct": 100.0,
+      "mean_kl": 0.0001515573032011213,
+      "reference_nll": 0.7407806942714638,
+      "tuned_nll": 0.7393176089598776
+    },
+    "long": {
+      "n": 128,
+      "same": 126,
+      "pct": 98.4375,
+      "mean_kl": 0.00026411205916024766,
+      "reference_nll": 0.871772741314106,
+      "tuned_nll": 0.8678953378885328
+    },
+    "prose": {
+      "n": 128,
+      "same": 128,
+      "pct": 100.0,
+      "mean_kl": 0.00011785534205641783,
+      "reference_nll": 2.7103879298764224,
+      "tuned_nll": 2.709390938541584
+    },
+    "python": {
+      "n": 128,
+      "same": 128,
+      "pct": 100.0,
+      "mean_kl": 3.926379142933871e-05,
+      "reference_nll": 0.6490154063158092,
+      "tuned_nll": 0.6489572878202678
+    },
+    "overall": {
+      "n": 640,
+      "same": 638,
+      "pct": 99.6875,
+      "mean_kl": 0.0001377686915216445,
+      "reference_nll": 1.0871098746785601,
+      "tuned_nll": 1.0853611415989992
+    },
+    "settings": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu",
+        "--spec-ngram-simple-size-n",
+        "7",
+        "--spec-ngram-simple-size-m",
+        "127"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_TENSOR_TILE": 1,
+        "GLIMMER_UNIFORM_PROMPT": 1,
+        "GLIMMER_UNIFORM_VERIFY": 2,
+        "GLIMMER_MMA_NSG": 8,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_BRANCH_TEMP": 1.5,
+        "GLIMMER_FA_PROMPT": 1,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_I8_PROMPT": 7,
+        "GLIMMER_I8_GROUP": 1,
+        "GLIMMER_I8_VERIFY": 7,
+        "GLIMMER_I8_HILO": 1,
+        "GLIMMER_I8_SMALL": 7,
+        "GLIMMER_I8_OUTPUT": 7,
+        "GLIMMER_BRANCH_PREFIX": 1,
+        "GLIMMER_TREE_ROWS": 8,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_COPY_PROMPT": 1
+      },
+      "spec": "ngram-simple,draft-dflash"
+    },
+    "width": 8,
+    "history": true,
+    "deep": false,
+    "prefixes": {
+      "python": 590,
+      "prose": 1133,
+      "json": 2152,
+      "long": 6399,
+      "diff": 4313
+    }
+  },
+  "gguf-deep": {
+    "prose": {
+      "n": 128,
+      "same": 128,
+      "pct": 100.0,
+      "mean_kl": 0.00012513420777652477,
+      "reference_nll": 2.69786035346974,
+      "tuned_nll": 2.697339578267426
+    },
+    "python": {
+      "n": 128,
+      "same": 128,
+      "pct": 100.0,
+      "mean_kl": 4.227663125017731e-05,
+      "reference_nll": 0.6501807485074987,
+      "tuned_nll": 0.6488422044374647
+    },
+    "overall": {
+      "n": 256,
+      "same": 256,
+      "pct": 100.0,
+      "mean_kl": 8.370541951335105e-05,
+      "reference_nll": 1.6740205509886192,
+      "tuned_nll": 1.6730908913524454
+    },
+    "settings": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu",
+        "--spec-ngram-simple-size-n",
+        "7",
+        "--spec-ngram-simple-size-m",
+        "127"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_TENSOR_TILE": 1,
+        "GLIMMER_UNIFORM_PROMPT": 1,
+        "GLIMMER_UNIFORM_VERIFY": 2,
+        "GLIMMER_MMA_NSG": 8,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_BRANCH_TEMP": 1.5,
+        "GLIMMER_FA_PROMPT": 1,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_I8_PROMPT": 7,
+        "GLIMMER_I8_GROUP": 1,
+        "GLIMMER_I8_VERIFY": 7,
+        "GLIMMER_I8_HILO": 1,
+        "GLIMMER_I8_SMALL": 7,
+        "GLIMMER_I8_OUTPUT": 7,
+        "GLIMMER_BRANCH_PREFIX": 1,
+        "GLIMMER_TREE_ROWS": 8,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_COPY_PROMPT": 1
+      },
+      "spec": "ngram-simple,draft-dflash"
+    },
+    "width": 8,
+    "history": false,
+    "deep": true,
+    "prefixes": {
+      "python": 10280,
+      "prose": 16417
+    }
+  }
+}

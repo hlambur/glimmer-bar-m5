@@ -1,0 +1,316 @@
+{
+  "run": "blab",
+  "retrieval": {
+    "258048": true
+  },
+  "depths": {
+    "16384": {
+      "cached": 0,
+      "additional_s": 20.805446374986786,
+      "peak_gib": 16.695177614688873,
+      "policies": {
+        "chain8": {
+          "after_first_tps": 54.06905756761866,
+          "tokens_per_round": 4.233333333333333,
+          "round_ms": 78.29493473303349,
+          "elapsed": 4.938278416986577,
+          "outputs": {
+            "follow": "2a32d5c2f7753d9e",
+            "code": "8aebe16c4321df08"
+          }
+        },
+        "tree16-nax-copy": {
+          "after_first_tps": 59.705269287214065,
+          "tokens_per_round": 5.644444444444445,
+          "round_ms": 94.53846388819834,
+          "elapsed": 4.485997540992685,
+          "outputs": {
+            "follow": "3b549590c56284f6",
+            "code": "880d285b4a9d37c2"
+          }
+        },
+        "tree16": {
+          "after_first_tps": 64.29687199537881,
+          "tokens_per_round": 5.521739130434782,
+          "round_ms": 85.87881430424244,
+          "elapsed": 4.1888712079962716,
+          "outputs": {
+            "follow": "1278d922df8e9297",
+            "code": "6dc55fb30846f1f7"
+          }
+        },
+        "tree24-nax": {
+          "after_first_tps": 56.34137051139866,
+          "tokens_per_round": 5.291666666666667,
+          "round_ms": 93.9215112915311,
+          "elapsed": 4.745657749997918,
+          "outputs": {
+            "follow": "0195436d383d3873",
+            "code": "196169980a345472"
+          }
+        },
+        "tree8-nax": {
+          "after_first_tps": 64.54605623650517,
+          "tokens_per_round": 5.521739130434782,
+          "round_ms": 85.54727356544312,
+          "elapsed": 4.172635249997256,
+          "outputs": {
+            "follow": "1278d922df8e9297",
+            "code": "4df159409ff630e1"
+          }
+        },
+        "tree12-nax": {
+          "after_first_tps": 64.50282066025038,
+          "tokens_per_round": 5.183673469387755,
+          "round_ms": 80.36351614282466,
+          "elapsed": 4.177648207987659,
+          "outputs": {
+            "follow": "0195436d383d3873",
+            "code": "eade967bc5799fa1"
+          }
+        },
+        "tree16-nax": {
+          "after_first_tps": 68.73626340124915,
+          "tokens_per_round": 5.644444444444445,
+          "round_ms": 82.11741757760238,
+          "elapsed": 3.9345877500018105,
+          "outputs": {
+            "follow": "3b549590c56284f6",
+            "code": "880d285b4a9d37c2"
+          }
+        }
+      }
+    },
+    "65536": {
+      "cached": 16384,
+      "additional_s": 77.41901308301021,
+      "peak_gib": 17.631302673369646,
+      "policies": {
+        "tree16-nax": {
+          "after_first_tps": 62.33690759868654,
+          "tokens_per_round": 5.521739130434782,
+          "round_ms": 88.57897100033766,
+          "elapsed": 4.453532874002121,
+          "outputs": {
+            "follow": "2a4d42871e17bc83",
+            "code": "4e0f96f4040dc007"
+          }
+        },
+        "tree16-nax-copy": {
+          "after_first_tps": 52.84204241875986,
+          "tokens_per_round": 5.521739130434782,
+          "round_ms": 104.49518750006658,
+          "elapsed": 5.1551914580049925,
+          "outputs": {
+            "follow": "2a4d42871e17bc83",
+            "code": "4e0f96f4040dc007"
+          }
+        },
+        "tree12-nax": {
+          "after_first_tps": 58.884314374581216,
+          "tokens_per_round": 5.404255319148936,
+          "round_ms": 91.77750266006,
+          "elapsed": 4.6879719990247395,
+          "outputs": {
+            "follow": "159a285638487631",
+            "code": "a4d8c5349dfaaa42"
+          }
+        },
+        "tree24-nax": {
+          "after_first_tps": 49.54761869316072,
+          "tokens_per_round": 5.404255319148936,
+          "round_ms": 109.07194859588499,
+          "elapsed": 5.494924542028457,
+          "outputs": {
+            "follow": "84ee9b1893b81108",
+            "code": "f74bfbdb967012c0"
+          }
+        },
+        "chain8": {
+          "after_first_tps": 56.1208609137585,
+          "tokens_per_round": 4.456140350877193,
+          "round_ms": 79.40256578966223,
+          "elapsed": 4.898553375998745,
+          "outputs": {
+            "follow": "f7c90f480e875973",
+            "code": "2c1ad916e1ed6883"
+          }
+        },
+        "tree16": {
+          "after_first_tps": 47.55993800786762,
+          "tokens_per_round": 5.7727272727272725,
+          "round_ms": 121.37793938613454,
+          "elapsed": 5.709429165988695,
+          "outputs": {
+            "follow": "c92f26d4b713a941",
+            "code": "3b306c5ca20bf136"
+          }
+        },
+        "tree8-nax": {
+          "after_first_tps": 60.528410035976435,
+          "tokens_per_round": 4.884615384615385,
+          "round_ms": 80.69954888476506,
+          "elapsed": 4.5694344580115285,
+          "outputs": {
+            "follow": "84ee9b1893b81108",
+            "code": "196169980a345472"
+          }
+        }
+      }
+    },
+    "131072": {
+      "cached": 65536,
+      "additional_s": 134.6183529580012,
+      "peak_gib": 19.05317782610655,
+      "policies": {
+        "tree8-nax": {
+          "after_first_tps": 59.18000742282367,
+          "tokens_per_round": 4.980392156862745,
+          "round_ms": 84.15666664722283,
+          "elapsed": 4.857884041994112,
+          "outputs": {
+            "follow": "3aedec68e3826f4c",
+            "code": "975fd6a51dbaef2e"
+          }
+        },
+        "tree24-nax": {
+          "after_first_tps": 47.40759285041934,
+          "tokens_per_round": 6.35,
+          "round_ms": 133.94478854970657,
+          "elapsed": 5.917459666990908,
+          "outputs": {
+            "follow": "e0f609b6697b753d",
+            "code": "17674d11ac4ee93f"
+          }
+        },
+        "tree16-nax": {
+          "after_first_tps": 51.56658410587363,
+          "tokens_per_round": 5.404255319148936,
+          "round_ms": 104.80149912690011,
+          "elapsed": 5.481259124993812,
+          "outputs": {
+            "follow": "574d1d59715970c4",
+            "code": "0317b2a28ac65c4a"
+          }
+        },
+        "tree16": {
+          "after_first_tps": 35.13163951115075,
+          "tokens_per_round": 5.906976744186046,
+          "round_ms": 168.13837402354014,
+          "elapsed": 7.785786124994047,
+          "outputs": {
+            "follow": "8c976bee22afe924",
+            "code": "83594366010469ac"
+          }
+        },
+        "tree12-nax": {
+          "after_first_tps": 55.2645443707646,
+          "tokens_per_round": 5.521739130434782,
+          "round_ms": 99.91467754424895,
+          "elapsed": 5.158438875019783,
+          "outputs": {
+            "follow": "79786aac9ac52937",
+            "code": "0317b2a28ac65c4a"
+          }
+        },
+        "tree16-nax-copy": {
+          "after_first_tps": 42.00522556008075,
+          "tokens_per_round": 5.404255319148936,
+          "round_ms": 128.65673846743525,
+          "elapsed": 6.55783816598705,
+          "outputs": {
+            "follow": "574d1d59715970c4",
+            "code": "0317b2a28ac65c4a"
+          }
+        },
+        "chain8": {
+          "after_first_tps": 55.839279024186716,
+          "tokens_per_round": 4.884615384615385,
+          "round_ms": 87.47633332621682,
+          "elapsed": 5.106993041961687,
+          "outputs": {
+            "follow": "7ea59b6abd5d77e9",
+            "code": "c27c256f3544cfd8"
+          }
+        }
+      }
+    },
+    "258048": {
+      "cached": 131072,
+      "additional_s": 364.00826179099386,
+      "peak_gib": 21.550397090613842,
+      "policies": {
+        "tree16": {
+          "after_first_tps": 19.369111682639783,
+          "tokens_per_round": 4.7924528301886795,
+          "round_ms": 247.4276006412868,
+          "elapsed": 13.95924504197319,
+          "outputs": {
+            "follow": "9de72eb0ea884a7a",
+            "code": "8600e5bcd22ab329"
+          }
+        },
+        "tree16-nax-copy": {
+          "after_first_tps": 30.547794568955776,
+          "tokens_per_round": 5.404255319148936,
+          "round_ms": 176.91147251071985,
+          "elapsed": 9.123190458019963,
+          "outputs": {
+            "follow": "0f213fcbb73c6c0d",
+            "code": "fb60cfc1efc3c958"
+          }
+        },
+        "tree16-nax": {
+          "after_first_tps": 46.427492066953185,
+          "tokens_per_round": 5.404255319148936,
+          "round_ms": 116.40205142581142,
+          "elapsed": 6.406261333992006,
+          "outputs": {
+            "follow": "0f213fcbb73c6c0d",
+            "code": "fb60cfc1efc3c958"
+          }
+        },
+        "tree24-nax": {
+          "after_first_tps": 38.007577447183195,
+          "tokens_per_round": 5.521739130434782,
+          "round_ms": 145.27995471713518,
+          "elapsed": 7.610902084008558,
+          "outputs": {
+            "follow": "befe06ead1e1c072",
+            "code": "f267ad1438779a7c"
+          }
+        },
+        "tree8-nax": {
+          "after_first_tps": 48.87367817651505,
+          "tokens_per_round": 4.618181818181818,
+          "round_ms": 94.49220910901204,
+          "elapsed": 6.120348083000863,
+          "outputs": {
+            "follow": "9de72eb0ea884a7a",
+            "code": "7c8af33d727e270b"
+          }
+        },
+        "tree12-nax": {
+          "after_first_tps": 45.17285207584075,
+          "tokens_per_round": 4.7924528301886795,
+          "round_ms": 106.09143788713241,
+          "elapsed": 6.559857583022676,
+          "outputs": {
+            "follow": "9a4e0075b05fb3e7",
+            "code": "41c4726676a9e20f"
+          }
+        },
+        "chain8": {
+          "after_first_tps": 45.20635544399406,
+          "tokens_per_round": 4.163934426229508,
+          "round_ms": 92.10949180338562,
+          "elapsed": 6.551458166039083,
+          "outputs": {
+            "follow": "9de72eb0ea884a7a",
+            "code": "6e6bf69100dbafcd"
+          }
+        }
+      }
+    }
+  }
+}

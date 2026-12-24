@@ -1,0 +1,89 @@
+{
+  "diff": {
+    "n": 128,
+    "same": 128,
+    "pct": 100.0,
+    "mean_kl": 3.8018830867572315e-08,
+    "reference_nll": 0.4589297309014375,
+    "tuned_nll": 0.45891309749115555
+  },
+  "json": {
+    "n": 128,
+    "same": 128,
+    "pct": 100.0,
+    "mean_kl": 3.1897644466451076e-08,
+    "reference_nll": 0.8398480710204962,
+    "tuned_nll": 0.839859641771532
+  },
+  "long": {
+    "n": 128,
+    "same": 128,
+    "pct": 100.0,
+    "mean_kl": 0.00016324883663011364,
+    "reference_nll": 0.8533693289521179,
+    "tuned_nll": 0.8555430255189574
+  },
+  "prose": {
+    "n": 128,
+    "same": 127,
+    "pct": 99.21875,
+    "mean_kl": 4.0939310027374086e-06,
+    "reference_nll": 2.9255419725054,
+    "tuned_nll": 2.9256204421590235
+  },
+  "python": {
+    "n": 128,
+    "same": 128,
+    "pct": 100.0,
+    "mean_kl": 5.2094015997667835e-08,
+    "reference_nll": 0.7090074615041411,
+    "tuned_nll": 0.7089798283709632
+  },
+  "overall": {
+    "n": 640,
+    "same": 639,
+    "pct": 99.84375,
+    "mean_kl": 3.3492955624836543e-05,
+    "reference_nll": 1.1573393129767187,
+    "tuned_nll": 1.1577832070623264
+  },
+  "settings": {
+    "draft": 7,
+    "vision": true,
+    "flags": [
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-kvu"
+    ],
+    "env": {
+      "GLIMMER_ALIGN_CHECKPOINTS": 1,
+      "GLIMMER_TENSOR_TILE": 1,
+      "GLIMMER_UNIFORM_PROMPT": 1,
+      "GLIMMER_UNIFORM_VERIFY": 2,
+      "GLIMMER_MMA_NSG": 8,
+      "GLIMMER_SWA_REUSE": 1,
+      "GLIMMER_SPLIT_K": 128,
+      "GLIMMER_BRANCH_TEMP": 1.5,
+      "GLIMMER_FA_PROMPT": 1,
+      "GLIMMER_I8_PROMPT": 7,
+      "GLIMMER_I8_GROUP": 1,
+      "GLIMMER_BRANCH_TRACE": 1,
+      "GLIMMER_I8_VERIFY": 7,
+      "GLIMMER_I8_HILO": 1
+    }
+  },
+  "width": 8,
+  "history": false,
+  "deep": false,
+  "prefixes": {
+    "python": 23,
+    "prose": 18,
+    "json": 26,
+    "long": 3072,
+    "diff": 24
+  }
+}

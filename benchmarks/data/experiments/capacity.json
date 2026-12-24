@@ -1,0 +1,112 @@
+{
+  "65536": {
+    "seconds": 8.347272187500494,
+    "combined": 70.32316797263778,
+    "read": 827.6720503404756,
+    "identical": true,
+    "trials": [
+      {
+        "label": "capacity-65536-s101",
+        "seconds": 8.327542874991195,
+        "combined": 71.22349176938565,
+        "read": 822.0117274995072,
+        "identical": true
+      },
+      {
+        "label": "capacity-65536-s102",
+        "seconds": 8.367001500009792,
+        "combined": 69.42284417588992,
+        "read": 833.3323731814442,
+        "identical": true
+      }
+    ]
+  },
+  "131072": {
+    "seconds": 8.269436104499619,
+    "combined": 70.98380172922569,
+    "read": 834.7034019379005,
+    "identical": true,
+    "trials": [
+      {
+        "label": "capacity-131072-s101",
+        "seconds": 8.237995290983235,
+        "combined": 71.90212081802666,
+        "read": 835.3283132739818,
+        "identical": true
+      },
+      {
+        "label": "capacity-131072-s102",
+        "seconds": 8.300876918016002,
+        "combined": 70.06548264042473,
+        "read": 834.0784906018191,
+        "identical": true
+      }
+    ]
+  },
+  "262144": {
+    "seconds": 8.275203937519109,
+    "combined": 71.01398427863009,
+    "read": 834.2284762623726,
+    "identical": true,
+    "trials": [
+      {
+        "label": "capacity-262144-s101",
+        "seconds": 8.24869041700731,
+        "combined": 71.94604781542134,
+        "read": 834.4049443798078,
+        "identical": true
+      },
+      {
+        "label": "capacity-262144-s102",
+        "seconds": 8.301717458030907,
+        "combined": 70.08192074183883,
+        "read": 834.0520081449373,
+        "identical": true
+      }
+    ]
+  },
+  "524288": {
+    "seconds": 8.301156479516067,
+    "combined": 70.81865800495987,
+    "read": 830.2215488759742,
+    "identical": true,
+    "trials": [
+      {
+        "label": "capacity-524288-s101",
+        "seconds": 8.24647204298526,
+        "combined": 72.15404548332467,
+        "read": 825.624125152409,
+        "identical": true
+      },
+      {
+        "label": "capacity-524288-s102",
+        "seconds": 8.355840916046873,
+        "combined": 69.48327052659509,
+        "read": 834.8189725995395,
+        "identical": true
+      }
+    ]
+  },
+  "1048576": {
+    "seconds": 8.298084749490954,
+    "combined": 70.70618708507237,
+    "read": 834.6551892349875,
+    "identical": true,
+    "trials": [
+      {
+        "label": "capacity-1048576-s101",
+        "seconds": 8.280765000032261,
+        "combined": 71.42410967139436,
+        "read": 834.5046849460002,
+        "identical": true
+      },
+      {
+        "label": "capacity-1048576-s102",
+        "seconds": 8.315404498949647,
+        "combined": 69.98826449875038,
+        "read": 834.8056935239747,
+        "identical": true
+      }
+    ]
+  }
+}

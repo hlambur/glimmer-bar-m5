@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+repo=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
+if ! command -v uv >/dev/null 2>&1; then
+    echo 'Install uv first. See https://docs.astral.sh/uv/getting-started/installation/' >&2
+    exit 1
+fi
+exec uv run --project "$repo/m5" --frozen --no-dev --python 3.13 python "$repo/benchmarks/run.py" "$@"

@@ -1,0 +1,45 @@
+{
+  "original_commit": "a3a2deb25f20ee5fbee0c46a3b61dabf98f0e0dd",
+  "model": {
+    "INT4": "a40eef960bfbb0afd41ced4ba1fc168f46d968bf",
+    "INT4-assistant": "1966a87abdb368b106ae19d1382667ecf6d0b928"
+  },
+  "packages": {
+    "mlx": "0.33.0",
+    "mlx-metal": "0.33.0",
+    "tokenizers": "1.0.0"
+  },
+  "python": "3.13.18",
+  "bench_sha256": "067d4b03f7b6e52f236c5a9ab12f86f2f76d7bd172401b9f6bcfea3af54400c4",
+  "original": {
+    "chat.py": "6bbf8b17ae66d3abf99bd823c86f94a8f6592a6ee87347ef755424d835f48965",
+    "glimmer.py": "8f43abb209c932d0a9c8c39d4e28907e6a614b4973269c11ef6f7f113cbbe74a",
+    "metal.py": "ee8f1bffa729f33aaa5b8f7c40edb4cff92858bfa8d5749713eeaeb81ed7259e",
+    "serve.py": "8ac6a2a14d9a458a41eee3415d17ac85acbd7af13561d75cae3cc3c65986aa13",
+    "verify.metal": "50084963231bc30733b3022d1850c171315d9c8028d466ea04f81c15302fe9d3"
+  },
+  "tuned": {
+    "branch_metal.py": "338439d3b9cbde7f431f3bbff0548e75e6de9da1bb6b013b9c5dcd80d25a0fd1",
+    "buffer_kv.py": "ce898fb15b8e17fa697a634b75b4b6f957c9dfade9a4af102665bebf7a4fc369",
+    "chat.py": "6bbf8b17ae66d3abf99bd823c86f94a8f6592a6ee87347ef755424d835f48965",
+    "glimmer.py": "2f5181e35b2477973fae84f9d6a0eff217c95e6375e3ef9fb84ae6d19bd14685",
+    "metal.py": "714d449d4018b81c8596671d955cd0a953d88b412886d34bea1c9d3045873065",
+    "projection_joint.py": "e610cb8820873afb85bd97ae6de0e7c1d91d8d092b0a12cf32fd7e8bc165cb48",
+    "projection_metal.py": "498dfe291e684e41e6676e4b505c3c22497399a1c56f1fc604cfea2fccc36efa",
+    "reuse.py": "4e7a4c289f4268c64793a100a3cf7ae1b507a712399d9d66c4de392705e9971f",
+    "rolling_archive.py": "4511e6399f8866396474f144f0734b486a04c7920e1e5d28139927776508768d",
+    "seek.py": "403745ebe30e1d962123d4e8acf04bc9764dd62b29c95760cccef3851c3869ac",
+    "serve.py": "f46a88468053c85d32dc8f9a15126e440a36f3b647c9b404f73d3bd3d0b45f7c",
+    "verify.metal": "50084963231bc30733b3022d1850c171315d9c8028d466ea04f81c15302fe9d3"
+  },
+  "profiles": "52f84ab55329ae1038ed4c01797590e907be6a33677132c5d27c7788f5cc61c7",
+  "context_patch": "d619d4fbabd2400bdb8a7ab257508eb54d10193b85e72d2f73a4232a8187ae29",
+  "llama_commit": "4ad6576f7e67ee72ca812e6619a0333302aafc8f",
+  "llama_patch": "cfdccf4596f80368986e70fee5f539fa06785a6baf8095da2631710099d9039a",
+  "gguf_revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+  "compare_fixture": "a02297fcd47c0932d4b556e226a8d378713121d046bce229abc2a45fcc3d5979",
+  "passages": {
+    "standard": "d7e60d96d8f517f4c20c44b2ba231e26c93ed3022c7e9b6d3db5bc165899af33",
+    "long": "cfce612d26f40d80f053064ef9bc91b4efe5344ad1bc8dd9f286c0d509bbc874"
+  }
+}

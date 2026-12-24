@@ -1,0 +1,60 @@
+"""Estimate savings by matching trials on seed and input, never by best-of-N."""
+import argparse, glob, math, statistics
+from pathlib import Path
+from scores import records,samples,mixed_inputs
+from statistics import median
+
+def series(pattern):
+    """Glob result labels, keeping one complete mixed sequence per seed."""
+    data={}
+    for pattern1 in pattern.split(','):
+        for path in sorted(glob.glob("results/"+pattern1+".jsonl")):
+            rows=records(path)
+            for run in samples(rows):
+                seed=run['seed']
+                if seed in data:raise ValueError(f'Duplicate {seed=} in {pattern}')
+                prompts=mixed_inputs(rows)[seed]
+                if len(prompts)!=4:raise ValueError(f'Missing input in {path}')
+                ids={k:r['ids'] for k,r in prompts.items()}
+                run.update(ids=ids,label=Path(path).stem,cold_cache=prompts['fresh2048']['cached'],
+                           follow_seconds=prompts['follow2048']['elapsed'],code_seconds=prompts['code']['elapsed'],
+                           prose_seconds=prompts['prose']['elapsed'],fresh_seconds=prompts['fresh2048']['elapsed'])
+                data[seed]=run
+    return data
+
+def pairs(a,b,strict=True):
+    if strict and set(a)!=set(b):raise ValueError(f'Missing seeds {set(a)^set(b)}')
+    for seed in sorted(set(a)&set(b)):
+        x,y=a[seed],b[seed]
+        if x['ids']!=y['ids'] or x['cold_cache'] or y['cold_cache'] or not (x['valid'] and y['valid']):
+            if strict:raise ValueError(f'Unmatched input, warm cache or invalid result for {seed=} in {x["label"]}/{y["label"]}')
+            continue
+        yield x,y
+
+def estimate(a,b,strict=True):
+    matched=list(pairs(a,b,strict))
+    if not matched:raise ValueError('No matched runs')
+    diff=[x['seconds']-y['seconds'] for x,y in matched]
+    gains=[100*d/x['seconds'] for d,(x,y) in zip(diff,matched)]
+    vals={'n':len(diff),'wins':sum(d>0 for d in diff),
+          'before_s':median(x['seconds'] for x,y in matched),
+          'after_s':median(y['seconds'] for x,y in matched),
+          'saved_s':median(diff),'saved_pct':median(gains),'min_pct':min(gains),'max_pct':max(gains)}
+    for k in ('prompt','fresh_seconds','follow_seconds','code_seconds','prose_seconds'):
+        vals[k]=median(x[k]-y[k] for x,y in matched)
+    return vals
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('reference',help='Baseline result basename or quoted glob, omit .jsonl')
+    p.add_argument('profiles',nargs='+',help='One or more comparison basenames or globs')
+    p.add_argument('--subset',action='store_true',help='Explore only the shared, valid seeds and print counts')
+    a=p.parse_args()
+    ref=series(a.reference)
+    print(f'Reference {a.reference} ({len(ref)} trials). Positive values save wall time.')
+    for name in a.profiles:
+        cand=series(name)
+        print(name,len(cand),'trials')
+        v=estimate(ref,cand,not a.subset)
+        print('  {wins}/{n} wins, {before_s:.2f} -> {after_s:.2f} s, paired median {saved_s:+.2f} s ({saved_pct:+.1f}%), range {min_pct:+.1f} to {max_pct:+.1f}%'.format(**v))
+        print('  Median seconds saved on fresh {fresh_seconds:+.2f}, follow-up {follow_seconds:+.2f}, code {code_seconds:+.2f}, prose {prose_seconds:+.2f}'.format(**v))

@@ -1,0 +1,105 @@
+{
+  "r1x8": {
+    "label": "ordered-writing-r1x8-s00",
+    "same_ref": [
+      "write_go",
+      "write_python_tests",
+      "write_rust",
+      "write_swift"
+    ],
+    "same_bar": [],
+    "rate": 65.1397502123544,
+    "mixed": [
+      {
+        "label": "ordered-mixed-r1x8-s51",
+        "seconds": 10.288240207970375,
+        "seed": 51
+      },
+      {
+        "label": "ordered-mixed-r1x8-s52",
+        "seconds": 10.479605250991881,
+        "seed": 52
+      },
+      {
+        "label": "ordered-mixed-r1x8-s53",
+        "seconds": 10.36596650001593,
+        "seed": 53
+      },
+      {
+        "label": "ordered-mixed-r1x8-s54",
+        "seconds": 10.41123283401248,
+        "seed": 54
+      }
+    ],
+    "median_s": 10.388599667014205
+  },
+  "r1x16": {
+    "label": "ordered-writing-r1x16-s00",
+    "same_ref": [],
+    "same_bar": [
+      "write_rust"
+    ],
+    "rate": 79.24814891267687,
+    "mixed": [
+      {
+        "label": "ordered-mixed-r1x16-s51",
+        "seconds": 9.727199290995486,
+        "seed": 51
+      },
+      {
+        "label": "ordered-mixed-r1x16-s52",
+        "seconds": 9.795692960033193,
+        "seed": 52
+      },
+      {
+        "label": "ordered-mixed-r1x16-s53",
+        "seconds": 9.804785291984444,
+        "seed": 53
+      },
+      {
+        "label": "ordered-mixed-r1x16-s54",
+        "seconds": 9.90007345797494,
+        "seed": 54
+      }
+    ],
+    "median_s": 9.800239126008819
+  },
+  "r2x16": {
+    "label": "ordered-writing-r2x16-s00",
+    "same_ref": [],
+    "same_bar": [
+      "write_typescript",
+      "write_sql",
+      "write_go",
+      "write_python_tests",
+      "write_rust",
+      "write_swift",
+      "write_shell",
+      "write_python_api"
+    ],
+    "rate": 84.54324069270136,
+    "mixed": [
+      {
+        "label": "ordered-mixed-r2x16-s51",
+        "seconds": 8.534045417007292,
+        "seed": 51
+      },
+      {
+        "label": "ordered-mixed-r2x16-s52",
+        "seconds": 8.45469545800006,
+        "seed": 52
+      },
+      {
+        "label": "ordered-mixed-r2x16-s53",
+        "seconds": 8.62476720896666,
+        "seed": 53
+      },
+      {
+        "label": "ordered-mixed-r2x16-s54",
+        "seconds": 8.568465917982394,
+        "seed": 54
+      }
+    ],
+    "median_s": 8.551255667494843
+  }
+}

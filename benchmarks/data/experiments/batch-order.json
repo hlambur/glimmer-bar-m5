@@ -1,0 +1,737 @@
+{
+  "teacher-shapes": {
+    "both-8": {
+      "same": 606,
+      "exact_score_arrays": 0,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "prose": {
+          "same": 107,
+          "exact_scores": false
+        },
+        "json": {
+          "same": 124,
+          "exact_scores": false
+        },
+        "long": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 125,
+          "exact_scores": false
+        }
+      }
+    },
+    "both-8-fixed-prompt-batch": {
+      "same": 606,
+      "exact_score_arrays": 0,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "prose": {
+          "same": 107,
+          "exact_scores": false
+        },
+        "json": {
+          "same": 124,
+          "exact_scores": false
+        },
+        "long": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 125,
+          "exact_scores": false
+        }
+      }
+    },
+    "both-16": {
+      "same": 614,
+      "exact_score_arrays": 0,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 126,
+          "exact_scores": false
+        },
+        "prose": {
+          "same": 113,
+          "exact_scores": false
+        },
+        "json": {
+          "same": 124,
+          "exact_scores": false
+        },
+        "long": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 126,
+          "exact_scores": false
+        }
+      }
+    },
+    "both-16-fixed-prompt-batch": {
+      "same": 614,
+      "exact_score_arrays": 0,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 126,
+          "exact_scores": false
+        },
+        "prose": {
+          "same": 113,
+          "exact_scores": false
+        },
+        "json": {
+          "same": 124,
+          "exact_scores": false
+        },
+        "long": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 126,
+          "exact_scores": false
+        }
+      }
+    },
+    "both-128": {
+      "same": 640,
+      "exact_score_arrays": 5,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "both-128-fixed-prompt-batch": {
+      "same": 640,
+      "exact_score_arrays": 5,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "bar-ref-8-vs-16": {
+      "same": 608,
+      "exact_score_arrays": 0,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "prose": {
+          "same": 107,
+          "exact_scores": false
+        },
+        "json": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "long": {
+          "same": 126,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 125,
+          "exact_scores": false
+        }
+      }
+    },
+    "bar-8-vs-16": {
+      "same": 608,
+      "exact_score_arrays": 0,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 126,
+          "exact_scores": false
+        },
+        "prose": {
+          "same": 111,
+          "exact_scores": false
+        },
+        "json": {
+          "same": 122,
+          "exact_scores": false
+        },
+        "long": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 124,
+          "exact_scores": false
+        }
+      }
+    },
+    "usual-widths": {
+      "same": 608,
+      "exact_score_arrays": 0,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 127,
+          "exact_scores": false
+        },
+        "prose": {
+          "same": 108,
+          "exact_scores": false
+        },
+        "json": {
+          "same": 123,
+          "exact_scores": false
+        },
+        "long": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 125,
+          "exact_scores": false
+        }
+      }
+    }
+  },
+  "teacher-order": {
+    "both-8": {
+      "same": 640,
+      "exact_score_arrays": 5,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "both-8-fixed-prompt-batch": {
+      "same": 640,
+      "exact_score_arrays": 5,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "both-16": {
+      "same": 636,
+      "exact_score_arrays": 4,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 124,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "both-16-fixed-prompt-batch": {
+      "same": 636,
+      "exact_score_arrays": 4,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 124,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "both-128": {
+      "same": 640,
+      "exact_score_arrays": 5,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "both-128-fixed-prompt-batch": {
+      "same": 640,
+      "exact_score_arrays": 5,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "bar-ref-8-vs-16": {
+      "same": 608,
+      "exact_score_arrays": 0,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "prose": {
+          "same": 107,
+          "exact_scores": false
+        },
+        "json": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "long": {
+          "same": 126,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 125,
+          "exact_scores": false
+        }
+      }
+    },
+    "bar-8-vs-16": {
+      "same": 607,
+      "exact_score_arrays": 0,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "prose": {
+          "same": 107,
+          "exact_scores": false
+        },
+        "json": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "long": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 125,
+          "exact_scores": false
+        }
+      }
+    },
+    "usual-widths": {
+      "same": 607,
+      "exact_score_arrays": 0,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "prose": {
+          "same": 107,
+          "exact_scores": false
+        },
+        "json": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "long": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 125,
+          "exact_scores": false
+        }
+      }
+    }
+  },
+  "teacher-launcher": {
+    "both-8": {
+      "same": 640,
+      "exact_score_arrays": 5,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "both-8-fixed-prompt-batch": {
+      "same": 640,
+      "exact_score_arrays": 5,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "both-16": {
+      "same": 640,
+      "exact_score_arrays": 5,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "both-16-fixed-prompt-batch": {
+      "same": 640,
+      "exact_score_arrays": 5,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "both-128": {
+      "same": 640,
+      "exact_score_arrays": 5,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "both-128-fixed-prompt-batch": {
+      "same": 640,
+      "exact_score_arrays": 5,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "prose": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "json": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "long": {
+          "same": 128,
+          "exact_scores": true
+        },
+        "diff": {
+          "same": 128,
+          "exact_scores": true
+        }
+      }
+    },
+    "bar-ref-8-vs-16": {
+      "same": 608,
+      "exact_score_arrays": 0,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "prose": {
+          "same": 107,
+          "exact_scores": false
+        },
+        "json": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "long": {
+          "same": 126,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 125,
+          "exact_scores": false
+        }
+      }
+    },
+    "bar-8-vs-16": {
+      "same": 608,
+      "exact_score_arrays": 0,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "prose": {
+          "same": 107,
+          "exact_scores": false
+        },
+        "json": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "long": {
+          "same": 126,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 125,
+          "exact_scores": false
+        }
+      }
+    },
+    "usual-widths": {
+      "same": 608,
+      "exact_score_arrays": 0,
+      "n": 640,
+      "cases": {
+        "python": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "prose": {
+          "same": 107,
+          "exact_scores": false
+        },
+        "json": {
+          "same": 125,
+          "exact_scores": false
+        },
+        "long": {
+          "same": 126,
+          "exact_scores": false
+        },
+        "diff": {
+          "same": 125,
+          "exact_scores": false
+        }
+      }
+    }
+  }
+}

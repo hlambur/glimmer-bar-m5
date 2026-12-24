@@ -1,0 +1,570 @@
+{
+  "bar-ref": {
+    "n": 4,
+    "passed": 4,
+    "median_s": 17.689364083504188,
+    "fastest": 17.666081332979957,
+    "slowest": 17.84804674901534,
+    "steps_s": [
+      6.650295979008661,
+      9.287315333494917,
+      1.7737914164899848
+    ],
+    "samples": [
+      {
+        "label": "native-loop-bar-ref-s61",
+        "seed": 61,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 17.666081332979957,
+        "initial_cached": 0,
+        "times": [
+          6.605229665990919,
+          9.280940958997235,
+          1.779910707991803
+        ],
+        "prompts": [
+          702,
+          1855,
+          1894
+        ],
+        "cached": [
+          0,
+          640,
+          1792
+        ],
+        "completion": [
+          115,
+          65,
+          55
+        ]
+      },
+      {
+        "label": "native-loop-bar-ref-s62",
+        "seed": 62,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 17.667611082986696,
+        "initial_cached": 0,
+        "times": [
+          6.606249250005931,
+          9.293689707992598,
+          1.7676721249881666
+        ],
+        "prompts": [
+          702,
+          1855,
+          1896
+        ],
+        "cached": [
+          0,
+          640,
+          1792
+        ],
+        "completion": [
+          115,
+          67,
+          57
+        ]
+      },
+      {
+        "label": "native-loop-bar-ref-s63",
+        "seed": 63,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 17.71111708402168,
+        "initial_cached": 0,
+        "times": [
+          6.779584417003207,
+          9.275074167002458,
+          1.656458500016015
+        ],
+        "prompts": [
+          702,
+          1856,
+          1896
+        ],
+        "cached": [
+          0,
+          640,
+          1792
+        ],
+        "completion": [
+          119,
+          62,
+          55
+        ]
+      },
+      {
+        "label": "native-loop-bar-ref-s64",
+        "seed": 64,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 17.84804674901534,
+        "initial_cached": 0,
+        "times": [
+          6.694342708011391,
+          9.368289125006413,
+          1.785414915997535
+        ],
+        "prompts": [
+          702,
+          1856,
+          1893
+        ],
+        "cached": [
+          0,
+          640,
+          1792
+        ],
+        "completion": [
+          119,
+          66,
+          49
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "n": 4,
+    "passed": 4,
+    "median_s": 10.833426854005666,
+    "fastest": 10.594853083021007,
+    "slowest": 11.025552459002938,
+    "steps_s": [
+      4.081321395497071,
+      4.68058816701523,
+      1.964733000000706
+    ],
+    "samples": [
+      {
+        "label": "native-loop-meta-s61",
+        "seed": 61,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 10.834063875023276,
+        "initial_cached": 0,
+        "times": [
+          4.268078624998452,
+          4.509383417025674,
+          2.0566018329991493
+        ],
+        "prompts": [
+          709,
+          1862,
+          1901
+        ],
+        "cached": [
+          0,
+          704,
+          1857
+        ],
+        "completion": [
+          116,
+          66,
+          57
+        ]
+      },
+      {
+        "label": "native-loop-meta-s62",
+        "seed": 62,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 10.832789832988055,
+        "initial_cached": 0,
+        "times": [
+          4.08801362500526,
+          4.871912040980533,
+          1.8728641670022625
+        ],
+        "prompts": [
+          709,
+          1862,
+          1903
+        ],
+        "cached": [
+          0,
+          704,
+          1857
+        ],
+        "completion": [
+          116,
+          68,
+          58
+        ]
+      },
+      {
+        "label": "native-loop-meta-s63",
+        "seed": 63,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 10.594853083021007,
+        "initial_cached": 0,
+        "times": [
+          4.074629165988881,
+          4.648488917009672,
+          1.8717350000224542
+        ],
+        "prompts": [
+          709,
+          1863,
+          1903
+        ],
+        "cached": [
+          0,
+          704,
+          1858
+        ],
+        "completion": [
+          116,
+          63,
+          55
+        ]
+      },
+      {
+        "label": "native-loop-meta-s64-rerun",
+        "seed": 64,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 11.025552459002938,
+        "initial_cached": 0,
+        "times": [
+          4.063141916994937,
+          4.712687417020788,
+          2.249723124987213
+        ],
+        "prompts": [
+          709,
+          1863,
+          1900
+        ],
+        "cached": [
+          0,
+          704,
+          1858
+        ],
+        "completion": [
+          116,
+          67,
+          50
+        ]
+      }
+    ]
+  },
+  "m5": {
+    "n": 4,
+    "passed": 4,
+    "median_s": 6.774279874007334,
+    "fastest": 6.527149583969731,
+    "slowest": 6.78540316701401,
+    "steps_s": [
+      2.944445375003852,
+      2.707566915996722,
+      1.120384333000402
+    ],
+    "samples": [
+      {
+        "label": "native-loop-m5-s61",
+        "seed": 61,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 6.78540316701401,
+        "initial_cached": 0,
+        "times": [
+          2.9467422500019893,
+          2.7183211670198943,
+          1.1203397499921266
+        ],
+        "prompts": [
+          709,
+          1862,
+          1901
+        ],
+        "cached": [
+          0,
+          710,
+          1863
+        ],
+        "completion": [
+          116,
+          66,
+          57
+        ]
+      },
+      {
+        "label": "native-loop-m5-s62",
+        "seed": 62,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 6.766234957030974,
+        "initial_cached": 0,
+        "times": [
+          2.943354625022039,
+          2.702451416000258,
+          1.1204289160086773
+        ],
+        "prompts": [
+          709,
+          1862,
+          1903
+        ],
+        "cached": [
+          0,
+          710,
+          1863
+        ],
+        "completion": [
+          116,
+          68,
+          58
+        ]
+      },
+      {
+        "label": "native-loop-m5-s63",
+        "seed": 63,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 6.782324790983694,
+        "initial_cached": 0,
+        "times": [
+          2.945536124985665,
+          2.7126824159931857,
+          1.1241062500048429
+        ],
+        "prompts": [
+          709,
+          1863,
+          1903
+        ],
+        "cached": [
+          0,
+          710,
+          1864
+        ],
+        "completion": [
+          116,
+          63,
+          55
+        ]
+      },
+      {
+        "label": "native-loop-m5-s64",
+        "seed": 64,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 6.527149583969731,
+        "initial_cached": 0,
+        "times": [
+          2.935346499987645,
+          2.6015762919851113,
+          0.9902267919969745
+        ],
+        "prompts": [
+          709,
+          1863,
+          1900
+        ],
+        "cached": [
+          0,
+          710,
+          1864
+        ],
+        "completion": [
+          116,
+          62,
+          51
+        ]
+      }
+    ]
+  },
+  "bar": {
+    "n": 4,
+    "passed": 4,
+    "median_s": 4.019332916999701,
+    "fastest": 3.9881436660070904,
+    "slowest": 4.441659042000538,
+    "steps_s": [
+      1.508892770507373,
+      1.8732380625006044,
+      0.6188083960005315
+    ],
+    "samples": [
+      {
+        "label": "native-loop-bar-s61",
+        "seed": 61,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 4.441659042000538,
+        "initial_cached": 0,
+        "times": [
+          1.5029691249947064,
+          1.9476936249993742,
+          0.9909962920064572
+        ],
+        "prompts": [
+          702,
+          1855,
+          1894
+        ],
+        "cached": [
+          0,
+          702,
+          1855
+        ],
+        "completion": [
+          115,
+          65,
+          80
+        ]
+      },
+      {
+        "label": "native-loop-bar-s62",
+        "seed": 62,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 3.9881436660070904,
+        "initial_cached": 0,
+        "times": [
+          1.5083568330155686,
+          1.8605444580025505,
+          0.6192423749889713
+        ],
+        "prompts": [
+          702,
+          1855,
+          1896
+        ],
+        "cached": [
+          0,
+          702,
+          1855
+        ],
+        "completion": [
+          115,
+          67,
+          57
+        ]
+      },
+      {
+        "label": "native-loop-bar-s63",
+        "seed": 63,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 3.999204291991191,
+        "initial_cached": 0,
+        "times": [
+          1.5094287079991773,
+          1.879113667004276,
+          0.6106619169877376
+        ],
+        "prompts": [
+          702,
+          1856,
+          1896
+        ],
+        "cached": [
+          0,
+          702,
+          1856
+        ],
+        "completion": [
+          115,
+          62,
+          54
+        ]
+      },
+      {
+        "label": "native-loop-bar-s64",
+        "seed": 64,
+        "passed": true,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "elapsed": 4.039461542008212,
+        "initial_cached": 0,
+        "times": [
+          1.5537246669991873,
+          1.8673624579969328,
+          0.6183744170120917
+        ],
+        "prompts": [
+          702,
+          1856,
+          1893
+        ],
+        "cached": [
+          0,
+          702,
+          1856
+        ],
+        "completion": [
+          119,
+          61,
+          50
+        ]
+      }
+    ]
+  }
+}

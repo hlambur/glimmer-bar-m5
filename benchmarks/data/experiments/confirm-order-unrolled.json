@@ -1,0 +1,90 @@
+{
+  "reference_s": 24.127382979524555,
+  "seconds": 10.425895334003144,
+  "before_rate": 42.48478912758101,
+  "rate": 52.75970288383185,
+  "matched": 32,
+  "wins": 8,
+  "trials": [
+    {
+      "seed": 21,
+      "label": "confirm-order-unrolled-s21",
+      "control": "final-bar-ref-s21",
+      "reference_s": 24.15680775002693,
+      "seconds": 10.63224666795577,
+      "before_rate": 42.543669628284114,
+      "rate": 52.80617829077215,
+      "changed": []
+    },
+    {
+      "seed": 22,
+      "label": "confirm-order-unrolled-s22",
+      "control": "final-bar-ref-s22",
+      "reference_s": 24.44512287498219,
+      "seconds": 10.63703183303005,
+      "before_rate": 41.270216195948024,
+      "rate": 51.289429669758135,
+      "changed": []
+    },
+    {
+      "seed": 23,
+      "label": "confirm-order-unrolled-s23",
+      "control": "final-bar-ref-s23",
+      "reference_s": 23.970581707020756,
+      "seconds": 10.380255750002107,
+      "before_rate": 42.99327392085592,
+      "rate": 52.71322747689155,
+      "changed": []
+    },
+    {
+      "seed": 24,
+      "label": "confirm-order-unrolled-s24",
+      "control": "final-bar-ref-s24",
+      "reference_s": 24.384767541021574,
+      "seconds": 10.423721876024501,
+      "before_rate": 41.50547738094556,
+      "rate": 53.11821802744771,
+      "changed": []
+    },
+    {
+      "seed": 25,
+      "label": "confirm-order-unrolled-s25",
+      "control": "final-bar-ref-s25",
+      "reference_s": 23.892732000967953,
+      "seconds": 10.351745583990123,
+      "before_rate": 43.3816321923879,
+      "rate": 53.328485399523025,
+      "changed": []
+    },
+    {
+      "seed": 26,
+      "label": "confirm-order-unrolled-s26",
+      "control": "final-bar-ref-s26",
+      "reference_s": 23.989825374010252,
+      "seconds": 10.356440959993051,
+      "before_rate": 42.97721720881659,
+      "rate": 53.186065159862466,
+      "changed": []
+    },
+    {
+      "seed": 27,
+      "label": "confirm-order-unrolled-s27",
+      "control": "final-bar-ref-s27",
+      "reference_s": 24.33777729200665,
+      "seconds": 10.685398998029996,
+      "before_rate": 41.2963474472583,
+      "rate": 50.8424435565926,
+      "changed": []
+    },
+    {
+      "seed": 28,
+      "label": "confirm-order-unrolled-s28",
+      "control": "final-bar-ref-s28",
+      "reference_s": 24.09795820902218,
+      "seconds": 10.428068791981786,
+      "before_rate": 42.42590862687791,
+      "rate": 52.687246935877695,
+      "changed": []
+    }
+  ]
+}

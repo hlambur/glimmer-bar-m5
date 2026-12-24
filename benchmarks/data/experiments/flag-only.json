@@ -1,0 +1,88 @@
+{
+  "n": 4,
+  "wins": 4,
+  "before_s": 23.251491270479164,
+  "after_s": 18.531359228974907,
+  "saved_s": 4.779091750489897,
+  "saved_pct": 20.58150107395302,
+  "min_pct": 19.91139190270176,
+  "max_pct": 20.878752722375115,
+  "prompt": 0.002084854495478794,
+  "fresh_seconds": -0.03818483301438391,
+  "follow_seconds": 1.353768396016676,
+  "code_seconds": 0.8513489165052306,
+  "prose_seconds": 2.614259416994173,
+  "same_outputs": 16,
+  "profiles": {
+    "7": {
+      "samples": [
+        {
+          "label": "flag-only-7-s91",
+          "seconds": 18.302717000013217,
+          "proposed": 735,
+          "accepted": 271,
+          "tps": 33.22761979457672
+        },
+        {
+          "label": "flag-only-7-s92",
+          "seconds": 18.69802833397989,
+          "proposed": 744,
+          "accepted": 269,
+          "tps": 32.5185364263517
+        },
+        {
+          "label": "flag-only-7-s93",
+          "seconds": 18.577738123974996,
+          "proposed": 739,
+          "accepted": 271,
+          "tps": 32.9787561630007
+        },
+        {
+          "label": "flag-only-7-s94",
+          "seconds": 18.484980333974818,
+          "proposed": 732,
+          "accepted": 272,
+          "tps": 33.30540193442106
+        }
+      ],
+      "rate": 33.10318797878871,
+      "proposed": 2950,
+      "accepted": 1083
+    },
+    "15": {
+      "samples": [
+        {
+          "label": "flag-only-15-s91",
+          "seconds": 23.016317333007464,
+          "proposed": 1354,
+          "accepted": 283,
+          "tps": 23.464009956318876
+        },
+        {
+          "label": "flag-only-15-s92",
+          "seconds": 23.63212029301212,
+          "proposed": 1373,
+          "accepted": 279,
+          "tps": 22.834733309139924
+        },
+        {
+          "label": "flag-only-15-s93",
+          "seconds": 23.422321291960543,
+          "proposed": 1368,
+          "accepted": 282,
+          "tps": 23.174659794458062
+        },
+        {
+          "label": "flag-only-15-s94",
+          "seconds": 23.080661248997785,
+          "proposed": 1339,
+          "accepted": 284,
+          "tps": 23.727888944719062
+        }
+      ],
+      "rate": 23.31933487538847,
+      "proposed": 5434,
+      "accepted": 1128
+    }
+  }
+}

@@ -1,0 +1,511 @@
+{
+  "abbar-full": {
+    "engine": "bar",
+    "options": {
+      "BAR_PROJECTION": "i8",
+      "BAR_WINDOW": 1,
+      "BAR_PREFILL": 512,
+      "BAR_WIDTH": 16,
+      "BAR_DRAFT_WIDTH": 16,
+      "BAR_TRACE": 0,
+      "BAR_TREE_TEMP": 1.5,
+      "BAR_CACHE_MB": 2048,
+      "BAR_I8_SHORT": "r2",
+      "BAR_I8_LONG": "joint",
+      "BAR_HEAD_SKIP": 1,
+      "BAR_COMPILE_LAYERS": 1,
+      "BAR_BUFFER_AT": 4096,
+      "BAR_BUFFER_STEP": 8192,
+      "BAR_BRANCH_AT": 8192,
+      "BAR_EDIT_TAIL": 2047,
+      "BAR_COPY_MIN": 6,
+      "BAR_I8_DRAFT": 3,
+      "BAR_COPY_GUESS": 1,
+      "BAR_COPY_START": 32,
+      "BAR_BRANCH_PARTS": 192,
+      "BAR_ARCHIVE_AT": 4096,
+      "BAR_LONG_AT": 98304,
+      "BAR_LONG_WIDTH": 8
+    }
+  },
+  "abbar-native": {
+    "engine": "bar",
+    "options": {
+      "BAR_PROJECTION": "native",
+      "BAR_PREFILL": 128,
+      "BAR_WIDTH": 8,
+      "BAR_DRAFT_WIDTH": 8,
+      "BAR_TREE_TEMP": 1.5,
+      "BAR_CACHE_MB": 256,
+      "BAR_WINDOW": 0
+    }
+  },
+  "abbar-batch": {
+    "engine": "bar",
+    "options": {
+      "BAR_PROJECTION": "native",
+      "BAR_PREFILL": 512,
+      "BAR_WIDTH": 8,
+      "BAR_DRAFT_WIDTH": 8,
+      "BAR_TREE_TEMP": 1.5,
+      "BAR_CACHE_MB": 2048,
+      "BAR_WINDOW": 1
+    }
+  },
+  "abbar-assistant": {
+    "engine": "bar",
+    "options": {
+      "BAR_PROJECTION": "i8",
+      "BAR_PREFILL": 512,
+      "BAR_WIDTH": 16,
+      "BAR_DRAFT_WIDTH": 16,
+      "BAR_TREE_TEMP": 1.5,
+      "BAR_CACHE_MB": 2048,
+      "BAR_WINDOW": 1,
+      "BAR_I8_SHORT": "r2",
+      "BAR_I8_LONG": "joint",
+      "BAR_HEAD_SKIP": 1,
+      "BAR_COMPILE_LAYERS": 1,
+      "BAR_I8_DRAFT": 3
+    }
+  },
+  "abbar-stock": {
+    "engine": "bar-ref",
+    "options": {}
+  },
+  "abbar-width": {
+    "engine": "bar",
+    "options": {
+      "BAR_PROJECTION": "i8",
+      "BAR_PREFILL": 512,
+      "BAR_WIDTH": 16,
+      "BAR_DRAFT_WIDTH": 16,
+      "BAR_TREE_TEMP": 1.5,
+      "BAR_CACHE_MB": 2048,
+      "BAR_WINDOW": 1,
+      "BAR_I8_SHORT": "r2",
+      "BAR_I8_LONG": "joint"
+    }
+  },
+  "abbar-integer": {
+    "engine": "bar",
+    "options": {
+      "BAR_PROJECTION": "i8",
+      "BAR_PREFILL": 512,
+      "BAR_WIDTH": 8,
+      "BAR_DRAFT_WIDTH": 8,
+      "BAR_TREE_TEMP": 1.5,
+      "BAR_CACHE_MB": 2048,
+      "BAR_WINDOW": 1,
+      "BAR_I8_SHORT": "r2",
+      "BAR_I8_LONG": "joint"
+    }
+  },
+  "abbar-source": {
+    "engine": "bar",
+    "options": {
+      "BAR_PROJECTION": "metal",
+      "BAR_PREFILL": 128,
+      "BAR_WIDTH": 8,
+      "BAR_DRAFT_WIDTH": 8,
+      "BAR_TREE_TEMP": 1.5,
+      "BAR_CACHE_MB": 256,
+      "BAR_WINDOW": 0
+    }
+  },
+  "abm5-layout": {
+    "engine": "m5",
+    "options": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_FA_PROMPT": 1,
+        "GLIMMER_TENSOR_TILE": 1,
+        "GLIMMER_MMA_NSG": 8,
+        "GLIMMER_UNIFORM_PROMPT": 1,
+        "GLIMMER_UNIFORM_VERIFY": 2
+      }
+    }
+  },
+  "abm5-branch": {
+    "engine": "m5",
+    "options": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_FA_PROMPT": 1,
+        "GLIMMER_TENSOR_TILE": 1,
+        "GLIMMER_MMA_NSG": 8,
+        "GLIMMER_UNIFORM_PROMPT": 1,
+        "GLIMMER_UNIFORM_VERIFY": 2,
+        "GLIMMER_BRANCH_TEMP": 1.5,
+        "GLIMMER_BRANCH_PREFIX": 1
+      }
+    }
+  },
+  "abm5-tile": {
+    "engine": "m5",
+    "options": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_FA_PROMPT": 1,
+        "GLIMMER_TENSOR_TILE": 1,
+        "GLIMMER_MMA_NSG": 8
+      }
+    }
+  },
+  "abm5-draft": {
+    "engine": "m5",
+    "options": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_FA_PROMPT": 1
+      }
+    }
+  },
+  "abm5-verify": {
+    "engine": "m5",
+    "options": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_FA_PROMPT": 1,
+        "GLIMMER_TENSOR_TILE": 1,
+        "GLIMMER_MMA_NSG": 8,
+        "GLIMMER_UNIFORM_PROMPT": 1,
+        "GLIMMER_UNIFORM_VERIFY": 2,
+        "GLIMMER_BRANCH_TEMP": 1.5,
+        "GLIMMER_BRANCH_PREFIX": 1,
+        "GLIMMER_I8_GROUP": 1,
+        "GLIMMER_I8_PROMPT": 7,
+        "GLIMMER_I8_VERIFY": 7,
+        "GLIMMER_I8_HILO": 1
+      }
+    }
+  },
+  "abm5-input": {
+    "engine": "m5",
+    "options": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_FA_PROMPT": 1,
+        "GLIMMER_TENSOR_TILE": 1,
+        "GLIMMER_MMA_NSG": 8,
+        "GLIMMER_UNIFORM_PROMPT": 1,
+        "GLIMMER_UNIFORM_VERIFY": 2,
+        "GLIMMER_BRANCH_TEMP": 1.5,
+        "GLIMMER_BRANCH_PREFIX": 1,
+        "GLIMMER_I8_GROUP": 1,
+        "GLIMMER_I8_PROMPT": 7
+      }
+    }
+  },
+  "abm5-stock": {
+    "engine": "meta",
+    "options": {}
+  },
+  "abm5-output": {
+    "engine": "m5",
+    "options": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_FA_PROMPT": 1,
+        "GLIMMER_TENSOR_TILE": 1,
+        "GLIMMER_MMA_NSG": 8,
+        "GLIMMER_UNIFORM_PROMPT": 1,
+        "GLIMMER_UNIFORM_VERIFY": 2,
+        "GLIMMER_BRANCH_TEMP": 1.5,
+        "GLIMMER_BRANCH_PREFIX": 1,
+        "GLIMMER_I8_GROUP": 1,
+        "GLIMMER_I8_PROMPT": 7,
+        "GLIMMER_I8_VERIFY": 7,
+        "GLIMMER_I8_HILO": 1,
+        "GLIMMER_I8_SMALL": 7,
+        "GLIMMER_I8_OUTPUT": 7
+      }
+    }
+  },
+  "abm5-single": {
+    "engine": "m5",
+    "options": {
+      "draft": 15,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_FA_PROMPT": 1
+      }
+    }
+  },
+  "abm5-full": {
+    "engine": "m5",
+    "options": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu",
+        "--spec-ngram-simple-size-n",
+        "7",
+        "--spec-ngram-simple-size-m",
+        "127"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_TENSOR_TILE": 1,
+        "GLIMMER_UNIFORM_PROMPT": 1,
+        "GLIMMER_UNIFORM_VERIFY": 2,
+        "GLIMMER_MMA_NSG": 8,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_BRANCH_TEMP": 1.5,
+        "GLIMMER_FA_PROMPT": 1,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_I8_PROMPT": 7,
+        "GLIMMER_I8_GROUP": 1,
+        "GLIMMER_I8_VERIFY": 7,
+        "GLIMMER_I8_HILO": 1,
+        "GLIMMER_I8_SMALL": 7,
+        "GLIMMER_I8_OUTPUT": 7,
+        "GLIMMER_BRANCH_PREFIX": 1,
+        "GLIMMER_TREE_ROWS": 8,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_COPY_PROMPT": 1
+      },
+      "spec": "ngram-simple,draft-dflash"
+    }
+  },
+  "abm5-small": {
+    "engine": "m5",
+    "options": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_FA_PROMPT": 1,
+        "GLIMMER_TENSOR_TILE": 1,
+        "GLIMMER_MMA_NSG": 8,
+        "GLIMMER_UNIFORM_PROMPT": 1,
+        "GLIMMER_UNIFORM_VERIFY": 2,
+        "GLIMMER_BRANCH_TEMP": 1.5,
+        "GLIMMER_BRANCH_PREFIX": 1,
+        "GLIMMER_I8_GROUP": 1,
+        "GLIMMER_I8_PROMPT": 7,
+        "GLIMMER_I8_VERIFY": 7,
+        "GLIMMER_I8_HILO": 1,
+        "GLIMMER_I8_SMALL": 7
+      }
+    }
+  },
+  "abm5-tree": {
+    "engine": "m5",
+    "options": {
+      "draft": 7,
+      "vision": true,
+      "flags": [
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-kvu"
+      ],
+      "env": {
+        "GLIMMER_ALIGN_CHECKPOINTS": 1,
+        "GLIMMER_SWA_REUSE": 1,
+        "GLIMMER_SWA_KEEP": 32768,
+        "GLIMMER_DENSE_FULL": 1,
+        "GLIMMER_SPLIT_K": 128,
+        "GLIMMER_FA_PROMPT": 1,
+        "GLIMMER_TENSOR_TILE": 1,
+        "GLIMMER_MMA_NSG": 8,
+        "GLIMMER_UNIFORM_PROMPT": 1,
+        "GLIMMER_UNIFORM_VERIFY": 2,
+        "GLIMMER_BRANCH_TEMP": 1.5,
+        "GLIMMER_BRANCH_PREFIX": 1,
+        "GLIMMER_I8_GROUP": 1,
+        "GLIMMER_I8_PROMPT": 7,
+        "GLIMMER_I8_VERIFY": 7,
+        "GLIMMER_I8_HILO": 1,
+        "GLIMMER_I8_SMALL": 7,
+        "GLIMMER_I8_OUTPUT": 7,
+        "GLIMMER_TREE_ROWS": 8
+      }
+    }
+  },
+  "flag-only-7": {
+    "engine": "stock7",
+    "options": {
+      "draft": 7
+    }
+  },
+  "flag-only-15": {
+    "engine": "stock15",
+    "options": {
+      "draft": 15
+    }
+  },
+  "confirm-order-unrolled": {
+    "engine": "bar",
+    "options": {
+      "BAR_PROJECTION": "i8",
+      "BAR_WINDOW": 0,
+      "BAR_PREFILL": 512,
+      "BAR_WIDTH": 8,
+      "BAR_DRAFT_WIDTH": 8,
+      "BAR_TRACE": 0,
+      "BAR_TREE_TEMP": 1.5,
+      "BAR_CACHE_MB": 2048,
+      "BAR_I8_SHORT": "u1",
+      "BAR_I8_LONG": "joint",
+      "BAR_HEAD_SKIP": 0,
+      "BAR_COMPILE_LAYERS": 1,
+      "BAR_BUFFER_AT": 4096,
+      "BAR_BUFFER_STEP": 8192,
+      "BAR_BRANCH_AT": 8192,
+      "BAR_EDIT_TAIL": 2047,
+      "BAR_COPY_MIN": 0,
+      "BAR_I8_DRAFT": 0,
+      "BAR_COPY_GUESS": 0,
+      "BAR_COPY_START": 32,
+      "BAR_BRANCH_PARTS": 192,
+      "BAR_ARCHIVE_AT": 4096,
+      "BAR_LONG_AT": 98304,
+      "BAR_LONG_WIDTH": 8,
+      "BAR_REF_DRAFT": 1
+    }
+  }
+}

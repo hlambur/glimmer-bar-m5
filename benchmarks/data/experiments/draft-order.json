@@ -1,0 +1,33 @@
+{
+  "original_rate": 51.899051199690675,
+  "candidates": {
+    "original": {
+      "label": "draft-order-original",
+      "changed": [],
+      "matched": 8,
+      "rate": 62.87268389280094
+    },
+    "unrolled": {
+      "label": "draft-order-unrolled",
+      "changed": [],
+      "matched": 8,
+      "rate": 64.85404973842965
+    },
+    "native": {
+      "label": "draft-order-native",
+      "changed": [],
+      "matched": 8,
+      "rate": 64.09635191800398
+    },
+    "fast": {
+      "label": "draft-order-fast",
+      "changed": [
+        "write_typescript",
+        "write_sql",
+        "write_python_api"
+      ],
+      "matched": 5,
+      "rate": 64.79761475969946
+    }
+  }
+}

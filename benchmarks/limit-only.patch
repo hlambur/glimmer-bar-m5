@@ -1,0 +1,22 @@
+diff --git a/glimmer.py b/glimmer.py
+index 82e5411..534c2a9 100644
+--- a/glimmer.py
++++ b/glimmer.py
+@@ -1,5 +1,6 @@
+ """Muse Glimmer 1.5 text decoder. One sequence, eight positions per round."""
+ import logging
++import os
+ import sys
+ from collections import deque
+ from hashlib import sha256
+@@ -16,7 +17,9 @@ from metal import linear, pack
+ REPO = "meta-models/Muse-Glimmer-1.5-30B-INT4"
+ TARGET_REV = "a40eef960bfbb0afd41ced4ba1fc168f46d968bf"
+ DRAFT_REV = "1966a87abdb368b106ae19d1382667ecf6d0b928"
+-WIDTH, WINDOW, CHUNK, CONTEXT = 8, 2048, 128, 65536
++WIDTH, WINDOW, CHUNK, CONTEXT = 8, 2048, 128, int(os.getenv("GLIMMER_CONTEXT", "262144"))
++if not 1024 <= CONTEXT <= 1048576:
++    raise ValueError("GLIMMER_CONTEXT must be in [1024, 1048576]")
+ # Native <|start|>assistant to header, followed by =self or =user.
+ ASSISTANT_TO = (200022, 140680, 328)
+ SELF, USER, MESSAGE = 19669, 76976, 200023
