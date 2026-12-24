@@ -7,7 +7,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import socket
 import subprocess
 import sys
@@ -19,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 os.environ["HF_HUB_OFFLINE"] = "1"
 import workload
+import meta
 
 SUITES = {
     "quality": ["quality", "native", "agent", "coding", "edit", "holdout", "replay"],
@@ -28,18 +28,6 @@ SUITES = {
     "depth64": ["fresh65536"],
     "depth128": ["fresh131072"],
 }
-
-
-def upstream(dest):
-    source = ROOT / ".sources" / "upstream"
-    for name in ["glimmer.py", "chat.py", "metal.py", "serve.py", "glp.py", "verify.metal"]:
-        shutil.copyfile(source / name, dest / name)
-    glimmer = dest / "glimmer.py"
-    contents = glimmer.read_text()
-    old = "WIDTH, WINDOW, CHUNK, CONTEXT = 8, 2048, 128, 65536"
-    assert contents.count(old) == 1
-    glimmer.write_text(contents.replace(old, old.replace("65536", "262144")))
-    return dest / "serve.py"
 
 
 def empty_port():
@@ -60,6 +48,12 @@ def fingerprint(folder):
 
 @contextlib.contextmanager
 def server(profile, options, log):
+    if profile in ("meta-256k", "meta-auto"):
+        if options:
+            raise ValueError("The vanilla recipe has no tuning options")
+        with meta.server(profile == "meta-256k", log) as launched:
+            yield launched
+        return
     port = empty_port()
     env = {
         k: v
@@ -67,12 +61,8 @@ def server(profile, options, log):
         if not k.startswith(("BAR_", "GLIMMER_")) and k not in ("PYTHONPATH", "PYTHONHOME")
     }
     with tempfile.TemporaryDirectory() as temp, log.open("x") as output:
-        if profile == "upstream":
-            path = upstream(Path(temp))
-            settings = {}
-        else:
-            path = ROOT / "runtime" / "serve.py"
-            settings = json.loads((ROOT / "profiles.json").read_text())[profile]
+        path = ROOT / "runtime" / "serve.py"
+        settings = json.loads((ROOT / "profiles.json").read_text())[profile]
         settings.update(options)
         env.update(
             {k: str(v) for k, v in settings.items()},
@@ -117,6 +107,7 @@ def trial(name, profile, suites, seed, options):
     ):
         print(f"{name} {profile} {port} pid {proc.pid}", flush=True)
 
+        engine = "llama" if profile in ("meta-256k", "meta-auto") else "bar"
         first_answer = None
 
         def emit(r):
@@ -136,8 +127,15 @@ def trial(name, profile, suites, seed, options):
                 flush=True,
             )
 
-        workload.run(port, "bar", "warm", 0, emit)
+        workload.run(port, engine, "warm", 0, emit)
         for label in suites:
+            if engine == "llama" and label in (
+                "effort",
+                "interrupted",
+                "boundary",
+                "boundary-unedited",
+            ):
+                raise ValueError(f"{label} is an M1-specific service test")
             if label == "effort":
                 import effort
 
@@ -153,7 +151,7 @@ def trial(name, profile, suites, seed, options):
                     raise ValueError("Run near before long-followups")
                 import followups
 
-                followups.run(port, seed, first_answer, emit)
+                followups.run(port, seed, first_answer, emit, engine=engine)
                 continue
             if label in ("boundary", "boundary-unedited"):
                 import capacity
@@ -161,13 +159,13 @@ def trial(name, profile, suites, seed, options):
                 capacity.run(port, seed, emit, edited=label == "boundary")
                 continue
             for what in SUITES.get(label, [label]):
-                workload.run(port, "bar", what, seed, emit)
+                workload.run(port, engine, what, seed, emit)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name")
-    parser.add_argument("profile")
+    parser.add_argument("profile", choices=["meta-auto", "meta-256k", "default"])
     parser.add_argument("suites", nargs="+")
     parser.add_argument("--seed", type=int, default=13)
     parser.add_argument("--set", action="append", default=[], metavar="BAR_OPTION=VALUE")

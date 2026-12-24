@@ -1,0 +1,78 @@
+warm 19 0 32 1.187  
+fresh258048 258049 0 15 2305.477 True 3
+follow258048 258111 258064 128 4.92  
+long_write_typescript 258118 258070 192 8.356  
+long_write_sql 258120 258070 192 6.534  
+long_write_go 258119 258070 192 7.635  
+long_write_python_tests 258118 258070 192 8.624  
+long_write_rust 258126 258070 192 6.392  
+long_write_swift 258116 258070 192 7.869  
+long_write_shell 258126 258070 192 7.351  
+long_write_python_api 258116 258070 192 6.47  
+long_lookup_1 258111 258068 14 1.779 True 3
+long_lookup_2 258111 258077 16 2.015 False 2
+long_lookup_3 258111 258077 17 1.826 False 2
+long_lookup_4 258111 258077 14 1.661 True 3
+long_fileedit 258989 258068 869 25.379 True 
+lookup_00_module 258111 258068 17 2.113 False 2
+lookup_00_symbol 258115 258068 18 1.823 True 3
+lookup_01_symbol 258115 258077 15 1.714 True 3
+lookup_01_module 258111 258068 15 2.055 True 3
+lookup_02_module 258111 258078 17 1.868 False 2
+lookup_02_symbol 258115 258068 15 1.916 True 3
+lookup_03_symbol 258115 258077 15 1.702 False 2
+lookup_03_module 258111 258068 15 1.761 False 2
+lookup_04_module 258111 258077 16 1.821 False 0
+lookup_04_symbol 258115 258068 15 2.058 False 1
+lookup_05_symbol 258115 258077 18 1.534 True 3
+lookup_05_module 258111 258068 18 2.242 True 3
+lookup_06_symbol 258115 258068 17 1.857 True 3
+lookup_06_module 258111 258068 17 1.765 True 3
+lookup_07_module 258111 258077 16 1.697 True 3
+lookup_07_symbol 258115 258068 16 1.783 True 3
+lookup_08_symbol 258115 258077 15 1.691 True 3
+lookup_08_module 258111 258068 15 1.769 True 3
+lookup_09_symbol 258115 258068 19 2.273 True 3
+lookup_09_module 258111 258068 19 2.374 True 3
+lookup_10_symbol 258115 258068 17 2.126 True 3
+lookup_10_module 258111 258068 17 1.949 True 3
+lookup_11_module 258111 258077 17 2.118 True 3
+lookup_11_symbol 258115 258068 16 2.503 False 2
+lookup_12_module 258111 258068 16 2.077 True 3
+lookup_12_symbol 258115 258068 15 1.981 False 2
+lookup_00_single 258092 258068 6 1.067 True 1
+installed_edit 258318 258068 190 7.61 True 
+installed_follow 258597 258508 24 2.158 True 
+installed_triage 258261 258068 74 4.449 False 
+installed_tests 258226 258068 185 6.914 True 
+edit_12897_path 258068 38 2.609 True
+edit_13233_excerpt 258073 38 2.486 True
+edit_13569_path 258073 38 2.728 True
+edit_13904_excerpt 258073 38 2.442 True
+edit_14240_path 258073 38 2.485 True
+edit_14576_excerpt 258073 38 2.434 True
+edit_14911_path 258073 38 2.483 True
+edit_15247_excerpt 258073 38 2.435 True
+edit_15583_path 258073 38 2.487 True
+edit_15918_excerpt 258073 38 2.433 True
+edit_16254_path 258073 38 2.443 True
+edit_16590_excerpt 258073 38 2.427 True
+edit_12897_excerpt 258073 38 2.425 True
+edit_13233_path 258073 38 2.482 True
+edit_13569_excerpt 258073 38 2.425 True
+edit_13904_path 258073 38 2.475 True
+edit_14240_excerpt 258073 38 2.486 True
+edit_14576_path 258073 38 2.514 True
+edit_14911_excerpt 258073 38 2.431 True
+edit_15247_path 258073 38 2.483 True
+edit_15583_excerpt 258073 38 2.447 True
+edit_15918_path 258073 38 2.478 True
+edit_16254_excerpt 258073 38 2.452 True
+edit_16590_path 258073 38 2.483 True
+Replaying the recorded pre-change CI answer for the paired correction.
+installed_correction 258068 98 7.662 True
+unmodified262144 262016 258068 128 53.32 True 
+lateedit_tail258048 258029 256869 6 14.33 True 
+lateedit_earlier258048 258051 231877 16 304.585 True 
+capacity262144 262016 258067 128 53.084 True 
+One-token overflow returned HTTP 400: {"detail":"Prompt (262016 tokens) and requested reply exceed 262144 tokens"}

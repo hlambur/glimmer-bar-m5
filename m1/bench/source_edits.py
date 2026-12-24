@@ -50,7 +50,11 @@ def schedule(source):
 
 
 def exact(row, expected):
-    return not row["tools"] and row["finish"] == "stop" and row["content"].rstrip("\n") == expected
+    return (
+        not row["tools"]
+        and row["finish"] in ("stop", "eos")
+        and row["content"].rstrip("\n") == expected
+    )
 
 
 def main():
@@ -64,7 +68,7 @@ def main():
     source, keys = w.fixture(258048, SEED)
     assert first["source"] == digest and first["seed"] == SEED and first["answers"] == keys
     assert prior["installed_tests"]["cached"] >= 258048
-    base = [w.user(source), w.reply(first["content"])]
+    base = [w.user(source), w.reply(" ".join(keys))]
     settings = json.loads((ROOT / "profiles.json").read_text())["default"]
     with args.out.open("x") as out:
         for name, mode, task, expected in schedule(source):

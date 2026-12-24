@@ -1,0 +1,2950 @@
+{
+  "mac": {
+    "baseline": "muse-inference serve",
+    "settings": {
+      "command": [
+        "muse-inference",
+        "serve"
+      ],
+      "version": "0.1.0rc7",
+      "revision": "e290bb1556dce9ffc4d90b19ee819ea3b5ad89f9",
+      "variant": "metal-int4-text",
+      "model": "glimmer_1_5",
+      "context": 131072,
+      "model_sha256": "43fa4068d0709a7c430ebed4ed8ee642a3778fc69f6767c6a038d0581ac37a6c",
+      "model_bytes": 16239454976,
+      "artifacts": {
+        "version": "0.1.0rc7",
+        "files": 67,
+        "wheel": "b30001e3f04c478d6271543ccad7f358a3d24ec45808058a3a107444ea679325",
+        "worker": "e085bf4e67f5ab6ad51aa72ca2322575c9e975124f323858c288929db2770a05",
+        "template": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3",
+        "tokenizer": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d"
+      }
+    },
+    "worker": {
+      "model_id": "glimmer_1_5",
+      "tokenizer": "tokenizers/glimmer_1_5",
+      "worker": "muse_glimmer_batching_worker",
+      "tool_parser": "atem",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "host": "127.0.0.1",
+      "port": 8000,
+      "context": 131072,
+      "default_max_tokens": 16384,
+      "concurrency": 4,
+      "prefix_cache_entries": 8,
+      "prefix_checkpoint_prompt_end": "every",
+      "dflash": true,
+      "dflash_n_draft": 7,
+      "kv_storage": null,
+      "helion_attention": true,
+      "helion_kernels": true,
+      "device_optimized_linears": true,
+      "native_device": "auto",
+      "native_dflash": true,
+      "native_dflash_on_cpu": false,
+      "dflash_draft": null,
+      "native_dflash_stats": false,
+      "native_dflash_max_verify_rows": null,
+      "native_cpu_threads": 0,
+      "native_kv_storage": "fp16",
+      "native_vision_ptn": null
+    },
+    "paired_requests": 129,
+    "recorded_meta_requests": 101,
+    "tuned_source": "0ed5e495fbb5345796c6e1234dcb212fdc7d9031bd0b388448461d47ed6b09ab",
+    "tuned_profile": {
+      "BAR_PREFILL": 512,
+      "BAR_WINDOW": 1,
+      "BAR_TARGET_WINDOW": 1,
+      "BAR_WIDTH": 8,
+      "BAR_DRAFT_WIDTH": 8,
+      "BAR_TREE_TEMP": 1.5,
+      "BAR_AUTO_AT": 65536,
+      "BAR_AUTO_WIDTHS": "4,8",
+      "BAR_AUTO_MS": 100,
+      "BAR_ROW_NS": 32,
+      "BAR_CACHE_MB": 768,
+      "BAR_HEAD_SKIP": 0,
+      "BAR_COMPILE_LAYERS": 1,
+      "BAR_BUFFER_AT": 4096,
+      "BAR_BUFFER_STEP": 16384,
+      "BAR_BRANCH_AT": 8192,
+      "BAR_NORMALIZED_AT": 8192,
+      "BAR_BRANCH_PARTS": 64,
+      "BAR_EDIT_TAIL": 2047,
+      "BAR_COPY_MIN": 6,
+      "BAR_COPY_GUESS": 1,
+      "BAR_EDIT_PROPOSALS": 1,
+      "BAR_COPY_START": 32,
+      "BAR_SEEK": 0,
+      "BAR_ARCHIVE_AT": 8192,
+      "BAR_ARCHIVE_KIND": "file",
+      "BAR_SPLIT": 1,
+      "BAR_STRIPS": 8,
+      "BAR_DRAFT_SPLIT": 1,
+      "BAR_DRAFT_COMPILE": 1,
+      "BAR_PARK_AT": 32768,
+      "BAR_RESIDENT_TOKENS": 131072,
+      "BAR_DRAFT_REUSE": 256
+    },
+    "stock_limit": {
+      "status": 400,
+      "body": {
+        "error": {
+          "message": "This model's maximum context length is 131072 tokens, but the request has 258191 prompt tokens.",
+          "type": "invalid_request_error",
+          "code": "context_length_exceeded"
+        }
+      }
+    },
+    "groups": {
+      "native": {
+        "default": {
+          "matched_inputs": false,
+          "elapsed_ratio": 1.8231407757180618,
+          "generation_ratio": null,
+          "muse": {
+            "elapsed": 22.830169001001195,
+            "median_first": 0.6409935000010591,
+            "median_visible": null,
+            "visible_answers": 0,
+            "tokens": 576,
+            "generated_tps": 28.40519562046285,
+            "reasoning_characters": 2859,
+            "cases": 3,
+            "limited": 3,
+            "passed": null,
+            "scored": null
+          },
+          "m1": {
+            "elapsed": 12.522438916988904,
+            "median_first": 0.39185491699754493,
+            "median_visible": 0.39185499999439344,
+            "visible_answers": 3,
+            "tokens": 576,
+            "generated_tps": 50.50597385262168,
+            "reasoning_characters": 0,
+            "cases": 3,
+            "limited": 3,
+            "passed": null,
+            "scored": null
+          }
+        },
+        "same_template": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.3389959533233469,
+          "generation_ratio": 1.4387448405963266,
+          "muse": {
+            "elapsed": 19.605627958000696,
+            "median_first": 0.6405686250000144,
+            "median_visible": null,
+            "visible_answers": 0,
+            "tokens": 576,
+            "generated_tps": 32.40296325098369,
+            "reasoning_characters": 2918,
+            "cases": 3,
+            "limited": 3,
+            "passed": null,
+            "scored": null
+          },
+          "m1": {
+            "elapsed": 14.642036750999978,
+            "median_first": 0.5060948339960305,
+            "median_visible": null,
+            "visible_answers": 0,
+            "tokens": 576,
+            "generated_tps": 46.61959619738516,
+            "reasoning_characters": 2903,
+            "cases": 3,
+            "limited": 3,
+            "passed": null,
+            "scored": null
+          }
+        },
+        "low": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.3067159409882332,
+          "generation_ratio": 1.4477177434780075,
+          "muse": {
+            "elapsed": 13.331264123997244,
+            "median_first": 0.6414322079999693,
+            "median_visible": 1.4494837909987837,
+            "visible_answers": 1,
+            "tokens": 384,
+            "generated_tps": 31.705455434587034,
+            "reasoning_characters": 1048,
+            "cases": 2,
+            "limited": 2,
+            "passed": null,
+            "scored": null
+          },
+          "m1": {
+            "elapsed": 10.202113332998124,
+            "median_first": 0.9398865204966569,
+            "median_visible": 3.6941609580026125,
+            "visible_answers": 2,
+            "tokens": 384,
+            "generated_tps": 45.90055039770287,
+            "reasoning_characters": 911,
+            "cases": 2,
+            "limited": 2,
+            "passed": null,
+            "scored": null
+          }
+        },
+        "snapshot": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.3192337921797657,
+          "generation_ratio": null,
+          "muse": {
+            "elapsed": 279.3195005840025,
+            "median_first": 275.29793466699994,
+            "median_visible": 278.9845725000014,
+            "visible_answers": 1,
+            "tokens": 116,
+            "generated_tps": 28.59582619640695,
+            "reasoning_characters": 279,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          },
+          "m1": {
+            "elapsed": 211.72858233299485,
+            "median_first": 208.8652959999963,
+            "median_visible": 211.49853637499473,
+            "visible_answers": 1,
+            "tokens": 112,
+            "generated_tps": 38.76664332196096,
+            "reasoning_characters": 290,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          }
+        },
+        "follow": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.3032319545941,
+          "generation_ratio": 1.2928719954470944,
+          "muse": {
+            "elapsed": 7.115239375001693,
+            "median_first": 0.9198485420020006,
+            "median_visible": 4.600738000001002,
+            "visible_answers": 1,
+            "tokens": 192,
+            "generated_tps": 30.829370599614194,
+            "reasoning_characters": 445,
+            "cases": 1,
+            "limited": 1,
+            "passed": null,
+            "scored": null
+          },
+          "m1": {
+            "elapsed": 5.459687624999788,
+            "median_first": 0.6677276670015999,
+            "median_visible": 3.256515583001601,
+            "visible_answers": 1,
+            "tokens": 192,
+            "generated_tps": 39.85842988550119,
+            "reasoning_characters": 424,
+            "cases": 1,
+            "limited": 1,
+            "passed": null,
+            "scored": null
+          }
+        },
+        "default_edit": {
+          "matched_inputs": false,
+          "elapsed_ratio": 10.90164299426407,
+          "generation_ratio": null,
+          "muse": {
+            "elapsed": 10.532557415997871,
+            "median_first": 0.8558966249984223,
+            "median_visible": 10.002215665997937,
+            "visible_answers": 1,
+            "tokens": 416,
+            "generated_tps": 42.88669500392159,
+            "reasoning_characters": 1749,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          },
+          "m1": {
+            "elapsed": 0.9661440409981878,
+            "median_first": 0.5867996660017525,
+            "median_visible": 0.5867997079985798,
+            "visible_answers": 1,
+            "tokens": 31,
+            "generated_tps": 79.08381401538352,
+            "reasoning_characters": 0,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          }
+        },
+        "same_template_edit": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.340805457503614,
+          "generation_ratio": null,
+          "muse": {
+            "elapsed": 7.879433833000803,
+            "median_first": 1.8543764159985585,
+            "median_visible": 7.3385109580012795,
+            "visible_answers": 1,
+            "tokens": 258,
+            "generated_tps": 42.655195164574856,
+            "reasoning_characters": 966,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          },
+          "m1": {
+            "elapsed": 5.876642125003855,
+            "median_first": 1.4723145829993882,
+            "median_visible": 5.693490582998493,
+            "visible_answers": 1,
+            "tokens": 275,
+            "generated_tps": 62.211540215126476,
+            "reasoning_characters": 1055,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          }
+        }
+      },
+      "near-limit": {
+        "default": {
+          "matched_inputs": false,
+          "elapsed_ratio": 1.7365234229814566,
+          "generation_ratio": null,
+          "muse": {
+            "elapsed": 22.549434540997026,
+            "median_first": 0.6410084169983747,
+            "median_visible": null,
+            "visible_answers": 0,
+            "tokens": 576,
+            "generated_tps": 28.746310321518422,
+            "reasoning_characters": 2859,
+            "cases": 3,
+            "limited": 3,
+            "passed": null,
+            "scored": null
+          },
+          "m1": {
+            "elapsed": 12.985390373993141,
+            "median_first": 0.39221291599824326,
+            "median_visible": 0.3922130409991951,
+            "visible_answers": 3,
+            "tokens": 576,
+            "generated_tps": 48.53218051478073,
+            "reasoning_characters": 0,
+            "cases": 3,
+            "limited": 3,
+            "passed": null,
+            "scored": null
+          }
+        },
+        "same_template": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.327919064254804,
+          "generation_ratio": 1.4244537221242992,
+          "muse": {
+            "elapsed": 19.695220165998762,
+            "median_first": 0.6392376660005539,
+            "median_visible": null,
+            "visible_answers": 0,
+            "tokens": 576,
+            "generated_tps": 32.238935485771684,
+            "reasoning_characters": 2918,
+            "cases": 3,
+            "limited": 3,
+            "passed": null,
+            "scored": null
+          },
+          "m1": {
+            "elapsed": 14.831641999997373,
+            "median_first": 0.5155561669962481,
+            "median_visible": null,
+            "visible_answers": 0,
+            "tokens": 576,
+            "generated_tps": 45.922871650032626,
+            "reasoning_characters": 2903,
+            "cases": 3,
+            "limited": 3,
+            "passed": null,
+            "scored": null
+          }
+        },
+        "low": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.3328726902225951,
+          "generation_ratio": 1.484260127543841,
+          "muse": {
+            "elapsed": 13.293641917000059,
+            "median_first": 0.6411157294987788,
+            "median_visible": 1.4354219169981661,
+            "visible_answers": 1,
+            "tokens": 384,
+            "generated_tps": 31.803092678886493,
+            "reasoning_characters": 1048,
+            "cases": 2,
+            "limited": 2,
+            "passed": null,
+            "scored": null
+          },
+          "m1": {
+            "elapsed": 9.973677167006826,
+            "median_first": 0.9405766665040574,
+            "median_visible": 3.579587125503167,
+            "visible_answers": 2,
+            "tokens": 384,
+            "generated_tps": 47.20406239585266,
+            "reasoning_characters": 911,
+            "cases": 2,
+            "limited": 2,
+            "passed": null,
+            "scored": null
+          }
+        },
+        "snapshot": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.4361037335838236,
+          "generation_ratio": 1.2643802112587068,
+          "muse": {
+            "elapsed": 1358.938815333,
+            "median_first": 1354.4045638749994,
+            "median_visible": 1358.5458507080002,
+            "visible_answers": 1,
+            "tokens": 112,
+            "generated_tps": 24.48033617635857,
+            "reasoning_characters": 290,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          },
+          "m1": {
+            "elapsed": 946.267866000002,
+            "median_first": 942.6817204580002,
+            "median_visible": 945.9961358750006,
+            "visible_answers": 1,
+            "tokens": 112,
+            "generated_tps": 30.95245262634841,
+            "reasoning_characters": 290,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          }
+        },
+        "follow": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.6898393029268488,
+          "generation_ratio": 1.672334078330794,
+          "muse": {
+            "elapsed": 9.777155040999787,
+            "median_first": 1.50626333299806,
+            "median_visible": 6.827038874998834,
+            "visible_answers": 1,
+            "tokens": 192,
+            "generated_tps": 23.093036004233475,
+            "reasoning_characters": 486,
+            "cases": 1,
+            "limited": 1,
+            "passed": null,
+            "scored": null
+          },
+          "m1": {
+            "elapsed": 5.785848999999871,
+            "median_first": 0.840131625001959,
+            "median_visible": 3.767531208002765,
+            "visible_answers": 1,
+            "tokens": 192,
+            "generated_tps": 38.619271081999635,
+            "reasoning_characters": 445,
+            "cases": 1,
+            "limited": 1,
+            "passed": null,
+            "scored": null
+          }
+        },
+        "default_edit": {
+          "matched_inputs": false,
+          "elapsed_ratio": 10.87380727265212,
+          "generation_ratio": null,
+          "muse": {
+            "elapsed": 10.459979625000415,
+            "median_first": 0.8620907080003235,
+            "median_visible": 9.918231667001237,
+            "visible_answers": 1,
+            "tokens": 416,
+            "generated_tps": 43.23867504498188,
+            "reasoning_characters": 1749,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          },
+          "m1": {
+            "elapsed": 0.9619427090001409,
+            "median_first": 0.5826367920017219,
+            "median_visible": 0.5826368749985704,
+            "visible_answers": 1,
+            "tokens": 31,
+            "generated_tps": 79.09183235895856,
+            "reasoning_characters": 0,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          }
+        },
+        "same_template_edit": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.1397634009755915,
+          "generation_ratio": null,
+          "muse": {
+            "elapsed": 6.6948947079981735,
+            "median_first": 0.7997249580002972,
+            "median_visible": 6.1668285409978125,
+            "visible_answers": 1,
+            "tokens": 258,
+            "generated_tps": 43.59501267967603,
+            "reasoning_characters": 966,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          },
+          "m1": {
+            "elapsed": 5.873933749993739,
+            "median_first": 1.4796622919966467,
+            "median_visible": 5.691148041994893,
+            "visible_answers": 1,
+            "tokens": 275,
+            "generated_tps": 62.35390840530574,
+            "reasoning_characters": 1055,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          }
+        }
+      },
+      "plain": {
+        "coding": {
+          "matched_inputs": false,
+          "elapsed_ratio": 7.184441378229842,
+          "both_passed": [
+            "coding_edit",
+            "coding_follow",
+            "coding_tests"
+          ],
+          "elapsed_ratio_on_successes": 8.207033916945267,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 6.658385864703466,
+          "same_text": 3,
+          "muse": {
+            "elapsed": 85.85622799900375,
+            "median_elapsed": 21.20538345800196,
+            "median_first": 1.8112775204990612,
+            "median_visible": 19.34949977100041,
+            "visible_answers": 4,
+            "tokens": 3506,
+            "generated_tps": 44.63317142523183,
+            "reasoning_characters": 11870,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 11.950299749005353,
+            "median_elapsed": 3.4698109374985506,
+            "median_first": 1.1554607290054264,
+            "median_visible": 1.155460875001154,
+            "visible_answers": 4,
+            "tokens": 569,
+            "generated_tps": 75.81935647609453,
+            "reasoning_characters": 0,
+            "failed": [
+              "coding_triage"
+            ],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 3,
+            "scored": 4
+          }
+        },
+        "session": {
+          "matched_inputs": false,
+          "elapsed_ratio": 7.184441378229842,
+          "both_passed": [
+            "coding_edit",
+            "coding_follow",
+            "coding_tests"
+          ],
+          "elapsed_ratio_on_successes": 8.207033916945267,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 6.658385864703466,
+          "same_text": 3,
+          "muse": {
+            "elapsed": 85.85622799900375,
+            "median_elapsed": 21.20538345800196,
+            "median_first": 1.8112775204990612,
+            "median_visible": 19.34949977100041,
+            "visible_answers": 4,
+            "tokens": 3506,
+            "generated_tps": 44.63317142523183,
+            "reasoning_characters": 11870,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 11.950299749005353,
+            "median_elapsed": 3.4698109374985506,
+            "median_first": 1.1554607290054264,
+            "median_visible": 1.155460875001154,
+            "visible_answers": 4,
+            "tokens": 569,
+            "generated_tps": 75.81935647609453,
+            "reasoning_characters": 0,
+            "failed": [
+              "coding_triage"
+            ],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 3,
+            "scored": 4
+          }
+        }
+      },
+      "plain-low": {
+        "coding": {
+          "matched_inputs": false,
+          "elapsed_ratio": 3.3591090472351284,
+          "both_passed": [
+            "coding_edit",
+            "coding_follow",
+            "coding_triage",
+            "coding_tests"
+          ],
+          "elapsed_ratio_on_successes": 3.3591090472351284,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 3.5357591876767698,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 85.85622799900375,
+            "median_elapsed": 21.20538345800196,
+            "median_first": 1.8112775204990612,
+            "median_visible": 19.34949977100041,
+            "visible_answers": 4,
+            "tokens": 3506,
+            "generated_tps": 44.63317142523183,
+            "reasoning_characters": 11870,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 25.559226209006738,
+            "median_elapsed": 6.592648666999594,
+            "median_first": 1.5794909580035892,
+            "median_visible": 4.869179396002437,
+            "visible_answers": 4,
+            "tokens": 1358,
+            "generated_tps": 70.50215179065705,
+            "reasoning_characters": 3180,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        },
+        "session": {
+          "matched_inputs": false,
+          "elapsed_ratio": 3.3591090472351284,
+          "both_passed": [
+            "coding_edit",
+            "coding_follow",
+            "coding_triage",
+            "coding_tests"
+          ],
+          "elapsed_ratio_on_successes": 3.3591090472351284,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 3.5357591876767698,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 85.85622799900375,
+            "median_elapsed": 21.20538345800196,
+            "median_first": 1.8112775204990612,
+            "median_visible": 19.34949977100041,
+            "visible_answers": 4,
+            "tokens": 3506,
+            "generated_tps": 44.63317142523183,
+            "reasoning_characters": 11870,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 25.559226209006738,
+            "median_elapsed": 6.592648666999594,
+            "median_first": 1.5794909580035892,
+            "median_visible": 4.869179396002437,
+            "visible_answers": 4,
+            "tokens": 1358,
+            "generated_tps": 70.50215179065705,
+            "reasoning_characters": 3180,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        }
+      },
+      "plain-medium": {
+        "coding": {
+          "matched_inputs": false,
+          "elapsed_ratio": 2.1392479701365534,
+          "both_passed": [
+            "coding_edit",
+            "coding_follow",
+            "coding_triage",
+            "coding_tests"
+          ],
+          "elapsed_ratio_on_successes": 2.1392479701365534,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 2.1995787714986808,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 85.85622799900375,
+            "median_elapsed": 21.20538345800196,
+            "median_first": 1.8112775204990612,
+            "median_visible": 19.34949977100041,
+            "visible_answers": 4,
+            "tokens": 3506,
+            "generated_tps": 44.63317142523183,
+            "reasoning_characters": 11870,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 40.13383637499646,
+            "median_elapsed": 10.51784016649981,
+            "median_first": 1.6777213130008022,
+            "median_visible": 8.725956166501419,
+            "visible_answers": 4,
+            "tokens": 2417,
+            "generated_tps": 72.23642626362252,
+            "reasoning_characters": 7250,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        },
+        "session": {
+          "matched_inputs": false,
+          "elapsed_ratio": 2.1392479701365534,
+          "both_passed": [
+            "coding_edit",
+            "coding_follow",
+            "coding_triage",
+            "coding_tests"
+          ],
+          "elapsed_ratio_on_successes": 2.1392479701365534,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 2.1995787714986808,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 85.85622799900375,
+            "median_elapsed": 21.20538345800196,
+            "median_first": 1.8112775204990612,
+            "median_visible": 19.34949977100041,
+            "visible_answers": 4,
+            "tokens": 3506,
+            "generated_tps": 44.63317142523183,
+            "reasoning_characters": 11870,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 40.13383637499646,
+            "median_elapsed": 10.51784016649981,
+            "median_first": 1.6777213130008022,
+            "median_visible": 8.725956166501419,
+            "visible_answers": 4,
+            "tokens": 2417,
+            "generated_tps": 72.23642626362252,
+            "reasoning_characters": 7250,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        }
+      },
+      "plain-high": {
+        "coding": {
+          "matched_inputs": false,
+          "elapsed_ratio": 1.5757538181220436,
+          "both_passed": [
+            "coding_edit",
+            "coding_follow",
+            "coding_triage",
+            "coding_tests"
+          ],
+          "elapsed_ratio_on_successes": 1.5757538181220436,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 1.701870715638688,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 85.85622799900375,
+            "median_elapsed": 21.20538345800196,
+            "median_first": 1.8112775204990612,
+            "median_visible": 19.34949977100041,
+            "visible_answers": 4,
+            "tokens": 3506,
+            "generated_tps": 44.63317142523183,
+            "reasoning_characters": 11870,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 54.4858130829889,
+            "median_elapsed": 11.865483332996519,
+            "median_first": 1.6816869164977106,
+            "median_visible": 10.607674916496762,
+            "visible_answers": 4,
+            "tokens": 3297,
+            "generated_tps": 68.99156321849266,
+            "reasoning_characters": 11093,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        },
+        "session": {
+          "matched_inputs": false,
+          "elapsed_ratio": 1.5757538181220436,
+          "both_passed": [
+            "coding_edit",
+            "coding_follow",
+            "coding_triage",
+            "coding_tests"
+          ],
+          "elapsed_ratio_on_successes": 1.5757538181220436,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 1.701870715638688,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 85.85622799900375,
+            "median_elapsed": 21.20538345800196,
+            "median_first": 1.8112775204990612,
+            "median_visible": 19.34949977100041,
+            "visible_answers": 4,
+            "tokens": 3506,
+            "generated_tps": 44.63317142523183,
+            "reasoning_characters": 11870,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 54.4858130829889,
+            "median_elapsed": 11.865483332996519,
+            "median_first": 1.6816869164977106,
+            "median_visible": 10.607674916496762,
+            "visible_answers": 4,
+            "tokens": 3297,
+            "generated_tps": 68.99156321849266,
+            "reasoning_characters": 11093,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        }
+      },
+      "plain-xhigh": {
+        "coding": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.3712792349956262,
+          "both_passed": [
+            "coding_edit",
+            "coding_follow",
+            "coding_triage",
+            "coding_tests"
+          ],
+          "elapsed_ratio_on_successes": 1.3712792349956262,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 1.37333926706045,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 85.85622799900375,
+            "median_elapsed": 21.20538345800196,
+            "median_first": 1.8112775204990612,
+            "median_visible": 19.34949977100041,
+            "visible_answers": 4,
+            "tokens": 3506,
+            "generated_tps": 44.63317142523183,
+            "reasoning_characters": 11870,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 62.61031729199749,
+            "median_elapsed": 15.733168916998693,
+            "median_first": 1.6746946665007272,
+            "median_visible": 14.055245562500204,
+            "visible_answers": 4,
+            "tokens": 3677,
+            "generated_tps": 65.72074025092341,
+            "reasoning_characters": 12303,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        },
+        "session": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.3712792349956262,
+          "both_passed": [
+            "coding_edit",
+            "coding_follow",
+            "coding_triage",
+            "coding_tests"
+          ],
+          "elapsed_ratio_on_successes": 1.3712792349956262,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 1.37333926706045,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 85.85622799900375,
+            "median_elapsed": 21.20538345800196,
+            "median_first": 1.8112775204990612,
+            "median_visible": 19.34949977100041,
+            "visible_answers": 4,
+            "tokens": 3506,
+            "generated_tps": 44.63317142523183,
+            "reasoning_characters": 11870,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 62.61031729199749,
+            "median_elapsed": 15.733168916998693,
+            "median_first": 1.6746946665007272,
+            "median_visible": 14.055245562500204,
+            "visible_answers": 4,
+            "tokens": 3677,
+            "generated_tps": 65.72074025092341,
+            "reasoning_characters": 12303,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        }
+      },
+      "repos": {
+        "coding": {
+          "matched_inputs": false,
+          "elapsed_ratio": 2.08345199327897,
+          "both_passed": [
+            "coding_config",
+            "coding_branch",
+            "coding_port",
+            "coding_fallback"
+          ],
+          "elapsed_ratio_on_successes": 2.08345199327897,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 8.070802631543426,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 232.08971945799567,
+            "median_elapsed": 33.7997268955005,
+            "median_first": 1.0541884794947691,
+            "median_visible": 32.66364143749888,
+            "visible_answers": 4,
+            "tokens": 3103,
+            "generated_tps": 33.79142068043805,
+            "reasoning_characters": 11657,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 111.39672054201219,
+            "median_elapsed": 1.8585092295033974,
+            "median_first": 0.8033412915028748,
+            "median_visible": 0.8033414375022403,
+            "visible_answers": 4,
+            "tokens": 169,
+            "generated_tps": 48.6767466129113,
+            "reasoning_characters": 0,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        },
+        "session": {
+          "matched_inputs": false,
+          "elapsed_ratio": 2.08345199327897,
+          "both_passed": [
+            "coding_config",
+            "coding_branch",
+            "coding_port",
+            "coding_fallback"
+          ],
+          "elapsed_ratio_on_successes": 2.08345199327897,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 8.070802631543426,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 232.08971945799567,
+            "median_elapsed": 33.7997268955005,
+            "median_first": 1.0541884794947691,
+            "median_visible": 32.66364143749888,
+            "visible_answers": 4,
+            "tokens": 3103,
+            "generated_tps": 33.79142068043805,
+            "reasoning_characters": 11657,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 111.39672054201219,
+            "median_elapsed": 1.8585092295033974,
+            "median_first": 0.8033412915028748,
+            "median_visible": 0.8033414375022403,
+            "visible_answers": 4,
+            "tokens": 169,
+            "generated_tps": 48.6767466129113,
+            "reasoning_characters": 0,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        }
+      },
+      "repos-xhigh": {
+        "coding": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.468158138611966,
+          "both_passed": [
+            "coding_config",
+            "coding_branch",
+            "coding_port",
+            "coding_fallback"
+          ],
+          "elapsed_ratio_on_successes": 1.468158138611966,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 1.8126911621236146,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 232.08971945799567,
+            "median_elapsed": 33.7997268955005,
+            "median_first": 1.0541884794947691,
+            "median_visible": 32.66364143749888,
+            "visible_answers": 4,
+            "tokens": 3103,
+            "generated_tps": 33.79142068043805,
+            "reasoning_characters": 11657,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 158.08223470900703,
+            "median_elapsed": 15.901293708502635,
+            "median_first": 0.7682090210000752,
+            "median_visible": 15.176812354002323,
+            "visible_answers": 4,
+            "tokens": 2891,
+            "generated_tps": 58.13710374300267,
+            "reasoning_characters": 10714,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        },
+        "session": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.468158138611966,
+          "both_passed": [
+            "coding_config",
+            "coding_branch",
+            "coding_port",
+            "coding_fallback"
+          ],
+          "elapsed_ratio_on_successes": 1.468158138611966,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 1.8126911621236146,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 232.08971945799567,
+            "median_elapsed": 33.7997268955005,
+            "median_first": 1.0541884794947691,
+            "median_visible": 32.66364143749888,
+            "visible_answers": 4,
+            "tokens": 3103,
+            "generated_tps": 33.79142068043805,
+            "reasoning_characters": 11657,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 158.08223470900703,
+            "median_elapsed": 15.901293708502635,
+            "median_first": 0.7682090210000752,
+            "median_visible": 15.176812354002323,
+            "visible_answers": 4,
+            "tokens": 2891,
+            "generated_tps": 58.13710374300267,
+            "reasoning_characters": 10714,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        }
+      },
+      "default": {
+        "refactors": {
+          "matched_inputs": false,
+          "elapsed_ratio": 8.971167294838631,
+          "both_passed": [
+            "refactor_name",
+            "refactor_guard",
+            "refactor_multi",
+            "refactor_delete",
+            "refactor_insert",
+            "refactor_return",
+            "refactor_identifier",
+            "refactor_literal"
+          ],
+          "elapsed_ratio_on_successes": 8.971167294838631,
+          "m1_finished_sooner": 8,
+          "median_case_ratio": 9.117159673745736,
+          "same_text": 8,
+          "muse": {
+            "elapsed": 129.20848245800153,
+            "median_elapsed": 16.139501916501104,
+            "median_first": 1.3554011875003198,
+            "median_visible": 14.500099645500086,
+            "visible_answers": 8,
+            "tokens": 5438,
+            "generated_tps": 46.13312488850277,
+            "reasoning_characters": 20339,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 0,
+            "passed": 8,
+            "scored": 8
+          },
+          "m1": {
+            "elapsed": 14.402638833002129,
+            "median_elapsed": 1.7687399165006354,
+            "median_first": 0.9957014374958817,
+            "median_visible": 0.9957015629988746,
+            "visible_answers": 8,
+            "tokens": 806,
+            "generated_tps": 125.41356289270372,
+            "reasoning_characters": 0,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 0,
+            "passed": 8,
+            "scored": 8
+          }
+        },
+        "session": {
+          "matched_inputs": false,
+          "elapsed_ratio": 8.971167294838631,
+          "both_passed": [
+            "refactor_name",
+            "refactor_guard",
+            "refactor_multi",
+            "refactor_delete",
+            "refactor_insert",
+            "refactor_return",
+            "refactor_identifier",
+            "refactor_literal"
+          ],
+          "elapsed_ratio_on_successes": 8.971167294838631,
+          "m1_finished_sooner": 8,
+          "median_case_ratio": 9.117159673745736,
+          "same_text": 8,
+          "muse": {
+            "elapsed": 129.20848245800153,
+            "median_elapsed": 16.139501916501104,
+            "median_first": 1.3554011875003198,
+            "median_visible": 14.500099645500086,
+            "visible_answers": 8,
+            "tokens": 5438,
+            "generated_tps": 46.13312488850277,
+            "reasoning_characters": 20339,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 0,
+            "passed": 8,
+            "scored": 8
+          },
+          "m1": {
+            "elapsed": 14.402638833002129,
+            "median_elapsed": 1.7687399165006354,
+            "median_first": 0.9957014374958817,
+            "median_visible": 0.9957015629988746,
+            "visible_answers": 8,
+            "tokens": 806,
+            "generated_tps": 125.41356289270372,
+            "reasoning_characters": 0,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 0,
+            "passed": 8,
+            "scored": 8
+          }
+        }
+      },
+      "xhigh": {
+        "refactors": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.6624219206483193,
+          "both_passed": [
+            "refactor_name",
+            "refactor_guard",
+            "refactor_multi",
+            "refactor_delete",
+            "refactor_insert",
+            "refactor_return",
+            "refactor_identifier",
+            "refactor_literal"
+          ],
+          "elapsed_ratio_on_successes": 1.6624219206483193,
+          "m1_finished_sooner": 8,
+          "median_case_ratio": 1.6249377166382506,
+          "same_text": 8,
+          "muse": {
+            "elapsed": 129.20848245800153,
+            "median_elapsed": 16.139501916501104,
+            "median_first": 1.3554011875003198,
+            "median_visible": 14.500099645500086,
+            "visible_answers": 8,
+            "tokens": 5438,
+            "generated_tps": 46.13312488850277,
+            "reasoning_characters": 20339,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 0,
+            "passed": 8,
+            "scored": 8
+          },
+          "m1": {
+            "elapsed": 77.72303820898378,
+            "median_elapsed": 9.896834812498128,
+            "median_first": 1.2879493544969591,
+            "median_visible": 9.10751502099447,
+            "visible_answers": 8,
+            "tokens": 4871,
+            "generated_tps": 72.63061082096245,
+            "reasoning_characters": 17969,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 0,
+            "passed": 8,
+            "scored": 8
+          }
+        },
+        "session": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.6624219206483193,
+          "both_passed": [
+            "refactor_name",
+            "refactor_guard",
+            "refactor_multi",
+            "refactor_delete",
+            "refactor_insert",
+            "refactor_return",
+            "refactor_identifier",
+            "refactor_literal"
+          ],
+          "elapsed_ratio_on_successes": 1.6624219206483193,
+          "m1_finished_sooner": 8,
+          "median_case_ratio": 1.6249377166382506,
+          "same_text": 8,
+          "muse": {
+            "elapsed": 129.20848245800153,
+            "median_elapsed": 16.139501916501104,
+            "median_first": 1.3554011875003198,
+            "median_visible": 14.500099645500086,
+            "visible_answers": 8,
+            "tokens": 5438,
+            "generated_tps": 46.13312488850277,
+            "reasoning_characters": 20339,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 0,
+            "passed": 8,
+            "scored": 8
+          },
+          "m1": {
+            "elapsed": 77.72303820898378,
+            "median_elapsed": 9.896834812498128,
+            "median_first": 1.2879493544969591,
+            "median_visible": 9.10751502099447,
+            "visible_answers": 8,
+            "tokens": 4871,
+            "generated_tps": 72.63061082096245,
+            "reasoning_characters": 17969,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 0,
+            "passed": 8,
+            "scored": 8
+          }
+        }
+      },
+      "edits": {
+        "refactors": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.2525371551338258,
+          "both_passed": [
+            "refactor_name",
+            "refactor_guard",
+            "refactor_multi",
+            "refactor_delete",
+            "refactor_insert",
+            "refactor_return",
+            "refactor_identifier",
+            "refactor_literal"
+          ],
+          "elapsed_ratio_on_successes": 1.2525371551338258,
+          "m1_finished_sooner": 7,
+          "median_case_ratio": 1.2352175764404123,
+          "same_text": 8,
+          "muse": {
+            "elapsed": 47.82772137599386,
+            "median_elapsed": 6.150870687499264,
+            "median_first": 1.3620101044980402,
+            "median_visible": 4.466921354000078,
+            "visible_answers": 8,
+            "tokens": 1824,
+            "generated_tps": 49.16460526766469,
+            "reasoning_characters": 4307,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 0,
+            "passed": 8,
+            "scored": 8
+          },
+          "m1": {
+            "elapsed": 38.184672749994206,
+            "median_elapsed": 5.189142208499106,
+            "median_first": 1.0975113120002788,
+            "median_visible": 4.326794542001153,
+            "visible_answers": 8,
+            "tokens": 2062,
+            "generated_tps": 70.60986019655857,
+            "reasoning_characters": 5362,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 0,
+            "passed": 8,
+            "scored": 8
+          }
+        },
+        "session": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.2525371551338258,
+          "both_passed": [
+            "refactor_name",
+            "refactor_guard",
+            "refactor_multi",
+            "refactor_delete",
+            "refactor_insert",
+            "refactor_return",
+            "refactor_identifier",
+            "refactor_literal"
+          ],
+          "elapsed_ratio_on_successes": 1.2525371551338258,
+          "m1_finished_sooner": 7,
+          "median_case_ratio": 1.2352175764404123,
+          "same_text": 8,
+          "muse": {
+            "elapsed": 47.82772137599386,
+            "median_elapsed": 6.150870687499264,
+            "median_first": 1.3620101044980402,
+            "median_visible": 4.466921354000078,
+            "visible_answers": 8,
+            "tokens": 1824,
+            "generated_tps": 49.16460526766469,
+            "reasoning_characters": 4307,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 0,
+            "passed": 8,
+            "scored": 8
+          },
+          "m1": {
+            "elapsed": 38.184672749994206,
+            "median_elapsed": 5.189142208499106,
+            "median_first": 1.0975113120002788,
+            "median_visible": 4.326794542001153,
+            "visible_answers": 8,
+            "tokens": 2062,
+            "generated_tps": 70.60986019655857,
+            "reasoning_characters": 5362,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 0,
+            "passed": 8,
+            "scored": 8
+          }
+        }
+      },
+      "project": {
+        "fresh": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.3484368340721022,
+          "generation_ratio": 1.30178042018868,
+          "both_passed": [
+            "fresh"
+          ],
+          "elapsed_ratio_on_successes": 1.3484368340721022,
+          "m1_finished_sooner": 1,
+          "median_case_ratio": 1.3484368340721022,
+          "same_text": 1,
+          "muse": {
+            "elapsed": 599.3827945000012,
+            "median_elapsed": 599.3827945000012,
+            "median_first": 595.7146997920026,
+            "median_visible": 599.0343559590001,
+            "visible_answers": 1,
+            "tokens": 98,
+            "generated_tps": 26.444246324525043,
+            "reasoning_characters": 236,
+            "failed": [],
+            "hits": 3,
+            "possible": 3,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          },
+          "m1": {
+            "elapsed": 444.501944292002,
+            "median_elapsed": 444.501944292002,
+            "median_first": 441.68419204199745,
+            "median_visible": 444.25642062499537,
+            "visible_answers": 1,
+            "tokens": 98,
+            "generated_tps": 34.424602091913165,
+            "reasoning_characters": 236,
+            "failed": [],
+            "hits": 3,
+            "possible": 3,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          }
+        },
+        "session": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.8173966894850824,
+          "both_passed": [
+            "fresh",
+            "long_lookup_1",
+            "long_lookup_2",
+            "long_lookup_3",
+            "long_lookup_4",
+            "coding_edit",
+            "coding_follow",
+            "coding_triage",
+            "coding_tests",
+            "edit_12772_path",
+            "edit_12857_excerpt",
+            "edit_12942_path",
+            "edit_13027_excerpt",
+            "edit_13112_path",
+            "edit_13197_excerpt",
+            "edit_13282_path",
+            "edit_13367_excerpt",
+            "edit_13452_path",
+            "edit_13537_excerpt",
+            "edit_13622_path",
+            "edit_13707_excerpt",
+            "edit_12772_excerpt",
+            "edit_12857_path",
+            "edit_12942_excerpt",
+            "edit_13027_path",
+            "edit_13112_excerpt",
+            "edit_13197_path",
+            "edit_13282_excerpt",
+            "edit_13367_path",
+            "edit_13452_excerpt",
+            "edit_13537_path",
+            "edit_13622_excerpt",
+            "edit_13707_path",
+            "long_fileedit"
+          ],
+          "elapsed_ratio_on_successes": 1.765420632840568,
+          "m1_finished_sooner": 43,
+          "median_case_ratio": 2.7907804722681453,
+          "same_text": 34,
+          "muse": {
+            "elapsed": 1232.1053232090344,
+            "median_elapsed": 12.591088667002623,
+            "median_first": 2.0554150829993887,
+            "median_visible": 10.584424083001068,
+            "visible_answers": 42,
+            "tokens": 7686,
+            "generated_tps": 14.506447682596031,
+            "reasoning_characters": 17783,
+            "failed": [],
+            "hits": 15,
+            "possible": 15,
+            "cases": 43,
+            "limited": 9,
+            "passed": 34,
+            "scored": 34
+          },
+          "m1": {
+            "elapsed": 677.9506809589948,
+            "median_elapsed": 5.587153833002958,
+            "median_first": 0.7269762089999858,
+            "median_visible": 3.8591289579999284,
+            "visible_answers": 41,
+            "tokens": 7489,
+            "generated_tps": 38.67386837053504,
+            "reasoning_characters": 17371,
+            "failed": [],
+            "hits": 15,
+            "possible": 15,
+            "cases": 43,
+            "limited": 9,
+            "passed": 34,
+            "scored": 34
+          }
+        },
+        "follow": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.4227425366460849,
+          "generation_ratio": 1.4057955031291092,
+          "both_passed": [],
+          "elapsed_ratio_on_successes": null,
+          "m1_finished_sooner": 1,
+          "median_case_ratio": 1.4227425366460849,
+          "same_text": 0,
+          "muse": {
+            "elapsed": 7.949081416998524,
+            "median_elapsed": 7.949081416998524,
+            "median_first": 1.1433961250004359,
+            "median_visible": 5.163530249999894,
+            "visible_answers": 1,
+            "tokens": 192,
+            "generated_tps": 28.064771114904744,
+            "reasoning_characters": 445,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 1,
+            "limited": 1,
+            "passed": 0,
+            "scored": 0
+          },
+          "m1": {
+            "elapsed": 5.587153833002958,
+            "median_elapsed": 5.587153833002958,
+            "median_first": 0.7459907500015106,
+            "median_visible": 3.8806545409970568,
+            "visible_answers": 1,
+            "tokens": 192,
+            "generated_tps": 39.4533290296808,
+            "reasoning_characters": 508,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 1,
+            "limited": 1,
+            "passed": 0,
+            "scored": 0
+          }
+        },
+        "writing": {
+          "matched_inputs": true,
+          "elapsed_ratio": 2.425228989453611,
+          "generation_ratio": 2.382960515332768,
+          "both_passed": [],
+          "elapsed_ratio_on_successes": null,
+          "m1_finished_sooner": 8,
+          "median_case_ratio": 2.1093164117345773,
+          "same_text": 0,
+          "muse": {
+            "elapsed": 136.55725512600839,
+            "median_elapsed": 16.053403562502353,
+            "median_first": 1.139227812500394,
+            "median_visible": 6.788484334003442,
+            "visible_answers": 7,
+            "tokens": 1536,
+            "generated_tps": 12.487707289628428,
+            "reasoning_characters": 4362,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 8,
+            "passed": 0,
+            "scored": 0
+          },
+          "m1": {
+            "elapsed": 56.30695316600759,
+            "median_elapsed": 6.836843124503503,
+            "median_first": 0.6086303960000805,
+            "median_visible": 3.5531124789995374,
+            "visible_answers": 6,
+            "tokens": 1536,
+            "generated_tps": 29.757713398217724,
+            "reasoning_characters": 4808,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 8,
+            "limited": 8,
+            "passed": 0,
+            "scored": 0
+          }
+        },
+        "lookups": {
+          "matched_inputs": true,
+          "elapsed_ratio": 3.5312378064179097,
+          "both_passed": [
+            "long_lookup_1",
+            "long_lookup_2",
+            "long_lookup_3",
+            "long_lookup_4"
+          ],
+          "elapsed_ratio_on_successes": 3.5312378064179097,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 3.4599967318122475,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 55.23675441600062,
+            "median_elapsed": 13.83041512500131,
+            "median_first": 1.9686978539994016,
+            "median_visible": 12.998977687500883,
+            "visible_answers": 4,
+            "tokens": 523,
+            "generated_tps": 10.98469866318155,
+            "reasoning_characters": 1421,
+            "failed": [],
+            "hits": 12,
+            "possible": 12,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 15.642320750986983,
+            "median_elapsed": 3.9699530214966217,
+            "median_first": 0.468118583499745,
+            "median_visible": 3.7249552919965936,
+            "visible_answers": 4,
+            "tokens": 440,
+            "generated_tps": 31.8150969797001,
+            "reasoning_characters": 1124,
+            "failed": [],
+            "hits": 12,
+            "possible": 12,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        },
+        "coding": {
+          "matched_inputs": true,
+          "elapsed_ratio": 2.9164932705601956,
+          "both_passed": [
+            "coding_edit",
+            "coding_follow",
+            "coding_triage",
+            "coding_tests"
+          ],
+          "elapsed_ratio_on_successes": 2.9164932705601956,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 2.952532153794439,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 78.86108583399255,
+            "median_elapsed": 19.514547708498867,
+            "median_first": 4.231023582997295,
+            "median_visible": 13.120351833498717,
+            "visible_answers": 4,
+            "tokens": 1011,
+            "generated_tps": 16.212746057700958,
+            "reasoning_characters": 1814,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 27.039694084000075,
+            "median_elapsed": 6.709010166501685,
+            "median_first": 1.9533307920028165,
+            "median_visible": 4.762738895999064,
+            "visible_answers": 4,
+            "tokens": 1005,
+            "generated_tps": 51.979092480700864,
+            "reasoning_characters": 1751,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        },
+        "edit_path": {
+          "matched_inputs": true,
+          "elapsed_ratio": 2.2304373935043067,
+          "both_passed": [
+            "edit_12772_path",
+            "edit_12942_path",
+            "edit_13112_path",
+            "edit_13282_path",
+            "edit_13452_path",
+            "edit_13622_path",
+            "edit_12857_path",
+            "edit_13027_path",
+            "edit_13197_path",
+            "edit_13367_path",
+            "edit_13537_path",
+            "edit_13707_path"
+          ],
+          "elapsed_ratio_on_successes": 2.2304373935043067,
+          "m1_finished_sooner": 12,
+          "median_case_ratio": 2.190256763710442,
+          "same_text": 12,
+          "muse": {
+            "elapsed": 157.30938187401625,
+            "median_elapsed": 12.983288791499945,
+            "median_first": 1.9093194380038767,
+            "median_visible": 11.30920404149947,
+            "visible_answers": 12,
+            "tokens": 1893,
+            "generated_tps": 14.039322178110842,
+            "reasoning_characters": 5360,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 12,
+            "limited": 0,
+            "passed": 12,
+            "scored": 12
+          },
+          "m1": {
+            "elapsed": 70.52849021099973,
+            "median_elapsed": 5.702925749999849,
+            "median_first": 0.7234213129995624,
+            "median_visible": 4.3107562709992635,
+            "visible_answers": 12,
+            "tokens": 1888,
+            "generated_tps": 30.35779716322952,
+            "reasoning_characters": 5211,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 12,
+            "limited": 0,
+            "passed": 12,
+            "scored": 12
+          }
+        },
+        "edits": {
+          "matched_inputs": true,
+          "elapsed_ratio": 2.621092141571324,
+          "both_passed": [
+            "edit_12772_path",
+            "edit_12857_excerpt",
+            "edit_12942_path",
+            "edit_13027_excerpt",
+            "edit_13112_path",
+            "edit_13197_excerpt",
+            "edit_13282_path",
+            "edit_13367_excerpt",
+            "edit_13452_path",
+            "edit_13537_excerpt",
+            "edit_13622_path",
+            "edit_13707_excerpt",
+            "edit_12772_excerpt",
+            "edit_12857_path",
+            "edit_12942_excerpt",
+            "edit_13027_path",
+            "edit_13112_excerpt",
+            "edit_13197_path",
+            "edit_13282_excerpt",
+            "edit_13367_path",
+            "edit_13452_excerpt",
+            "edit_13537_path",
+            "edit_13622_excerpt",
+            "edit_13707_path"
+          ],
+          "elapsed_ratio_on_successes": 2.621092141571324,
+          "m1_finished_sooner": 24,
+          "median_case_ratio": 2.674534542649293,
+          "same_text": 24,
+          "muse": {
+            "elapsed": 291.8208863330292,
+            "median_elapsed": 12.006133104499895,
+            "median_first": 2.4530032290022064,
+            "median_visible": 10.325872707999224,
+            "visible_answers": 24,
+            "tokens": 3410,
+            "generated_tps": 14.336241130896406,
+            "reasoning_characters": 9311,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 24,
+            "limited": 0,
+            "passed": 24,
+            "scored": 24
+          },
+          "m1": {
+            "elapsed": 111.3356076669952,
+            "median_elapsed": 4.287671311998565,
+            "median_first": 0.898532270501164,
+            "median_visible": 3.6537207914989267,
+            "visible_answers": 24,
+            "tokens": 3302,
+            "generated_tps": 36.29034828807643,
+            "reasoning_characters": 8750,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 24,
+            "limited": 0,
+            "passed": 24,
+            "scored": 24
+          }
+        },
+        "edit_excerpt": {
+          "matched_inputs": true,
+          "elapsed_ratio": 3.296275572614606,
+          "both_passed": [
+            "edit_12857_excerpt",
+            "edit_13027_excerpt",
+            "edit_13197_excerpt",
+            "edit_13367_excerpt",
+            "edit_13537_excerpt",
+            "edit_13707_excerpt",
+            "edit_12772_excerpt",
+            "edit_12942_excerpt",
+            "edit_13112_excerpt",
+            "edit_13282_excerpt",
+            "edit_13452_excerpt",
+            "edit_13622_excerpt"
+          ],
+          "elapsed_ratio_on_successes": 3.296275572614606,
+          "m1_finished_sooner": 12,
+          "median_case_ratio": 3.087186638424458,
+          "same_text": 12,
+          "muse": {
+            "elapsed": 134.51150445901294,
+            "median_elapsed": 11.57332218800002,
+            "median_first": 2.6991954170007375,
+            "median_visible": 9.519324020999193,
+            "visible_answers": 12,
+            "tokens": 1517,
+            "generated_tps": 14.725477545190238,
+            "reasoning_characters": 3951,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 12,
+            "limited": 0,
+            "passed": 12,
+            "scored": 12
+          },
+          "m1": {
+            "elapsed": 40.80711745599547,
+            "median_elapsed": 3.6753158335013723,
+            "median_first": 1.020250166500773,
+            "median_visible": 3.3157934164992184,
+            "visible_answers": 12,
+            "tokens": 1414,
+            "generated_tps": 49.13999402469016,
+            "reasoning_characters": 3539,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 12,
+            "limited": 0,
+            "passed": 12,
+            "scored": 12
+          }
+        },
+        "long_fileedit": {
+          "matched_inputs": true,
+          "elapsed_ratio": 3.55234305336795,
+          "generation_ratio": 4.736776080138848,
+          "both_passed": [
+            "long_fileedit"
+          ],
+          "elapsed_ratio_on_successes": 3.55234305336795,
+          "m1_finished_sooner": 1,
+          "median_case_ratio": 3.55234305336795,
+          "same_text": 1,
+          "muse": {
+            "elapsed": 62.29746558300394,
+            "median_elapsed": 62.29746558300394,
+            "median_first": 13.80621945799794,
+            "median_visible": 17.405085915997915,
+            "visible_answers": 1,
+            "tokens": 916,
+            "generated_tps": 18.869385159564956,
+            "reasoning_characters": 194,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          },
+          "m1": {
+            "elapsed": 17.537007165999967,
+            "median_elapsed": 17.537007165999967,
+            "median_first": 7.29982362499868,
+            "median_visible": 8.486770791001618,
+            "visible_answers": 1,
+            "tokens": 916,
+            "generated_tps": 89.38005227075425,
+            "reasoning_characters": 194,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          }
+        }
+      },
+      "switch": {
+        "a_open": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.3285698225295408,
+          "generation_ratio": 1.3220539249254646,
+          "both_passed": [
+            "a_open"
+          ],
+          "elapsed_ratio_on_successes": 1.3285698225295408,
+          "m1_finished_sooner": 1,
+          "median_case_ratio": 1.3285698225295408,
+          "same_text": 1,
+          "muse": {
+            "elapsed": 381.89405645800434,
+            "median_elapsed": 381.89405645800434,
+            "median_first": 378.6377907080023,
+            "median_visible": 381.5556534580028,
+            "visible_answers": 1,
+            "tokens": 97,
+            "generated_tps": 29.481623236659765,
+            "reasoning_characters": 256,
+            "failed": [],
+            "hits": 3,
+            "possible": 3,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          },
+          "m1": {
+            "elapsed": 287.44748674999573,
+            "median_elapsed": 287.44748674999573,
+            "median_first": 284.98445124999853,
+            "median_visible": 287.213246583,
+            "visible_answers": 1,
+            "tokens": 97,
+            "generated_tps": 38.97629571319982,
+            "reasoning_characters": 258,
+            "failed": [],
+            "hits": 3,
+            "possible": 3,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          }
+        },
+        "session": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.4910389119671335,
+          "both_passed": [
+            "a_open",
+            "a_return",
+            "b_open",
+            "a_switch",
+            "b_switch",
+            "a_again",
+            "b_again"
+          ],
+          "elapsed_ratio_on_successes": 1.489071586397716,
+          "m1_finished_sooner": 10,
+          "median_case_ratio": 1.5413304527797655,
+          "same_text": 8,
+          "muse": {
+            "elapsed": 793.105398374013,
+            "median_elapsed": 3.5350122500021826,
+            "median_first": 0.7631448954998632,
+            "median_visible": 3.5321612085026572,
+            "visible_answers": 10,
+            "tokens": 874,
+            "generated_tps": 30.7238694334801,
+            "reasoning_characters": 2640,
+            "failed": [],
+            "hits": 11,
+            "possible": 11,
+            "cases": 10,
+            "limited": 0,
+            "passed": 7,
+            "scored": 7
+          },
+          "m1": {
+            "elapsed": 531.9146214149878,
+            "median_elapsed": 2.527677957998094,
+            "median_first": 0.5343911665004271,
+            "median_visible": 2.467958020999504,
+            "visible_answers": 10,
+            "tokens": 838,
+            "generated_tps": 42.31565839963352,
+            "reasoning_characters": 2488,
+            "failed": [],
+            "hits": 11,
+            "possible": 11,
+            "cases": 10,
+            "limited": 0,
+            "passed": 7,
+            "scored": 7
+          }
+        },
+        "interruptions": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.6642979632191692,
+          "both_passed": [],
+          "elapsed_ratio_on_successes": null,
+          "m1_finished_sooner": 3,
+          "median_case_ratio": 1.5607577664373786,
+          "same_text": 1,
+          "muse": {
+            "elapsed": 9.939161916001467,
+            "median_elapsed": 3.316923082995345,
+            "median_first": 0.4318012079966138,
+            "median_visible": 3.316157082997961,
+            "visible_answers": 3,
+            "tokens": 325,
+            "generated_tps": 38.23887572171049,
+            "reasoning_characters": 1169,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 3,
+            "limited": 0,
+            "passed": 0,
+            "scored": 0
+          },
+          "m1": {
+            "elapsed": 5.971984666000935,
+            "median_elapsed": 2.1794574160012417,
+            "median_first": 0.49656962500012014,
+            "median_visible": 2.087069250002969,
+            "visible_answers": 3,
+            "tokens": 251,
+            "generated_tps": 63.16023713454463,
+            "reasoning_characters": 901,
+            "failed": [],
+            "hits": 0,
+            "possible": 0,
+            "cases": 3,
+            "limited": 0,
+            "passed": 0,
+            "scored": 0
+          }
+        },
+        "a_return": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.687332922646789,
+          "both_passed": [
+            "a_return"
+          ],
+          "elapsed_ratio_on_successes": 1.687332922646789,
+          "m1_finished_sooner": 1,
+          "median_case_ratio": 1.687332922646789,
+          "same_text": 1,
+          "muse": {
+            "elapsed": 3.879844041999604,
+            "median_elapsed": 3.879844041999604,
+            "median_first": 0.9699488339974778,
+            "median_visible": 3.709188250002626,
+            "visible_answers": 1,
+            "tokens": 76,
+            "generated_tps": 25.774124028161634,
+            "reasoning_characters": 208,
+            "failed": [],
+            "hits": 1,
+            "possible": 1,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          },
+          "m1": {
+            "elapsed": 2.299394499998016,
+            "median_elapsed": 2.299394499998016,
+            "median_first": 0.572212708000734,
+            "median_visible": 2.1802109999989625,
+            "visible_answers": 1,
+            "tokens": 68,
+            "generated_tps": 38.7915159310025,
+            "reasoning_characters": 179,
+            "failed": [],
+            "hits": 1,
+            "possible": 1,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          }
+        },
+        "b_open": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.7017844644351996,
+          "generation_ratio": 1.2788922093360877,
+          "both_passed": [
+            "b_open"
+          ],
+          "elapsed_ratio_on_successes": 1.7017844644351996,
+          "m1_finished_sooner": 1,
+          "median_case_ratio": 1.7017844644351996,
+          "same_text": 1,
+          "muse": {
+            "elapsed": 384.0593652500029,
+            "median_elapsed": 384.0593652500029,
+            "median_first": 380.6120948340031,
+            "median_visible": 383.71268350000173,
+            "visible_answers": 1,
+            "tokens": 104,
+            "generated_tps": 29.878712015728816,
+            "reasoning_characters": 256,
+            "failed": [],
+            "hits": 3,
+            "possible": 3,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          },
+          "m1": {
+            "elapsed": 225.68038037500082,
+            "median_elapsed": 225.68038037500082,
+            "median_first": 222.98486750000302,
+            "median_visible": 225.4456452500017,
+            "visible_answers": 1,
+            "tokens": 104,
+            "generated_tps": 38.21165202191214,
+            "reasoning_characters": 258,
+            "failed": [],
+            "hits": 3,
+            "possible": 3,
+            "cases": 1,
+            "limited": 0,
+            "passed": 1,
+            "scored": 1
+          }
+        },
+        "switches": {
+          "matched_inputs": true,
+          "elapsed_ratio": 1.2679500779371837,
+          "both_passed": [
+            "a_switch",
+            "b_switch",
+            "a_again",
+            "b_again"
+          ],
+          "elapsed_ratio_on_successes": 1.2679500779371837,
+          "m1_finished_sooner": 4,
+          "median_case_ratio": 1.2506017329249253,
+          "same_text": 4,
+          "muse": {
+            "elapsed": 13.332970708004723,
+            "median_elapsed": 3.451608583000052,
+            "median_first": 0.7561127500011935,
+            "median_visible": 3.3655783540016273,
+            "visible_answers": 4,
+            "tokens": 272,
+            "generated_tps": 26.568121846644175,
+            "reasoning_characters": 751,
+            "failed": [],
+            "hits": 4,
+            "possible": 4,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          },
+          "m1": {
+            "elapsed": 10.515375123992271,
+            "median_elapsed": 2.527677957998094,
+            "median_first": 0.3865166249961476,
+            "median_visible": 2.467958020999504,
+            "visible_answers": 4,
+            "tokens": 318,
+            "generated_tps": 35.865328097087314,
+            "reasoning_characters": 892,
+            "failed": [],
+            "hits": 4,
+            "possible": 4,
+            "cases": 4,
+            "limited": 0,
+            "passed": 4,
+            "scored": 4
+          }
+        }
+      }
+    },
+    "memory": {
+      "native": {
+        "muse": {
+          "observations": 20,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 19.072006225585938,
+          "ac": true
+        },
+        "m1": {
+          "observations": 15,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 19.131637573242188,
+          "ac": true
+        }
+      },
+      "near-limit": {
+        "muse": {
+          "observations": 74,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 20.052520751953125,
+          "ac": true
+        },
+        "m1": {
+          "observations": 52,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 20.661346435546875,
+          "ac": true
+        }
+      },
+      "plain": {
+        "muse": {
+          "observations": 7,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.310089111328125,
+          "ac": true
+        },
+        "m1": {
+          "observations": 2,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 1.41888427734375,
+          "ac": true
+        }
+      },
+      "plain-low": {
+        "muse": {
+          "observations": 7,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.310089111328125,
+          "ac": true
+        },
+        "m1": {
+          "observations": 3,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.97869873046875,
+          "ac": true
+        }
+      },
+      "plain-medium": {
+        "muse": {
+          "observations": 7,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.310089111328125,
+          "ac": true
+        },
+        "m1": {
+          "observations": 4,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.3895263671875,
+          "ac": true
+        }
+      },
+      "plain-high": {
+        "muse": {
+          "observations": 7,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.310089111328125,
+          "ac": true
+        },
+        "m1": {
+          "observations": 5,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.2296142578125,
+          "ac": true
+        }
+      },
+      "plain-xhigh": {
+        "muse": {
+          "observations": 7,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.310089111328125,
+          "ac": true
+        },
+        "m1": {
+          "observations": 5,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.285537719726562,
+          "ac": true
+        }
+      },
+      "repos": {
+        "muse": {
+          "observations": 14,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 19.302963256835938,
+          "ac": true
+        },
+        "m1": {
+          "observations": 7,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.565185546875,
+          "ac": true
+        }
+      },
+      "repos-xhigh": {
+        "muse": {
+          "observations": 14,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 19.302963256835938,
+          "ac": true
+        },
+        "m1": {
+          "observations": 10,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 19.425277709960938,
+          "ac": true
+        }
+      },
+      "default": {
+        "muse": {
+          "observations": 9,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.327743530273438,
+          "ac": true
+        },
+        "m1": {
+          "observations": 3,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.269424438476562,
+          "ac": true
+        }
+      },
+      "xhigh": {
+        "muse": {
+          "observations": 9,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.327743530273438,
+          "ac": true
+        },
+        "m1": {
+          "observations": 6,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.843826293945312,
+          "ac": true
+        }
+      },
+      "edits": {
+        "muse": {
+          "observations": 4,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.294296264648438,
+          "ac": true
+        },
+        "m1": {
+          "observations": 4,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 18.880477905273438,
+          "ac": true
+        }
+      },
+      "project": {
+        "muse": {
+          "observations": 64,
+          "pressure": 2,
+          "additional_swap_mib": 41320.515625,
+          "max_wired_gib": 22.49822998046875,
+          "ac": true
+        },
+        "m1": {
+          "observations": 36,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 21.011871337890625,
+          "ac": true
+        }
+      },
+      "switch": {
+        "muse": {
+          "observations": 42,
+          "pressure": 1,
+          "additional_swap_mib": 50.203125,
+          "max_wired_gib": 20.432418823242188,
+          "ac": true
+        },
+        "m1": {
+          "observations": 28,
+          "pressure": 1,
+          "additional_swap_mib": 0.0,
+          "max_wired_gib": 19.237152099609375,
+          "ac": true
+        }
+      }
+    }
+  },
+  "gguf": {
+    "meta": {
+      "status": "Metal out of memory",
+      "error_code": 500,
+      "command": "bench/run.py meta/vanilla-long meta-auto near long-followups --seed 13",
+      "completed": false,
+      "seed": 13,
+      "budget": 64,
+      "reconstructed_tokens": 258049,
+      "reconstructed_ids": "a363f803d3f1bcee52c9159606378a0f00c94279939f32c359485708cb553892",
+      "last_report_tokens": 258045,
+      "last_report_seconds": 3519.07,
+      "first_text": null,
+      "follow_tps": null,
+      "code_tps": null,
+      "memory": {
+        "observations": 179,
+        "pressure": 2,
+        "additional_swap_mib": 275.4375,
+        "max_wired_gib": 26.598983764648438,
+        "ac": true
+      }
+    },
+    "m1": {
+      "fileedit": {
+        "tokens": 869,
+        "cached": 258068,
+        "correct": true,
+        "ttft": 11.152514125002199,
+        "elapsed": 25.378591959000914,
+        "tps": 61.01470905252453
+      },
+      "first_text": 2303.8449918340048,
+      "fresh_exact": true,
+      "fresh_hits": 3,
+      "follow_tps": 30.178023310350873,
+      "follow_ttft": 0.7119772079968243,
+      "follow_elapsed": 4.920337666000705,
+      "reused": 258064,
+      "code_tps": 28.626667455030688,
+      "code_min_cached": 258070,
+      "code_total": 59.23125829300261,
+      "code_times": [
+        8.356484167001327,
+        6.53389537500334,
+        7.635202416997345,
+        8.623594041993783,
+        6.392039416001353,
+        7.868961709005816,
+        7.351469875000475,
+        6.469611291999172
+      ],
+      "code_tokens": 1536,
+      "code_ttft_median": 0.7334575000022596,
+      "code_median": 7.49333614599891,
+      "lookup_exact": 2,
+      "lookup_hits": 10,
+      "memory": {
+        "observations": 150,
+        "pressure": 1,
+        "additional_swap_mib": 0.0,
+        "max_wired_gib": 22.752273559570312,
+        "ac": true
+      },
+      "lateedit_tail258048": {
+        "prompt": 258029,
+        "base_prefix": 256869,
+        "cached": 256869,
+        "correct": true,
+        "ttft": 13.966300874999433,
+        "elapsed": 14.32974049999757
+      },
+      "lateedit_earlier258048": {
+        "prompt": 258051,
+        "base_prefix": 231877,
+        "cached": 231877,
+        "correct": true,
+        "ttft": 302.7091747910017,
+        "elapsed": 304.58453879100125
+      },
+      "capacity": {
+        "prompt": 262016,
+        "tokens": 128,
+        "cached": 258067,
+        "elapsed": 53.08386179100489
+      }
+    },
+    "paired_completions": 0,
+    "speedup": null,
+    "common_prompt_progress": {
+      "markers": 125,
+      "tokens": 256000,
+      "meta_seconds": 3478.87,
+      "m1_seconds": 2279.402,
+      "read_ratio": 1.526220473615448
+    }
+  },
+  "checkpoint_gguf": {
+    "meta": {
+      "status": "Metal out of memory",
+      "error_code": 500,
+      "command": "bench/run.py meta/vanilla-long meta-auto near long-followups --seed 13",
+      "completed": false,
+      "seed": 13,
+      "budget": 64,
+      "reconstructed_tokens": 258049,
+      "reconstructed_ids": "a363f803d3f1bcee52c9159606378a0f00c94279939f32c359485708cb553892",
+      "last_report_tokens": 258045,
+      "last_report_seconds": 3519.07,
+      "first_text": null,
+      "follow_tps": null,
+      "code_tps": null,
+      "memory": {
+        "observations": 179,
+        "pressure": 2,
+        "additional_swap_mib": 275.4375,
+        "max_wired_gib": 26.598983764648438,
+        "ac": true
+      }
+    },
+    "m1": {
+      "fileedit": {
+        "tokens": 869,
+        "cached": 258068,
+        "correct": true,
+        "ttft": 12.607007916998555,
+        "elapsed": 28.093998500000453,
+        "tps": 56.04704124716737
+      },
+      "first_text": 2433.230100625002,
+      "fresh_exact": true,
+      "fresh_hits": 3,
+      "follow_tps": 27.822881181480316,
+      "follow_ttft": 1.0651915000016743,
+      "follow_elapsed": 5.6297798750019865,
+      "reused": 258064,
+      "code_tps": 26.604503981605312,
+      "code_min_cached": 258070,
+      "code_total": 66.0278457079985,
+      "code_times": [
+        9.000567667000723,
+        7.088479833000747,
+        9.893287457998667,
+        7.922339708999061,
+        6.03520720799861,
+        7.42414329100211,
+        10.582303041999694,
+        8.081517499998881
+      ],
+      "code_tokens": 1536,
+      "code_ttft_median": 1.072038104000967,
+      "code_median": 8.001928604498971,
+      "lookup_exact": 3,
+      "lookup_hits": 11,
+      "memory": {
+        "observations": 157,
+        "pressure": 1,
+        "additional_swap_mib": 0.0,
+        "max_wired_gib": 22.652603149414062,
+        "ac": true
+      },
+      "lateedit_tail258048": {
+        "prompt": 258029,
+        "base_prefix": 256869,
+        "cached": 256869,
+        "correct": true,
+        "ttft": 15.503354167001817,
+        "elapsed": 15.87034366700027
+      },
+      "lateedit_earlier258048": {
+        "prompt": 258051,
+        "base_prefix": 231877,
+        "cached": 231877,
+        "correct": true,
+        "ttft": 327.9774424169991,
+        "elapsed": 329.81695541700174
+      },
+      "capacity": {
+        "prompt": 262016,
+        "tokens": 128,
+        "cached": 258067,
+        "elapsed": 58.50071775000106
+      }
+    },
+    "paired_completions": 0,
+    "speedup": null,
+    "common_prompt_progress": {
+      "markers": 125,
+      "tokens": 256000,
+      "meta_seconds": 3478.87,
+      "m1_seconds": 2407.148,
+      "read_ratio": 1.4452248054544214
+    }
+  },
+  "installed_checks": {
+    "time_to_first": 2303.8449907090035,
+    "first_exact": true,
+    "heartbeats": 135,
+    "longest_gap": 19.96567312499974,
+    "follow_reused": 258064,
+    "follow_ttft": 0.7119772079968243,
+    "follow_tps": 30.178023310350873,
+    "follow_seconds": 4.920337666000705,
+    "memory": {
+      "observations": 150,
+      "pressure": 1,
+      "additional_swap_mib": 0.0,
+      "max_wired_gib": 22.752273559570312,
+      "ac": true
+    },
+    "coding": {
+      "passed": 3,
+      "scored": 4,
+      "failed": [
+        "installed_triage"
+      ]
+    },
+    "module": {
+      "hits": 31,
+      "exact": 9,
+      "queries": 12,
+      "keys": 36
+    },
+    "symbol": {
+      "hits": 31,
+      "exact": 8,
+      "queries": 12,
+      "keys": 36
+    },
+    "repeats": {
+      "module": false,
+      "symbol": true,
+      "single": true
+    },
+    "windows": [
+      {
+        "prompt": 262016,
+        "cached": 258068,
+        "tokens": 128
+      },
+      {
+        "prompt": 262016,
+        "cached": 258067,
+        "tokens": 128
+      }
+    ],
+    "source_edits": {
+      "memory": {
+        "observations": 5,
+        "pressure": 1,
+        "additional_swap_mib": 0.0,
+        "max_wired_gib": 22.407455444335938,
+        "ac": true
+      },
+      "path": {
+        "passed": 12,
+        "scored": 12,
+        "failed": [],
+        "median_new_tokens": 64.0,
+        "median_elapsed": 2.482772916999238,
+        "median_ttft": 0.8954091669984336
+      },
+      "excerpt": {
+        "passed": 12,
+        "scored": 12,
+        "failed": [],
+        "median_new_tokens": 106.0,
+        "median_elapsed": 2.434650645500369,
+        "median_ttft": 1.478213375496125
+      },
+      "filter_correction": {
+        "correct": true,
+        "elapsed": 7.662431207994814,
+        "tokens": 98,
+        "prompt": 258468,
+        "cached": 258068,
+        "ttft": 4.903840166000009
+      }
+    },
+    "prefix_reuse": {
+      "shared_requests": 74,
+      "fully_reused": 74,
+      "shortfall": {},
+      "additional_reuse": {}
+    },
+    "restore": {
+      "checks": [
+        {
+          "case": "a_mark",
+          "prompt": 262009,
+          "cached": 261963,
+          "correct": true
+        },
+        {
+          "case": "b_mark",
+          "prompt": 33831,
+          "cached": 0,
+          "correct": true
+        },
+        {
+          "case": "a_read",
+          "prompt": 262009,
+          "cached": 261987,
+          "correct": true
+        },
+        {
+          "case": "b_read",
+          "prompt": 33831,
+          "cached": 33809,
+          "correct": true
+        },
+        {
+          "case": "a_again",
+          "prompt": 262010,
+          "cached": 261987,
+          "correct": true
+        }
+      ],
+      "restores": 3
+    },
+    "recall": {
+      "symbol": {
+        "values": 36,
+        "correct": 31,
+        "requests": 12,
+        "exact": 8
+      },
+      "single": {
+        "values": 36,
+        "correct": 32,
+        "requests": 36,
+        "exact": 32
+      },
+      "location": {
+        "values": 36,
+        "correct": 36,
+        "requests": 36,
+        "exact": 36
+      }
+    },
+    "retry": {
+      "prompt": 8705,
+      "cached": 3072,
+      "correct": true
+    },
+    "quality": {
+      "passed": 30,
+      "scored": 31,
+      "failed": [
+        "coding_triage"
+      ]
+    }
+  }
+}

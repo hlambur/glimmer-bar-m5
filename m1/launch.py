@@ -26,6 +26,11 @@ def main():
         help="Keep the live conversation and editable tail only. Disable temporary storage for older edits.",
     )
     parser.add_argument(
+        "--single-chat",
+        action="store_true",
+        help="Keep a single conversation. Disable the secondary temporary snapshot.",
+    )
+    parser.add_argument(
         "--show", action="store_true", help="Show active settings without running the model."
     )
     args = parser.parse_args()
@@ -37,6 +42,8 @@ def main():
         HF_HUB_DISABLE_TELEMETRY=1,
         GLIMMER_VOLATILE=1,
     )
+    if args.single_chat or args.no_edit_history:
+        settings["BAR_PARK_AT"] = 0
     if args.no_edit_history:
         settings.update(BAR_ARCHIVE_AT=0, BAR_SEEK=0)
     settings = {k: str(v) for k, v in settings.items()}

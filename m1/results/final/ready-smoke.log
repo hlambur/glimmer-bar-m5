@@ -1,0 +1,3 @@
+Plain and streaming chats returned 42 and 47. First request 4.66 s. Reused 28 prompt tokens.
+JSON schema and tool selection passed. No files were read by the requested function.
+Overflow rejected. Service loaded and ready.

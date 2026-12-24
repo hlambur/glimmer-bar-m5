@@ -3,7 +3,6 @@
 import hashlib
 import json
 import random
-import re
 import time
 from functools import lru_cache
 from http.client import HTTPConnection
@@ -129,6 +128,22 @@ def fixture(n, seed=0):
     return front + query, answers
 
 
+def chat_request(messages, budget, native=False, extra=None):
+    body = dict(
+        messages=messages,
+        model="glimmer-1.5",
+        stream=True,
+        stream_options={"include_usage": True},
+    )
+    if budget is not None:
+        body.update(temperature=0, max_tokens=budget)
+    if native and native != "plain":
+        body.update(reasoning_effort="low", chat_template_kwargs={"reasoning_effort": "low"})
+    if extra:
+        body.update(extra)
+    return body
+
+
 def measure(port, engine, messages, budget, native=False, extra=None, timeout=6500):
     raw = not native and not engine.startswith("bar")
     pre = time.perf_counter()
@@ -139,20 +154,11 @@ def measure(port, engine, messages, budget, native=False, extra=None, timeout=65
         body = dict(
             prompt=ids, n_predict=budget, temperature=0, seed=42, stream=True, cache_prompt=True
         )
+        if extra:
+            body.update(extra)
     else:
         url = "/v1/chat/completions"
-        body = dict(
-            messages=messages,
-            model="glimmer-1.5",
-            temperature=0,
-            max_tokens=budget,
-            stream=True,
-            stream_options={"include_usage": True},
-        )
-        if native:
-            body.update(reasoning_effort="low", chat_template_kwargs={"reasoning_effort": "low"})
-    if extra:
-        body.update(extra)
+        body = chat_request(messages, budget, native, extra)
     payload = json.dumps(body, ensure_ascii=False).encode()
     c = HTTPConnection("127.0.0.1", port, timeout=timeout)
     first = None
@@ -273,7 +279,11 @@ def run(port, engine, suite, seed, emit, *, edit_prefix=None):
         res["exact"] = res["content"].strip() == " ".join(answers)
         emit(res)
         if follow:
-            msgs += [reply(res["content"]), user(FOLLOW)]
+            # Keep the eight short comparisons identical even when one
+            # server misreads a value. The near-full conversation uses the
+            # server's actual answer for its first turn after ingestion.
+            history = " ".join(answers) if n == 2048 else res["content"]
+            msgs += [reply(history), user(FOLLOW)]
             emit(send("follow" + str(n), msgs, 128))
 
     if suite == "warm":
@@ -285,6 +295,18 @@ def run(port, engine, suite, seed, emit, *, edit_prefix=None):
     elif suite == "gen":
         emit(send("code", [user(CODE)], 192))
         emit(send("prose", [user(PROSE)], 160))
+    elif suite in ("paired32", "paired64", "paired128"):
+        import same_context
+
+        same_context.run(port, engine, int(suite[6:]) * 1024, seed, emit)
+    elif suite == "refactor":
+        import refactor
+
+        refactor.run(port, engine, seed, emit)
+    elif suite == "switch":
+        import switches
+
+        switches.run(port, engine, seed, emit)
     elif suite == "generation":
         import generation
 
@@ -368,29 +390,10 @@ def run(port, engine, suite, seed, emit, *, edit_prefix=None):
         # near the end, then change a record much earlier. The model must
         # return the new values, even if it answered a prior request already.
         n = int(suite[8:] or "258048")
-        content, answers = fixture(n, seed)
-        original = encode(render([user(content)]))
-        candidates = list(re.finditer(r"MANIFEST_(\d{5}) = '([A-F0-9]{8})'", content))
-        if len(candidates) < 16:
-            raise ValueError("Need at least 16 complete source records")
-        chosen = candidates[-12]
-        name, old = chosen.groups()
-        value = key(600001 + seed)
-        late = content.replace(old, value).split("End of snapshot.")[0] + (
-            f"End of snapshot. Give only the manifest value for module {name}. No quotes or labels."
-        )
-        earlier = key(600002 + seed)
-        cases = [
-            ("tail", late, [value]),
-            ("earlier", content.replace(answers[2], earlier), answers[:2] + [earlier]),
-        ]
-        for which, text, expected in cases:
-            ids = encode(render([user(text)]))
-            common = next(
-                (i for i, (x, y) in enumerate(zip(original, ids)) if x != y),
-                min(len(original), len(ids)),
-            )
-            res = send("lateedit_" + which + str(n), [user(text)], 64)
+        from revisions import revisions
+
+        for which, messages, expected, common, deadline in revisions(seed, n):
+            res = send("lateedit_" + which + str(n), messages, 64, timeout=deadline)
             res["answers"] = expected
             res["base_prefix"] = common
             res["correct"] = res["content"].strip() == " ".join(expected)
@@ -426,6 +429,8 @@ def run(port, engine, suite, seed, emit, *, edit_prefix=None):
             except ValueError:
                 res["correct"] = False
             emit(res)
+    elif suite == "plain":
+        emit(send("plain_chat", [user(CODE)], 192, native="plain"))
     elif suite == "native":
         res = send(
             "native_chat",

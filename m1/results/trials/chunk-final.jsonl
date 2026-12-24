@@ -1,0 +1,12 @@
+{"depth": 258048, "synthetic_prefix": true, "extra": 1024, "chunk": 1024, "run": 0, "seconds": 12.206049874999735, "tps": 83.89282449986894, "peak": 21529446985, "active": 20077984301}
+{"depth": 258048, "synthetic_prefix": true, "extra": 1024, "chunk": 256, "run": 0, "seconds": 12.296634542006359, "tps": 83.27481771552436, "peak": 20823015093, "active": 20047313477}
+{"depth": 258048, "synthetic_prefix": true, "extra": 1024, "chunk": 512, "run": 0, "seconds": 12.14944766699773, "tps": 84.28366688483727, "peak": 21455256233, "active": 20057537101}
+{"depth": 258048, "synthetic_prefix": true, "extra": 1024, "chunk": 256, "run": 1, "seconds": 12.295757167004922, "tps": 83.2807598663265, "peak": 20823015101, "active": 20047313485}
+{"depth": 258048, "synthetic_prefix": true, "extra": 1024, "chunk": 1024, "run": 1, "seconds": 12.075541250000242, "tps": 84.79951157468652, "peak": 21529528937, "active": 20077984333}
+{"depth": 258048, "synthetic_prefix": true, "extra": 1024, "chunk": 512, "run": 1, "seconds": 12.146117583004525, "tps": 84.30677481937386, "peak": 21455256233, "active": 20057537101}
+{"depth": 130560, "synthetic_prefix": true, "extra": 1024, "chunk": 1024, "run": 0, "seconds": 9.130139458000485, "tps": 112.1560086470199, "peak": 20002720361, "active": 18551257677}
+{"depth": 130560, "synthetic_prefix": true, "extra": 1024, "chunk": 512, "run": 0, "seconds": 9.170377875001577, "tps": 111.66388277100565, "peak": 19928529577, "active": 18530810445}
+{"depth": 130560, "synthetic_prefix": true, "extra": 1024, "chunk": 256, "run": 0, "seconds": 9.291625416997704, "tps": 110.2067672817221, "peak": 19380291261, "active": 18520586829}
+{"depth": 130560, "synthetic_prefix": true, "extra": 1024, "chunk": 512, "run": 1, "seconds": 9.170928832994832, "tps": 111.65717438738487, "peak": 19928529577, "active": 18530810445}
+{"depth": 130560, "synthetic_prefix": true, "extra": 1024, "chunk": 256, "run": 1, "seconds": 9.293053500005044, "tps": 110.18983157682716, "peak": 19380291261, "active": 18520586829}
+{"depth": 130560, "synthetic_prefix": true, "extra": 1024, "chunk": 1024, "run": 1, "seconds": 9.138718292000704, "tps": 112.0507238850252, "peak": 20002720361, "active": 18551257677}

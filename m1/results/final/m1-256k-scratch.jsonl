@@ -1,0 +1,19 @@
+{"time": "2026-12-24T14:38:36+00:00", "phase": "reading", "largest_read_marker": 47616, "links": 0, "bytes": [1881145344], "total_gib": 1.752}
+{"time": "2026-12-24T14:40:54+00:00", "phase": "reading", "largest_read_marker": 66560, "links": 0, "bytes": [2617245696], "total_gib": 2.438}
+{"time": "2026-12-24T14:44:51+00:00", "phase": "reading", "largest_read_marker": 96768, "links": 0, "bytes": [3844079616], "total_gib": 3.58}
+{"time": "2026-12-24T14:46:43+00:00", "phase": "reading", "largest_read_marker": 110080, "links": 0, "bytes": [4334813184], "total_gib": 4.037}
+{"time": "2026-12-24T14:50:07+00:00", "phase": "reading", "largest_read_marker": 133632, "links": 0, "bytes": [5316280320], "total_gib": 4.951}
+{"time": "2026-12-24T14:54:20+00:00", "phase": "reading", "largest_read_marker": 160256, "links": 0, "bytes": [6379536384], "total_gib": 5.941}
+{"time": "2026-12-24T14:58:52+00:00", "phase": "reading", "largest_read_marker": 187904, "links": 0, "bytes": [7442792448], "total_gib": 6.932}
+{"time": "2026-12-24T15:00:36+00:00", "phase": "reading", "largest_read_marker": 197632, "links": 0, "bytes": [7851737088], "total_gib": 7.312}
+{"time": "2026-12-24T15:04:59+00:00", "phase": "reading", "largest_read_marker": 222208, "links": 0, "bytes": [8833204224], "total_gib": 8.227}
+{"time": "2026-12-24T15:09:02+00:00", "phase": "reading", "largest_read_marker": 243712, "links": 0, "bytes": [9732882432], "total_gib": 9.064}
+{"time": "2026-12-24T15:11:44+00:00", "phase": "reading", "largest_read_marker": 257536, "links": 0, "bytes": [10223616000], "total_gib": 9.521}
+{"time": "2026-12-24T15:12:05+00:00", "phase": "followups", "largest_read_marker": 258048, "links": 0, "bytes": [10308280320], "total_gib": 9.6}
+{"time": "2026-12-24T15:15:34+00:00", "phase": "followups", "largest_read_marker": 258048, "links": 0, "bytes": [10310636544], "total_gib": 9.603}
+{"time": "2026-12-24T15:17:06+00:00", "phase": "followups", "largest_read_marker": 258048, "links": 0, "bytes": [9260239872], "total_gib": 8.624}
+{"time": "2026-12-24T15:20:26+00:00", "phase": "followups", "largest_read_marker": 258048, "links": 0, "bytes": [9914551296], "total_gib": 9.234}
+{"time": "2026-12-24T15:22:24+00:00", "phase": "followups", "largest_read_marker": 258048, "links": 0, "bytes": [10306163712], "total_gib": 9.598}
+{"time": "2026-12-24T15:23:15+00:00", "phase": "restore", "largest_read_marker": 258048, "links": 0, "bytes": [10463591424, 4092114944, 81788928], "total_gib": 13.632}
+{"time": "2026-12-24T15:23:47+00:00", "phase": "restore", "largest_read_marker": 258048, "links": 0, "bytes": [10463591424, 4092114944, 245366784], "total_gib": 13.785}
+{"time": "2026-12-24T15:26:15+00:00", "phase": "restore", "largest_read_marker": 258048, "links": 0, "bytes": [10463591424, 4092114944, 1226833920], "total_gib": 14.699}

@@ -1,0 +1,38 @@
+llama-server -m Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf --mmproj mmproj-Muse-Glimmer-1.5-30B-INT4.gguf --image-max-tokens 4096 --model-draft dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf --spec-type draft-dflash --spec-draft-n-max 15 -ngld 999 -ngl 999 -fa on
+Ready in 4.95s. Active slot context 270336, slots 4
+Ready, before warmup {'at': '2026-12-24T12:08:19+00:00', 'pressure': 1, 'swap_mib': 1507.81, 'swap_out': 4352688128, 'wired': 27949170688, 'compressed': 2125824000, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:08:29+00:00', 'pressure': 1, 'swap_mib': 1507.81, 'swap_out': 4352688128, 'wired': 27514617856, 'compressed': 1975566336, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:08:39+00:00', 'pressure': 1, 'swap_mib': 1507.81, 'swap_out': 4352688128, 'wired': 27513552896, 'compressed': 1928937472, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:08:49+00:00', 'pressure': 1, 'swap_mib': 1507.81, 'swap_out': 4352688128, 'wired': 27512782848, 'compressed': 1901903872, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:08:59+00:00', 'pressure': 1, 'swap_mib': 1507.81, 'swap_out': 4352688128, 'wired': 27511422976, 'compressed': 1883586560, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:09:09+00:00', 'pressure': 1, 'swap_mib': 1507.81, 'swap_out': 4352688128, 'wired': 27513815040, 'compressed': 1841692672, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:09:19+00:00', 'pressure': 1, 'swap_mib': 1507.81, 'swap_out': 4352688128, 'wired': 27513716736, 'compressed': 1830649856, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:09:29+00:00', 'pressure': 1, 'swap_mib': 1507.81, 'swap_out': 4352688128, 'wired': 27552088064, 'compressed': 1822638080, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:09:39+00:00', 'pressure': 1, 'swap_mib': 1507.81, 'swap_out': 4352688128, 'wired': 27552333824, 'compressed': 1819803648, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:09:49+00:00', 'pressure': 1, 'swap_mib': 1507.81, 'swap_out': 4352688128, 'wired': 27513159680, 'compressed': 1818607616, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:09:59+00:00', 'pressure': 1, 'swap_mib': 1507.81, 'swap_out': 4352688128, 'wired': 27513651200, 'compressed': 1810350080, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:10:09+00:00', 'pressure': 1, 'swap_mib': 1507.81, 'swap_out': 4352688128, 'wired': 27514241024, 'compressed': 1806598144, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:10:19+00:00', 'pressure': 1, 'swap_mib': 1507.81, 'swap_out': 4352688128, 'wired': 27514404864, 'compressed': 1804926976, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:10:29+00:00', 'pressure': 1, 'swap_mib': 1491.81, 'swap_out': 4352688128, 'wired': 27515256832, 'compressed': 1795375104, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:10:39+00:00', 'pressure': 1, 'swap_mib': 1491.81, 'swap_out': 4352688128, 'wired': 27513962496, 'compressed': 1793523712, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:10:49+00:00', 'pressure': 1, 'swap_mib': 1491.81, 'swap_out': 4352688128, 'wired': 27514077184, 'compressed': 1791082496, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:10:59+00:00', 'pressure': 1, 'swap_mib': 1491.81, 'swap_out': 4352688128, 'wired': 27514322944, 'compressed': 1786953728, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:11:09+00:00', 'pressure': 1, 'swap_mib': 1491.81, 'swap_out': 4352688128, 'wired': 27512160256, 'compressed': 1778794496, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:11:19+00:00', 'pressure': 1, 'swap_mib': 1491.81, 'swap_out': 4352688128, 'wired': 27511635968, 'compressed': 1776861184, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:11:30+00:00', 'pressure': 1, 'swap_mib': 1491.81, 'swap_out': 4352688128, 'wired': 27511439360, 'compressed': 1771880448, 'ac': True}
+final/meta-paired64 meta-auto 9931 pid 16930
+Traceback (most recent call last):
+  File "$PROJECT/.work/idle.py", line 15, in <module>
+    run.trial('final/meta-paired64','meta-auto',['paired64'],13,{})
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PROJECT/bench/run.py", line 130, in trial
+    workload.run(port, engine, "warm", 0, emit)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PROJECT/bench/workload.py", line 283, in run
+    emit(send("warm", [user("Give three names for a small Python library.")], 32))
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PROJECT/bench/workload.py", line 260, in send
+    res = measure(port, engine, msgs, limit, **kw)
+  File "$PROJECT/bench/workload.py", line 190, in measure
+    raise RuntimeError(str(e["error"])[:400])
+RuntimeError: {'code': 500, 'message': 'Compute error.', 'type': 'server_error'}

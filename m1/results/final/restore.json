@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "case": "a_mark",
+      "prompt": 262009,
+      "cached": 261963,
+      "correct": true
+    },
+    {
+      "case": "b_mark",
+      "prompt": 33831,
+      "cached": 0,
+      "correct": true
+    },
+    {
+      "case": "a_read",
+      "prompt": 262009,
+      "cached": 261987,
+      "correct": true
+    },
+    {
+      "case": "b_read",
+      "prompt": 33831,
+      "cached": 33809,
+      "correct": true
+    },
+    {
+      "case": "a_again",
+      "prompt": 262010,
+      "cached": 261987,
+      "correct": true
+    }
+  ],
+  "restores": 3
+}

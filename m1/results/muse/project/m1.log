@@ -1,0 +1,445 @@
+Glimmer will load on the first chat request.
+INFO:     Started server process [22278]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:55582 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55591 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Loaded in 3.28 s, 15.01 GiB active
+Reply budget of 128 tokens, effort low
+Reading prompt (164 tokens, 0 reused)
+Read 164 new tokens in 1.071 s (153.2 tok/s, 15.04 GiB active, 15.90 GiB peak)
+Generated 30 tokens (20 reasoning) at 59.6 tok/s
+INFO:     127.0.0.1:55593 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 512 tokens, effort low
+Reading prompt (65679 tokens, 149 reused)
+  661/65679 tokens (2.980 s, 16.39 GiB peak MLX)
+  1173/65679 tokens (5.998 s, 16.45 GiB peak MLX)
+  1685/65679 tokens (9.036 s, 16.51 GiB peak MLX)
+  2197/65679 tokens (12.198 s, 16.60 GiB peak MLX)
+  2709/65679 tokens (15.285 s, 16.60 GiB peak MLX)
+  3221/65679 tokens (18.379 s, 16.60 GiB peak MLX)
+  3733/65679 tokens (21.482 s, 16.60 GiB peak MLX)
+  4245/65679 tokens (24.608 s, 16.66 GiB peak MLX)
+  4757/65679 tokens (27.726 s, 16.73 GiB peak MLX)
+  5269/65679 tokens (30.857 s, 16.73 GiB peak MLX)
+  5781/65679 tokens (33.996 s, 16.73 GiB peak MLX)
+  6293/65679 tokens (37.162 s, 16.80 GiB peak MLX)
+  6805/65679 tokens (40.305 s, 16.80 GiB peak MLX)
+  7317/65679 tokens (43.463 s, 16.80 GiB peak MLX)
+  7829/65679 tokens (46.620 s, 16.80 GiB peak MLX)
+  8341/65679 tokens (49.814 s, 16.80 GiB peak MLX)
+  8853/65679 tokens (52.975 s, 16.80 GiB peak MLX)
+  9365/65679 tokens (56.139 s, 16.80 GiB peak MLX)
+  9877/65679 tokens (59.307 s, 16.80 GiB peak MLX)
+  10389/65679 tokens (62.500 s, 16.84 GiB peak MLX)
+  10901/65679 tokens (65.680 s, 16.84 GiB peak MLX)
+  11413/65679 tokens (68.868 s, 16.84 GiB peak MLX)
+  11925/65679 tokens (72.061 s, 16.84 GiB peak MLX)
+  12437/65679 tokens (75.276 s, 16.84 GiB peak MLX)
+  12949/65679 tokens (78.480 s, 16.84 GiB peak MLX)
+  13461/65679 tokens (81.693 s, 16.84 GiB peak MLX)
+  13973/65679 tokens (84.913 s, 16.84 GiB peak MLX)
+  14485/65679 tokens (88.154 s, 16.84 GiB peak MLX)
+  14997/65679 tokens (91.381 s, 16.84 GiB peak MLX)
+  15509/65679 tokens (94.616 s, 16.84 GiB peak MLX)
+  16021/65679 tokens (97.859 s, 16.84 GiB peak MLX)
+  16533/65679 tokens (101.126 s, 16.94 GiB peak MLX)
+  17045/65679 tokens (104.378 s, 16.94 GiB peak MLX)
+  17557/65679 tokens (107.645 s, 16.94 GiB peak MLX)
+  18069/65679 tokens (110.910 s, 16.94 GiB peak MLX)
+  18581/65679 tokens (114.199 s, 16.94 GiB peak MLX)
+  19093/65679 tokens (117.475 s, 16.94 GiB peak MLX)
+  19605/65679 tokens (120.760 s, 16.94 GiB peak MLX)
+  20117/65679 tokens (124.052 s, 16.94 GiB peak MLX)
+  20629/65679 tokens (127.363 s, 16.94 GiB peak MLX)
+  21141/65679 tokens (130.662 s, 16.94 GiB peak MLX)
+  21653/65679 tokens (133.971 s, 16.94 GiB peak MLX)
+  22165/65679 tokens (137.285 s, 16.94 GiB peak MLX)
+  22677/65679 tokens (140.628 s, 16.94 GiB peak MLX)
+  23189/65679 tokens (143.951 s, 16.94 GiB peak MLX)
+  23701/65679 tokens (147.284 s, 16.94 GiB peak MLX)
+  24213/65679 tokens (150.625 s, 16.94 GiB peak MLX)
+  24725/65679 tokens (153.984 s, 16.94 GiB peak MLX)
+  25237/65679 tokens (157.331 s, 16.94 GiB peak MLX)
+  25749/65679 tokens (160.686 s, 16.94 GiB peak MLX)
+  26261/65679 tokens (164.048 s, 16.94 GiB peak MLX)
+  26773/65679 tokens (167.429 s, 16.94 GiB peak MLX)
+  27285/65679 tokens (170.800 s, 16.94 GiB peak MLX)
+  27797/65679 tokens (174.182 s, 16.94 GiB peak MLX)
+  28309/65679 tokens (177.571 s, 16.94 GiB peak MLX)
+  28821/65679 tokens (180.977 s, 16.94 GiB peak MLX)
+  29333/65679 tokens (184.372 s, 16.94 GiB peak MLX)
+  29845/65679 tokens (187.782 s, 16.94 GiB peak MLX)
+  30357/65679 tokens (191.192 s, 16.94 GiB peak MLX)
+  30869/65679 tokens (194.623 s, 16.94 GiB peak MLX)
+  31381/65679 tokens (198.042 s, 16.94 GiB peak MLX)
+  31893/65679 tokens (201.477 s, 16.94 GiB peak MLX)
+  32405/65679 tokens (204.910 s, 16.94 GiB peak MLX)
+  32917/65679 tokens (208.372 s, 17.15 GiB peak MLX)
+  33429/65679 tokens (211.816 s, 17.15 GiB peak MLX)
+  33941/65679 tokens (215.263 s, 17.15 GiB peak MLX)
+  34453/65679 tokens (218.720 s, 17.15 GiB peak MLX)
+  34965/65679 tokens (222.199 s, 17.15 GiB peak MLX)
+  35477/65679 tokens (225.666 s, 17.15 GiB peak MLX)
+  35989/65679 tokens (229.140 s, 17.15 GiB peak MLX)
+  36501/65679 tokens (232.619 s, 17.15 GiB peak MLX)
+  37013/65679 tokens (236.143 s, 17.15 GiB peak MLX)
+  37525/65679 tokens (239.634 s, 17.15 GiB peak MLX)
+  38037/65679 tokens (243.135 s, 17.15 GiB peak MLX)
+  38549/65679 tokens (246.642 s, 17.15 GiB peak MLX)
+  39061/65679 tokens (250.169 s, 17.15 GiB peak MLX)
+  39573/65679 tokens (253.683 s, 17.15 GiB peak MLX)
+  40085/65679 tokens (257.207 s, 17.15 GiB peak MLX)
+  40597/65679 tokens (260.738 s, 17.15 GiB peak MLX)
+  41109/65679 tokens (264.293 s, 17.15 GiB peak MLX)
+  41621/65679 tokens (267.832 s, 17.15 GiB peak MLX)
+  42133/65679 tokens (271.381 s, 17.15 GiB peak MLX)
+  42645/65679 tokens (274.934 s, 17.15 GiB peak MLX)
+  43157/65679 tokens (278.511 s, 17.15 GiB peak MLX)
+  43669/65679 tokens (282.074 s, 17.15 GiB peak MLX)
+  44181/65679 tokens (285.647 s, 17.15 GiB peak MLX)
+  44693/65679 tokens (289.226 s, 17.15 GiB peak MLX)
+  45205/65679 tokens (292.824 s, 17.15 GiB peak MLX)
+  45717/65679 tokens (296.412 s, 17.15 GiB peak MLX)
+  46229/65679 tokens (300.007 s, 17.15 GiB peak MLX)
+  46741/65679 tokens (303.610 s, 17.15 GiB peak MLX)
+  47253/65679 tokens (307.233 s, 17.15 GiB peak MLX)
+  47765/65679 tokens (310.844 s, 17.15 GiB peak MLX)
+  48277/65679 tokens (314.464 s, 17.15 GiB peak MLX)
+  48789/65679 tokens (318.090 s, 17.15 GiB peak MLX)
+  49301/65679 tokens (321.753 s, 17.35 GiB peak MLX)
+  49813/65679 tokens (325.390 s, 17.35 GiB peak MLX)
+  50325/65679 tokens (329.031 s, 17.35 GiB peak MLX)
+  50837/65679 tokens (332.681 s, 17.35 GiB peak MLX)
+  51349/65679 tokens (336.351 s, 17.35 GiB peak MLX)
+  51861/65679 tokens (340.011 s, 17.35 GiB peak MLX)
+  52373/65679 tokens (343.676 s, 17.35 GiB peak MLX)
+  52885/65679 tokens (347.347 s, 17.35 GiB peak MLX)
+  53397/65679 tokens (351.040 s, 17.35 GiB peak MLX)
+  53909/65679 tokens (354.722 s, 17.35 GiB peak MLX)
+  54421/65679 tokens (358.424 s, 17.35 GiB peak MLX)
+  54933/65679 tokens (362.121 s, 17.35 GiB peak MLX)
+  55445/65679 tokens (365.842 s, 17.35 GiB peak MLX)
+  55957/65679 tokens (369.550 s, 17.35 GiB peak MLX)
+  56469/65679 tokens (373.279 s, 17.35 GiB peak MLX)
+  56981/65679 tokens (377.000 s, 17.35 GiB peak MLX)
+  57493/65679 tokens (380.740 s, 17.35 GiB peak MLX)
+  58005/65679 tokens (384.472 s, 17.35 GiB peak MLX)
+  58517/65679 tokens (388.212 s, 17.35 GiB peak MLX)
+  59029/65679 tokens (391.967 s, 17.35 GiB peak MLX)
+  59541/65679 tokens (395.733 s, 17.35 GiB peak MLX)
+  60053/65679 tokens (399.487 s, 17.35 GiB peak MLX)
+  60565/65679 tokens (403.253 s, 17.35 GiB peak MLX)
+  61077/65679 tokens (407.023 s, 17.35 GiB peak MLX)
+  61589/65679 tokens (410.814 s, 17.35 GiB peak MLX)
+  62101/65679 tokens (414.593 s, 17.35 GiB peak MLX)
+  62613/65679 tokens (418.380 s, 17.35 GiB peak MLX)
+  63125/65679 tokens (422.175 s, 17.35 GiB peak MLX)
+  63637/65679 tokens (425.991 s, 17.35 GiB peak MLX)
+  64149/65679 tokens (429.795 s, 17.44 GiB peak MLX)
+  64661/65679 tokens (433.607 s, 17.48 GiB peak MLX)
+  65173/65679 tokens (437.434 s, 17.51 GiB peak MLX)
+Archived local history in 1 segments
+Read 65530 new tokens in 441.381 s (148.5 tok/s, 16.48 GiB active, 17.84 GiB peak)
+Generated 98 tokens (74 reasoning) at 31.1 tok/s
+INFO:     127.0.0.1:55622 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort low
+Reading prompt (65741 tokens, 65679 reused)
+Archived local history in 1 segments
+Read 62 new tokens in 0.588 s (105.4 tok/s, 16.84 GiB active, 17.84 GiB peak)
+Reused 1985 projected assistant rows
+Generated 192 tokens (104 reasoning) at 38.3 tok/s
+INFO:     127.0.0.1:55623 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort low
+Reading prompt (65748 tokens, 65703 reused)
+Archived local history in 1 segments
+Read 45 new tokens in 0.455 s (98.9 tok/s, 17.29 GiB active, 17.84 GiB peak)
+Reused 2002 projected assistant rows
+Generated 192 tokens (58 reasoning) at 31.9 tok/s
+INFO:     127.0.0.1:55625 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort low
+Reading prompt (65750 tokens, 65703 reused)
+Archived local history in 1 segments
+Read 47 new tokens in 0.451 s (104.3 tok/s, 17.23 GiB active, 17.89 GiB peak)
+Reused 2000 projected assistant rows
+Generated 192 tokens (91 reasoning) at 27.0 tok/s
+INFO:     127.0.0.1:55628 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort low
+Reading prompt (65749 tokens, 65703 reused)
+Archived local history in 1 segments
+Read 46 new tokens in 0.441 s (104.4 tok/s, 17.36 GiB active, 17.89 GiB peak)
+Reused 1977 projected assistant rows
+Generated 192 tokens (63 reasoning) at 34.6 tok/s
+INFO:     127.0.0.1:55631 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort low
+Reading prompt (65748 tokens, 65703 reused)
+Archived local history in 1 segments
+Read 45 new tokens in 0.442 s (101.8 tok/s, 17.36 GiB active, 17.92 GiB peak)
+Reused 1978 projected assistant rows
+Generated 192 tokens (189 reasoning) at 25.5 tok/s
+INFO:     127.0.0.1:55632 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort low
+Reading prompt (65756 tokens, 65703 reused)
+Archived local history in 1 segments
+Read 53 new tokens in 0.507 s (104.6 tok/s, 17.23 GiB active, 17.92 GiB peak)
+Reused 1994 projected assistant rows
+Generated 192 tokens (141 reasoning) at 30.4 tok/s
+INFO:     127.0.0.1:55633 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort low
+Reading prompt (65746 tokens, 65703 reused)
+Archived local history in 1 segments
+Read 43 new tokens in 0.436 s (98.7 tok/s, 17.36 GiB active, 17.92 GiB peak)
+Reused 1980 projected assistant rows
+Generated 192 tokens (189 reasoning) at 21.2 tok/s
+INFO:     127.0.0.1:55634 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort low
+Reading prompt (65756 tokens, 65703 reused)
+Archived local history in 1 segments
+Read 53 new tokens in 0.496 s (106.8 tok/s, 17.36 GiB active, 17.92 GiB peak)
+Reused 1994 projected assistant rows
+Generated 192 tokens (166 reasoning) at 29.9 tok/s
+INFO:     127.0.0.1:55635 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort low
+Reading prompt (65746 tokens, 65703 reused)
+Archived local history in 1 segments
+Read 43 new tokens in 0.437 s (98.3 tok/s, 17.36 GiB active, 17.92 GiB peak)
+Reused 1980 projected assistant rows
+Generated 192 tokens (62 reasoning) at 39.3 tok/s
+INFO:     127.0.0.1:55636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 512 tokens, effort low
+Reading prompt (65741 tokens, 65701 reused)
+Archived local history in 1 segments
+Read 40 new tokens in 0.376 s (106.4 tok/s, 16.53 GiB active, 17.92 GiB peak)
+Reused 1985 projected assistant rows
+Generated 122 tokens (99 reasoning) at 33.8 tok/s
+INFO:     127.0.0.1:55637 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 512 tokens, effort low
+Reading prompt (65741 tokens, 65710 reused)
+Archived local history in 1 segments
+Read 31 new tokens in 0.318 s (97.6 tok/s, 16.53 GiB active, 17.92 GiB peak)
+Reused 2016 projected assistant rows
+Generated 113 tokens (88 reasoning) at 29.6 tok/s
+INFO:     127.0.0.1:55638 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 512 tokens, effort low
+Reading prompt (65741 tokens, 65710 reused)
+Archived local history in 1 segments
+Read 31 new tokens in 0.318 s (97.4 tok/s, 16.53 GiB active, 17.92 GiB peak)
+Reused 2016 projected assistant rows
+Generated 89 tokens (66 reasoning) at 26.9 tok/s
+INFO:     127.0.0.1:55639 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 512 tokens, effort low
+Reading prompt (65741 tokens, 65710 reused)
+Archived local history in 1 segments
+Read 31 new tokens in 0.318 s (97.6 tok/s, 16.53 GiB active, 17.92 GiB peak)
+Reused 2016 projected assistant rows
+Generated 116 tokens (91 reasoning) at 31.6 tok/s
+INFO:     127.0.0.1:55640 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1280 tokens, effort low
+Reading prompt (65948 tokens, 65701 reused)
+Archived local history in 1 segments
+Read 247 new tokens in 1.984 s (124.5 tok/s, 16.85 GiB active, 17.92 GiB peak)
+Reused 1800 projected assistant rows
+Generated 250 tokens (51 reasoning) at 63.6 tok/s
+INFO:     127.0.0.1:55641 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1280 tokens, effort low
+Reading prompt (66227 tokens, 65948 reused)
+Archived local history in 1 segments
+Read 279 new tokens in 2.249 s (124.0 tok/s, 17.31 GiB active, 18.23 GiB peak)
+Reused 1768 projected assistant rows
+Generated 215 tokens (182 reasoning) at 46.4 tok/s
+INFO:     127.0.0.1:55642 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1280 tokens, effort low
+Reading prompt (65891 tokens, 65701 reused)
+Archived local history in 1 segments
+Read 190 new tokens in 1.515 s (125.4 tok/s, 16.99 GiB active, 18.23 GiB peak)
+Reused 1835 projected assistant rows
+Generated 239 tokens (132 reasoning) at 47.4 tok/s
+INFO:     127.0.0.1:55643 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1280 tokens, effort low
+Reading prompt (65856 tokens, 65701 reused)
+Archived local history in 1 segments
+Read 155 new tokens in 1.279 s (121.2 tok/s, 16.99 GiB active, 18.23 GiB peak)
+Reused 1870 projected assistant rows
+Generated 301 tokens (107 reasoning) at 46.7 tok/s
+INFO:     127.0.0.1:55647 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65767 tokens, 65701 reused)
+Archived local history in 1 segments
+Read 66 new tokens in 0.627 s (105.3 tok/s, 16.98 GiB active, 18.23 GiB peak)
+Reused 1959 projected assistant rows
+Generated 145 tokens (98 reasoning) at 28.9 tok/s
+INFO:     127.0.0.1:55650 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65809 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 103 new tokens in 0.867 s (118.8 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1944 projected assistant rows
+Generated 61 tokens (14 reasoning) at 48.7 tok/s
+INFO:     127.0.0.1:55651 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65767 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 61 new tokens in 0.580 s (105.2 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1959 projected assistant rows
+Generated 110 tokens (63 reasoning) at 29.2 tok/s
+INFO:     127.0.0.1:55652 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65809 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 103 new tokens in 0.866 s (119.0 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1944 projected assistant rows
+Generated 141 tokens (94 reasoning) at 46.9 tok/s
+INFO:     127.0.0.1:55655 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65767 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 61 new tokens in 0.576 s (106.0 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1959 projected assistant rows
+Generated 147 tokens (100 reasoning) at 30.9 tok/s
+INFO:     127.0.0.1:55656 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65809 tokens, 65707 reused)
+Archived local history in 1 segments
+Read 102 new tokens in 0.867 s (117.6 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1945 projected assistant rows
+Generated 143 tokens (96 reasoning) at 47.7 tok/s
+INFO:     127.0.0.1:55657 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65767 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 61 new tokens in 0.575 s (106.1 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1959 projected assistant rows
+Generated 155 tokens (108 reasoning) at 28.9 tok/s
+INFO:     127.0.0.1:55658 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65809 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 103 new tokens in 0.866 s (118.9 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1944 projected assistant rows
+Generated 135 tokens (88 reasoning) at 51.3 tok/s
+INFO:     127.0.0.1:55659 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65767 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 61 new tokens in 0.576 s (106.0 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1959 projected assistant rows
+Generated 156 tokens (109 reasoning) at 29.8 tok/s
+INFO:     127.0.0.1:55660 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65809 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 103 new tokens in 0.866 s (119.0 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1944 projected assistant rows
+Generated 134 tokens (87 reasoning) at 42.4 tok/s
+INFO:     127.0.0.1:55661 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65767 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 61 new tokens in 0.574 s (106.2 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1959 projected assistant rows
+Generated 214 tokens (167 reasoning) at 29.0 tok/s
+INFO:     127.0.0.1:55662 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65809 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 103 new tokens in 0.865 s (119.1 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1944 projected assistant rows
+Generated 141 tokens (94 reasoning) at 41.4 tok/s
+INFO:     127.0.0.1:55663 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65809 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 103 new tokens in 0.867 s (118.9 tok/s, 16.98 GiB active, 18.23 GiB peak)
+Reused 1944 projected assistant rows
+Generated 133 tokens (86 reasoning) at 51.1 tok/s
+INFO:     127.0.0.1:55664 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65767 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 61 new tokens in 0.575 s (106.1 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1959 projected assistant rows
+Generated 146 tokens (99 reasoning) at 29.1 tok/s
+INFO:     127.0.0.1:55665 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65809 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 103 new tokens in 0.868 s (118.7 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1944 projected assistant rows
+Generated 61 tokens (14 reasoning) at 45.8 tok/s
+INFO:     127.0.0.1:55666 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65767 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 61 new tokens in 0.574 s (106.2 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1959 projected assistant rows
+Generated 175 tokens (128 reasoning) at 30.1 tok/s
+INFO:     127.0.0.1:55667 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65809 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 103 new tokens in 0.866 s (119.0 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1944 projected assistant rows
+Generated 135 tokens (88 reasoning) at 48.0 tok/s
+INFO:     127.0.0.1:55668 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65767 tokens, 65707 reused)
+Archived local history in 1 segments
+Read 60 new tokens in 0.567 s (105.7 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1959 projected assistant rows
+Generated 148 tokens (101 reasoning) at 29.3 tok/s
+INFO:     127.0.0.1:55669 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65809 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 103 new tokens in 0.869 s (118.6 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1944 projected assistant rows
+Generated 134 tokens (87 reasoning) at 47.3 tok/s
+INFO:     127.0.0.1:55671 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65767 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 61 new tokens in 0.574 s (106.2 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1959 projected assistant rows
+Generated 155 tokens (108 reasoning) at 28.8 tok/s
+INFO:     127.0.0.1:55674 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65809 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 103 new tokens in 0.868 s (118.7 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1944 projected assistant rows
+Generated 134 tokens (87 reasoning) at 40.7 tok/s
+INFO:     127.0.0.1:55675 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65767 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 61 new tokens in 0.574 s (106.2 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1959 projected assistant rows
+Generated 146 tokens (99 reasoning) at 29.1 tok/s
+INFO:     127.0.0.1:55676 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65809 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 103 new tokens in 0.866 s (118.9 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1944 projected assistant rows
+Generated 62 tokens (15 reasoning) at 49.4 tok/s
+INFO:     127.0.0.1:55677 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 640 tokens, effort low
+Reading prompt (65767 tokens, 65706 reused)
+Archived local history in 1 segments
+Read 61 new tokens in 0.575 s (106.1 tok/s, 16.97 GiB active, 18.23 GiB peak)
+Reused 1959 projected assistant rows
+Generated 191 tokens (144 reasoning) at 31.4 tok/s
+INFO:     127.0.0.1:55678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 2048 tokens, effort low
+Reading prompt (66619 tokens, 65701 reused)
+  66213/66619 tokens (3.816 s, 18.60 GiB peak MLX)
+Archived local history in 1 segments
+Read 918 new tokens in 7.057 s (130.1 tok/s, 17.36 GiB active, 18.79 GiB peak)
+Reused 1129 projected assistant rows
+Generated 916 tokens (38 reasoning) at 87.4 tok/s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [22278]

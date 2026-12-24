@@ -23,6 +23,37 @@ def history(end):
 
 
 class LongCache(unittest.TestCase):
+    def test_shared_source_starts_from_a_detached_immutable_global_prefix(self):
+        from conversations import ConversationCache
+
+        old_device = mx.default_device()
+        self.addCleanup(mx.set_default_device, old_device)
+        mx.set_default_device(mx.cpu)
+        a = FileArchive(list(range(120)), 8, mx)
+        full = history(120)
+        local = tensor(range(120))
+        kv = {0: (local, local + 1), 3: full}
+        a.capture(120, kv, True)
+        a.finish(kv)
+        self.addCleanup(a.file.close)
+        saved = deque([[None, (a.prompt, kv, [], {}), None]], maxlen=2)
+        active = dict(archive=a, entries=saved)
+        router = ConversationCache(64, mx, glimmer.overlap, resident_tokens=500)
+        self.addCleanup(router.close)
+        prompt = list(range(25)) + [501] * 95
+        router.select(active, prompt, 10)
+        self.assertIsNotNone(router.parked)
+        ids, branch = active["fork"]
+        self.assertEqual(ids, prompt[:25])
+        self.assertIsInstance(branch[3], tuple)
+        self.assertEqual(branch[3][0].shape[2], 25)
+        self.assertEqual(branch[0][0].shape[2], 7)
+        self.assertEqual(branch[0][0][0, 0, -1, 0].item(), 24)
+        new = extend(branch[3], (tensor([400]), tensor([401])), 256)
+        self.assertIsNot(new.storage, full.storage)
+        self.assertEqual(new.view()[0][0, 0, -1, 0].item(), 400)
+        self.assertEqual(full.view()[0][0, 0, 25, 0].item(), 25)
+
     def test_strided_round_trip(self):
         a = FileArchive(list(range(45)), 8, mx)
         global_kv = history(45)

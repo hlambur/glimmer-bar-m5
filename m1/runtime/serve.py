@@ -21,7 +21,19 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from tokenizers import Tokenizer
 
 from chat import Chat, Effort, Reply, checked_json, patch_sources, prompt
-from glimmer import CONTEXT, REPO, TARGET_REV, generate, load, model_path
+from glimmer import (
+    ARCHIVE_AT,
+    ARCHIVE_KIND,
+    CONTEXT,
+    REPO,
+    TARGET_REV,
+    generate,
+    load,
+    model_path,
+    overlap,
+)
+from conversations import ConversationCache
+from edit_proposals import tokens as edit_tokens
 
 MODEL = "glimmer-1.5"
 KEEPALIVE_SECONDS = 15
@@ -46,6 +58,18 @@ prefix = {
     if os.getenv("GLIMMER_VOLATILE")
     else Path(__file__).with_name(".run") / "system.safetensors"
 }
+
+
+# Keep one long project recoverable after switching conversations. Disk use
+# is disabled together with edit history and in non-volatile reference mode.
+conversations = ConversationCache(
+    int(os.getenv("BAR_PARK_AT", "0"))
+    if ARCHIVE_AT and ARCHIVE_KIND == "file" and prefix["file"] is None
+    else 0,
+    mx,
+    overlap,
+    resident_tokens=int(os.getenv("BAR_RESIDENT_TOKENS", "0")),
+)
 
 
 @cache
@@ -132,17 +156,19 @@ async def complete(chat: Chat, request: Request):
         async with gpu, resident_weights() as (target, draft):
             started = last_ping = time.perf_counter()
             logging.info("Reply budget of %d tokens, effort %s", limit, chat.reasoning_effort)
+            selected = conversations.select(prefix, ids, limit)
             for block in generate(
                 target,
                 draft,
                 ids,
                 chat.temperature,
-                prefix=prefix,
+                prefix=selected,
                 tools=bool(tools),
                 thinking=chat.reasoning_effort != "off",
                 limit=limit,
                 shared=shared,
                 patch_sources=lambda: patch_sources(chat, tokenizer),
+                edit_tokens=lambda: edit_tokens(chat, tokenizer),
             ):
                 if not block:
                     await asyncio.sleep(0.001)
@@ -154,7 +180,7 @@ async def complete(chat: Chat, request: Request):
                         yield None
                     continue
                 if count == 0:
-                    cached = prefix["reused"]
+                    cached = selected["reused"]
                     first = time.perf_counter()
                     elapsed = first - started
                     logging.info(

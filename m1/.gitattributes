@@ -2,3 +2,5 @@
 * text eol=lf
 results/** -text
 bench/experiments/*.patch -text whitespace=-blank-at-eol
+# Preserve the empty fields printed at the ends of raw server log lines.
+results/**/*.log whitespace=-blank-at-eol

@@ -1,0 +1,18 @@
+{
+  "commit": "4ad6576f7e67ee72ca812e6619a0333302aafc8f",
+  "archive_sha256": "c8723d5bc3aef0d3fe2a84ace33cd7a3202b28800f0ae93e420e71b7d06e06d6",
+  "source_files": 5328,
+  "binary_sha256": "dd36e66267c82c484b6dd708ed293dbc24bd52da178b036af5d170ebd194f1ec",
+  "libraries": {
+    "libggml-base.1.3.0.dylib": "7b3ddf0e56f9ec0108c5abe0ac15dc4bb8ebfeff569894af1b47473bef2d2310",
+    "libggml-blas.1.3.0.dylib": "97d52e53e61e6e985b3e53b416beb80bcdc09c26f5b48cb7b9888ba4fa180450",
+    "libggml-cpu.1.3.0.dylib": "79354d7e70ac732e31c1b4f66e67d1e85911bc523a5b178f80a60fb6d39665fb",
+    "libggml-metal.1.3.0.dylib": "93db99e1bed5627a34038d2900f43042e0feb07fd93f651d8594eaf9c9fafed9",
+    "libggml.1.3.0.dylib": "91ae60c1d659f11b65ae7ebd079df2aaf2cef52dc77d7304b656d5f22910d82b",
+    "libllama-bench-impl.dylib": "b7a6ad22d5726d74a033257ffd723c29ed948f5ff03c249035fd5d457c117e7d",
+    "libllama-common.1.2.0.dylib": "5042e257650b0fcd80cb5bdfea6e5227c44cd2ac471958a7df0356b595bf92e8",
+    "libllama-server-impl.dylib": "1bc26ec8fb9b64c872a99f89646292d57c118087189a9b200eec423e3c8a7edf",
+    "libllama.1.2.0.dylib": "61d25ac207666b784f48b30cca74c7a1f4c75688b3e9dc0cdd5cd602f44ab579",
+    "libmtmd.1.2.0.dylib": "d9b256fb16c12cbf0b9d236035d0f08b9a8e204194a6faffa1cd4258407ede7c"
+  }
+}

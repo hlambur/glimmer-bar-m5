@@ -1,0 +1,37 @@
+Glimmer will load on the first chat request.
+INFO:     Started server process [21416]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:55295 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55304 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55305 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Loaded in 3.26 s, 15.01 GiB active
+Reply budget of 16384 tokens, effort off
+Reading prompt (22 tokens, 0 reused)
+Read 22 new tokens in 0.247 s (89.2 tok/s, 15.02 GiB active, 15.42 GiB peak)
+Generated 1 token
+INFO:     127.0.0.1:55311 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 16384 tokens, effort off
+Reading prompt (254 tokens, 0 reused)
+Read 254 new tokens in 1.538 s (165.2 tok/s, 15.05 GiB active, 16.35 GiB peak)
+Generated 190 tokens at 81.2 tok/s
+INFO:     127.0.0.1:55314 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 16384 tokens, effort off
+Reading prompt (533 tokens, 444 reused)
+Read 89 new tokens in 0.643 s (138.3 tok/s, 15.11 GiB active, 16.35 GiB peak)
+Generated 24 tokens at 46.4 tok/s
+INFO:     127.0.0.1:55315 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 16384 tokens, effort off
+Reading prompt (197 tokens, 0 reused)
+Read 197 new tokens in 1.247 s (158.0 tok/s, 15.16 GiB active, 16.35 GiB peak)
+Generated 170 tokens at 82.5 tok/s
+INFO:     127.0.0.1:55318 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 16384 tokens, effort off
+Reading prompt (162 tokens, 0 reused)
+Read 162 new tokens in 1.051 s (154.1 tok/s, 15.10 GiB active, 16.35 GiB peak)
+Generated 185 tokens at 71.4 tok/s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [21416]

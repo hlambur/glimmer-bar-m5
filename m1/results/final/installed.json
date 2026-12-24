@@ -1,0 +1,159 @@
+{
+  "time_to_first": 2303.8449907090035,
+  "first_exact": true,
+  "heartbeats": 135,
+  "longest_gap": 19.96567312499974,
+  "follow_reused": 258064,
+  "follow_ttft": 0.7119772079968243,
+  "follow_tps": 30.178023310350873,
+  "follow_seconds": 4.920337666000705,
+  "memory": {
+    "observations": 150,
+    "pressure": 1,
+    "additional_swap_mib": 0.0,
+    "max_wired_gib": 22.752273559570312,
+    "ac": true
+  },
+  "coding": {
+    "passed": 3,
+    "scored": 4,
+    "failed": [
+      "installed_triage"
+    ]
+  },
+  "module": {
+    "hits": 31,
+    "exact": 9,
+    "queries": 12,
+    "keys": 36
+  },
+  "symbol": {
+    "hits": 31,
+    "exact": 8,
+    "queries": 12,
+    "keys": 36
+  },
+  "repeats": {
+    "module": false,
+    "symbol": true,
+    "single": true
+  },
+  "windows": [
+    {
+      "prompt": 262016,
+      "cached": 258068,
+      "tokens": 128
+    },
+    {
+      "prompt": 262016,
+      "cached": 258067,
+      "tokens": 128
+    }
+  ],
+  "source_edits": {
+    "memory": {
+      "observations": 5,
+      "pressure": 1,
+      "additional_swap_mib": 0.0,
+      "max_wired_gib": 22.407455444335938,
+      "ac": true
+    },
+    "path": {
+      "passed": 12,
+      "scored": 12,
+      "failed": [],
+      "median_new_tokens": 64.0,
+      "median_elapsed": 2.482772916999238,
+      "median_ttft": 0.8954091669984336
+    },
+    "excerpt": {
+      "passed": 12,
+      "scored": 12,
+      "failed": [],
+      "median_new_tokens": 106.0,
+      "median_elapsed": 2.434650645500369,
+      "median_ttft": 1.478213375496125
+    },
+    "filter_correction": {
+      "correct": true,
+      "elapsed": 7.662431207994814,
+      "tokens": 98,
+      "prompt": 258468,
+      "cached": 258068,
+      "ttft": 4.903840166000009
+    }
+  },
+  "prefix_reuse": {
+    "shared_requests": 74,
+    "fully_reused": 74,
+    "shortfall": {},
+    "additional_reuse": {}
+  },
+  "restore": {
+    "checks": [
+      {
+        "case": "a_mark",
+        "prompt": 262009,
+        "cached": 261963,
+        "correct": true
+      },
+      {
+        "case": "b_mark",
+        "prompt": 33831,
+        "cached": 0,
+        "correct": true
+      },
+      {
+        "case": "a_read",
+        "prompt": 262009,
+        "cached": 261987,
+        "correct": true
+      },
+      {
+        "case": "b_read",
+        "prompt": 33831,
+        "cached": 33809,
+        "correct": true
+      },
+      {
+        "case": "a_again",
+        "prompt": 262010,
+        "cached": 261987,
+        "correct": true
+      }
+    ],
+    "restores": 3
+  },
+  "recall": {
+    "symbol": {
+      "values": 36,
+      "correct": 31,
+      "requests": 12,
+      "exact": 8
+    },
+    "single": {
+      "values": 36,
+      "correct": 32,
+      "requests": 36,
+      "exact": 32
+    },
+    "location": {
+      "values": 36,
+      "correct": 36,
+      "requests": 36,
+      "exact": 36
+    }
+  },
+  "retry": {
+    "prompt": 8705,
+    "cached": 3072,
+    "correct": true
+  },
+  "quality": {
+    "passed": 30,
+    "scored": 31,
+    "failed": [
+      "coding_triage"
+    ]
+  }
+}

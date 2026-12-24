@@ -1,0 +1,24 @@
+llama-server -m Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf --mmproj mmproj-Muse-Glimmer-1.5-30B-INT4.gguf --image-max-tokens 4096 --model-draft dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf --spec-type draft-dflash --spec-draft-n-max 15 -ngld 999 -ngl 999 -fa on
+Ready in 4.94s. Active slot context 270336, slots 4
+Ready, before warmup {'at': '2026-12-24T12:04:13+00:00', 'pressure': 1, 'swap_mib': 1523.81, 'swap_out': 4352688128, 'wired': 27953659904, 'compressed': 2022490112, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:04:15+00:00', 'pressure': 1, 'swap_mib': 1523.81, 'swap_out': 4352688128, 'wired': 27521040384, 'compressed': 2008137728, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:04:17+00:00', 'pressure': 1, 'swap_mib': 1523.81, 'swap_out': 4352688128, 'wired': 27553775616, 'compressed': 1917468672, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:04:19+00:00', 'pressure': 1, 'swap_mib': 1523.81, 'swap_out': 4352688128, 'wired': 27521007616, 'compressed': 1911160832, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:04:21+00:00', 'pressure': 1, 'swap_mib': 1523.81, 'swap_out': 4352688128, 'wired': 27558985728, 'compressed': 1903476736, 'ac': True}
+Ready, before warmup {'at': '2026-12-24T12:04:23+00:00', 'pressure': 1, 'swap_mib': 1523.81, 'swap_out': 4352688128, 'wired': 27520909312, 'compressed': 1893892096, 'ac': True}
+final/meta-paired64 meta-auto 9931 pid 16684
+Traceback (most recent call last):
+  File "$PROJECT/.work/start-quiet.py", line 15, in <module>
+    run.trial('final/meta-paired64','meta-auto',['paired64'],13,{})
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PROJECT/bench/run.py", line 130, in trial
+    workload.run(port, engine, "warm", 0, emit)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PROJECT/bench/workload.py", line 283, in run
+    emit(send("warm", [user("Give three names for a small Python library.")], 32))
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PROJECT/bench/workload.py", line 260, in send
+    res = measure(port, engine, msgs, limit, **kw)
+  File "$PROJECT/bench/workload.py", line 190, in measure
+    raise RuntimeError(str(e["error"])[:400])
+RuntimeError: {'code': 500, 'message': 'Compute error.', 'type': 'server_error'}

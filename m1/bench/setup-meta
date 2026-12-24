@@ -1,0 +1,30 @@
+#!/bin/sh
+# Rebuild unmodified llama.cpp, then verify its sources and the pinned Meta weights.
+set -eu
+cd "$(dirname "$0")/.."
+case "${1:-}" in
+    '') ;;
+    --offline)
+        if ! test -f .sources/m5/llama/work/llama-4ad6576f7e67ee72ca812e6619a0333302aafc8f.tar.gz; then
+            echo "Missing cached llama.cpp source. Run ./bench/setup-meta once online." >&2
+            exit 1
+        fi
+        export UV_OFFLINE=1 HF_HUB_OFFLINE=1
+        ;;
+    *) echo 'Usage: ./bench/setup-meta [--offline]' >&2; exit 2 ;;
+esac
+./setup "$@"
+if test "${1:-}" = --offline && ! test -d .sources/upstream/.git; then
+    echo 'Missing reference checkouts. Run ./bench/sources once online.' >&2
+    exit 1
+fi
+./bench/sources
+if ! test -x .work/build-venv/bin/python; then
+    uv venv --python 3.13 .work/build-venv
+fi
+uv pip install --python .work/build-venv/bin/python 'cmake==4.5.1' 'ninja==1.13.2'
+PATH="$PWD/.work/build-venv/bin:$PATH" CMAKE_BUILD_PARALLEL_LEVEL=8 .sources/m5/llama/build.sh meta
+if test "${1:-}" = --offline; then
+    exec .venv/bin/python bench/meta.py
+fi
+exec .venv/bin/python bench/meta.py --download

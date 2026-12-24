@@ -1,0 +1,108 @@
+{
+  "sources": {
+    "meta": "dd36e66267c82c484b6dd708ed293dbc24bd52da178b036af5d170ebd194f1ec",
+    "m1": "0ed5e495fbb5345796c6e1234dcb212fdc7d9031bd0b388448461d47ed6b09ab"
+  },
+  "baseline": "meta-auto",
+  "long": {
+    "meta": {
+      "status": "Metal out of memory",
+      "error_code": 500,
+      "command": "bench/run.py meta/vanilla-long meta-auto near long-followups --seed 13",
+      "completed": false,
+      "seed": 13,
+      "budget": 64,
+      "reconstructed_tokens": 258049,
+      "reconstructed_ids": "a363f803d3f1bcee52c9159606378a0f00c94279939f32c359485708cb553892",
+      "last_report_tokens": 258045,
+      "last_report_seconds": 3519.07,
+      "first_text": null,
+      "follow_tps": null,
+      "code_tps": null,
+      "memory": {
+        "observations": 179,
+        "pressure": 2,
+        "additional_swap_mib": 275.4375,
+        "max_wired_gib": 26.598983764648438,
+        "ac": true
+      }
+    },
+    "m1": {
+      "fileedit": {
+        "tokens": 869,
+        "cached": 258068,
+        "correct": true,
+        "ttft": 11.152514125002199,
+        "elapsed": 25.378591959000914,
+        "tps": 61.01470905252453
+      },
+      "first_text": 2303.8449918340048,
+      "fresh_exact": true,
+      "fresh_hits": 3,
+      "follow_tps": 30.178023310350873,
+      "follow_ttft": 0.7119772079968243,
+      "follow_elapsed": 4.920337666000705,
+      "reused": 258064,
+      "code_tps": 28.626667455030688,
+      "code_min_cached": 258070,
+      "code_total": 59.23125829300261,
+      "code_times": [
+        8.356484167001327,
+        6.53389537500334,
+        7.635202416997345,
+        8.623594041993783,
+        6.392039416001353,
+        7.868961709005816,
+        7.351469875000475,
+        6.469611291999172
+      ],
+      "code_tokens": 1536,
+      "code_ttft_median": 0.7334575000022596,
+      "code_median": 7.49333614599891,
+      "lookup_exact": 2,
+      "lookup_hits": 10,
+      "memory": {
+        "observations": 150,
+        "pressure": 1,
+        "additional_swap_mib": 0.0,
+        "max_wired_gib": 22.752273559570312,
+        "ac": true
+      },
+      "lateedit_tail258048": {
+        "prompt": 258029,
+        "base_prefix": 256869,
+        "cached": 256869,
+        "correct": true,
+        "ttft": 13.966300874999433,
+        "elapsed": 14.32974049999757
+      },
+      "lateedit_earlier258048": {
+        "prompt": 258051,
+        "base_prefix": 231877,
+        "cached": 231877,
+        "correct": true,
+        "ttft": 302.7091747910017,
+        "elapsed": 304.58453879100125
+      },
+      "capacity": {
+        "prompt": 262016,
+        "tokens": 128,
+        "cached": 258067,
+        "elapsed": 53.08386179100489
+      }
+    },
+    "paired_completions": 0,
+    "speedup": null,
+    "common_prompt_progress": {
+      "markers": 125,
+      "tokens": 256000,
+      "meta_seconds": 3478.87,
+      "m1_seconds": 2279.402,
+      "read_ratio": 1.526220473615448
+    }
+  },
+  "extended": {
+    "paired": false,
+    "reason": "Vanilla request ended in a Metal memory error"
+  }
+}

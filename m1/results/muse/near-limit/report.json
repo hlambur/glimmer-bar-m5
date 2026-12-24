@@ -1,0 +1,500 @@
+{
+  "baseline": "muse-inference serve",
+  "worker": {
+    "model_id": "glimmer_1_5",
+    "tokenizer": "tokenizers/glimmer_1_5",
+    "worker": "muse_glimmer_batching_worker",
+    "tool_parser": "atem",
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "host": "127.0.0.1",
+    "port": 8000,
+    "context": 131072,
+    "default_max_tokens": 16384,
+    "concurrency": 4,
+    "prefix_cache_entries": 8,
+    "prefix_checkpoint_prompt_end": "every",
+    "dflash": true,
+    "dflash_n_draft": 7,
+    "kv_storage": null,
+    "helion_attention": true,
+    "helion_kernels": true,
+    "device_optimized_linears": true,
+    "native_device": "auto",
+    "native_dflash": true,
+    "native_dflash_on_cpu": false,
+    "dflash_draft": null,
+    "native_dflash_stats": false,
+    "native_dflash_max_verify_rows": null,
+    "native_cpu_threads": 0,
+    "native_kv_storage": "fp16",
+    "native_vision_ptn": null
+  },
+  "settings": {
+    "command": [
+      "muse-inference",
+      "serve"
+    ],
+    "version": "0.1.0rc7",
+    "revision": "e290bb1556dce9ffc4d90b19ee819ea3b5ad89f9",
+    "variant": "metal-int4-text",
+    "model": "glimmer_1_5",
+    "context": 131072,
+    "model_sha256": "43fa4068d0709a7c430ebed4ed8ee642a3778fc69f6767c6a038d0581ac37a6c",
+    "model_bytes": 16239454976,
+    "startup": 3.0818017499987036,
+    "artifacts": {
+      "version": "0.1.0rc7",
+      "files": 67,
+      "wheel": "b30001e3f04c478d6271543ccad7f358a3d24ec45808058a3a107444ea679325",
+      "worker": "e085bf4e67f5ab6ad51aa72ca2322575c9e975124f323858c288929db2770a05",
+      "template": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3",
+      "tokenizer": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d"
+    }
+  },
+  "limit": {
+    "status": 400,
+    "body": {
+      "error": {
+        "message": "This model's maximum context length is 131072 tokens, but the request has 258191 prompt tokens.",
+        "type": "invalid_request_error",
+        "code": "context_length_exceeded"
+      }
+    }
+  },
+  "matched_inputs": [
+    "same_template_python_tests",
+    "same_template_rust",
+    "same_template_swift",
+    "low_shell",
+    "low_python_api",
+    "same_template_edit",
+    "snapshot",
+    "follow"
+  ],
+  "memory": {
+    "muse": {
+      "observations": 74,
+      "pressure": 1,
+      "additional_swap_mib": 0.0,
+      "max_wired_gib": 20.052520751953125,
+      "ac": true
+    },
+    "m1": {
+      "observations": 52,
+      "pressure": 1,
+      "additional_swap_mib": 0.0,
+      "max_wired_gib": 20.661346435546875,
+      "ac": true
+    }
+  },
+  "groups": {
+    "default": {
+      "muse": {
+        "cases": [
+          "default_typescript",
+          "default_sql",
+          "default_go"
+        ],
+        "prompt_tokens": [
+          196,
+          198,
+          197
+        ],
+        "tokens": 576,
+        "generated_tps": 28.746310321518422,
+        "median_first": 0.6410084169983747,
+        "visible_answers": 0,
+        "median_visible": null,
+        "visible_characters": 0,
+        "reasoning_characters": 2859,
+        "elapsed": 22.549434540997026,
+        "finishes": [
+          "length",
+          "length",
+          "length"
+        ],
+        "cached": [
+          46,
+          151,
+          151
+        ]
+      },
+      "m1": {
+        "cases": [
+          "default_typescript",
+          "default_sql",
+          "default_go"
+        ],
+        "prompt_tokens": [
+          54,
+          56,
+          55
+        ],
+        "tokens": 576,
+        "generated_tps": 48.53218051478073,
+        "median_first": 0.39221291599824326,
+        "visible_answers": 3,
+        "median_visible": 0.3922130409991951,
+        "visible_characters": 2555,
+        "reasoning_characters": 0,
+        "elapsed": 12.985390373993141,
+        "finishes": [
+          "length",
+          "length",
+          "length"
+        ],
+        "cached": [
+          0,
+          0,
+          0
+        ]
+      },
+      "same_prompt_counts": false,
+      "same_output_counts": true,
+      "generation_ratio": null,
+      "elapsed_ratio": 1.7365234229814566,
+      "matched_inputs": false
+    },
+    "same_template": {
+      "muse": {
+        "cases": [
+          "same_template_python_tests",
+          "same_template_rust",
+          "same_template_swift"
+        ],
+        "prompt_tokens": [
+          196,
+          204,
+          194
+        ],
+        "tokens": 576,
+        "generated_tps": 32.238935485771684,
+        "median_first": 0.6392376660005539,
+        "visible_answers": 0,
+        "median_visible": null,
+        "visible_characters": 0,
+        "reasoning_characters": 2918,
+        "elapsed": 19.695220165998762,
+        "finishes": [
+          "length",
+          "length",
+          "length"
+        ],
+        "cached": [
+          151,
+          151,
+          151
+        ]
+      },
+      "m1": {
+        "cases": [
+          "same_template_python_tests",
+          "same_template_rust",
+          "same_template_swift"
+        ],
+        "prompt_tokens": [
+          196,
+          204,
+          194
+        ],
+        "tokens": 576,
+        "generated_tps": 45.922871650032626,
+        "median_first": 0.5155561669962481,
+        "visible_answers": 0,
+        "median_visible": null,
+        "visible_characters": 0,
+        "reasoning_characters": 2903,
+        "elapsed": 14.831641999997373,
+        "finishes": [
+          "length",
+          "length",
+          "length"
+        ],
+        "cached": [
+          0,
+          151,
+          151
+        ]
+      },
+      "same_prompt_counts": true,
+      "same_output_counts": true,
+      "generation_ratio": 1.4244537221242992,
+      "elapsed_ratio": 1.327919064254804,
+      "matched_inputs": true
+    },
+    "low": {
+      "muse": {
+        "cases": [
+          "low_shell",
+          "low_python_api"
+        ],
+        "prompt_tokens": [
+          204,
+          194
+        ],
+        "tokens": 384,
+        "generated_tps": 31.803092678886493,
+        "median_first": 0.6411157294987788,
+        "visible_answers": 1,
+        "median_visible": 1.4354219169981661,
+        "visible_characters": 522,
+        "reasoning_characters": 1048,
+        "elapsed": 13.293641917000059,
+        "finishes": [
+          "length",
+          "length"
+        ],
+        "cached": [
+          149,
+          151
+        ]
+      },
+      "m1": {
+        "cases": [
+          "low_shell",
+          "low_python_api"
+        ],
+        "prompt_tokens": [
+          204,
+          194
+        ],
+        "tokens": 384,
+        "generated_tps": 47.20406239585266,
+        "median_first": 0.9405766665040574,
+        "visible_answers": 2,
+        "median_visible": 3.579587125503167,
+        "visible_characters": 618,
+        "reasoning_characters": 911,
+        "elapsed": 9.973677167006826,
+        "finishes": [
+          "length",
+          "length"
+        ],
+        "cached": [
+          0,
+          151
+        ]
+      },
+      "same_prompt_counts": true,
+      "same_output_counts": true,
+      "generation_ratio": 1.484260127543841,
+      "elapsed_ratio": 1.3328726902225951,
+      "matched_inputs": true
+    },
+    "snapshot": {
+      "muse": {
+        "cases": [
+          "snapshot"
+        ],
+        "prompt_tokens": [
+          127119
+        ],
+        "tokens": 112,
+        "generated_tps": 24.48033617635857,
+        "median_first": 1354.4045638749994,
+        "visible_answers": 1,
+        "median_visible": 1358.5458507080002,
+        "visible_characters": 26,
+        "reasoning_characters": 290,
+        "elapsed": 1358.938815333,
+        "finishes": [
+          "stop"
+        ],
+        "cached": [
+          149
+        ]
+      },
+      "m1": {
+        "cases": [
+          "snapshot"
+        ],
+        "prompt_tokens": [
+          127119
+        ],
+        "tokens": 112,
+        "generated_tps": 30.95245262634841,
+        "median_first": 942.6817204580002,
+        "visible_answers": 1,
+        "median_visible": 945.9961358750006,
+        "visible_characters": 26,
+        "reasoning_characters": 290,
+        "elapsed": 946.267866000002,
+        "finishes": [
+          "stop"
+        ],
+        "cached": [
+          0
+        ]
+      },
+      "same_prompt_counts": true,
+      "same_output_counts": true,
+      "generation_ratio": 1.2643802112587068,
+      "elapsed_ratio": 1.4361037335838236,
+      "muse_correct": true,
+      "m1_correct": true,
+      "matched_inputs": true
+    },
+    "follow": {
+      "muse": {
+        "cases": [
+          "follow"
+        ],
+        "prompt_tokens": [
+          127181
+        ],
+        "tokens": 192,
+        "generated_tps": 23.093036004233475,
+        "median_first": 1.50626333299806,
+        "visible_answers": 1,
+        "median_visible": 6.827038874998834,
+        "visible_characters": 380,
+        "reasoning_characters": 486,
+        "elapsed": 9.777155040999787,
+        "finishes": [
+          "length"
+        ],
+        "cached": [
+          127119
+        ]
+      },
+      "m1": {
+        "cases": [
+          "follow"
+        ],
+        "prompt_tokens": [
+          127181
+        ],
+        "tokens": 192,
+        "generated_tps": 38.619271081999635,
+        "median_first": 0.840131625001959,
+        "visible_answers": 1,
+        "median_visible": 3.767531208002765,
+        "visible_characters": 378,
+        "reasoning_characters": 445,
+        "elapsed": 5.785848999999871,
+        "finishes": [
+          "length"
+        ],
+        "cached": [
+          127119
+        ]
+      },
+      "same_prompt_counts": true,
+      "same_output_counts": true,
+      "generation_ratio": 1.672334078330794,
+      "elapsed_ratio": 1.6898393029268488,
+      "matched_inputs": true
+    },
+    "default_edit": {
+      "muse": {
+        "cases": [
+          "default_edit"
+        ],
+        "prompt_tokens": [
+          218
+        ],
+        "tokens": 416,
+        "generated_tps": 43.23867504498188,
+        "median_first": 0.8620907080003235,
+        "visible_answers": 1,
+        "median_visible": 9.918231667001237,
+        "visible_characters": 118,
+        "reasoning_characters": 1749,
+        "elapsed": 10.459979625000415,
+        "finishes": [
+          "stop"
+        ],
+        "cached": [
+          149
+        ]
+      },
+      "m1": {
+        "cases": [
+          "default_edit"
+        ],
+        "prompt_tokens": [
+          76
+        ],
+        "tokens": 31,
+        "generated_tps": 79.09183235895856,
+        "median_first": 0.5826367920017219,
+        "visible_answers": 1,
+        "median_visible": 0.5826368749985704,
+        "visible_characters": 118,
+        "reasoning_characters": 0,
+        "elapsed": 0.9619427090001409,
+        "finishes": [
+          "stop"
+        ],
+        "cached": [
+          0
+        ]
+      },
+      "same_prompt_counts": false,
+      "same_output_counts": false,
+      "generation_ratio": null,
+      "elapsed_ratio": 10.87380727265212,
+      "muse_correct": true,
+      "m1_correct": true,
+      "matched_inputs": false
+    },
+    "same_template_edit": {
+      "muse": {
+        "cases": [
+          "same_template_edit"
+        ],
+        "prompt_tokens": [
+          220
+        ],
+        "tokens": 258,
+        "generated_tps": 43.59501267967603,
+        "median_first": 0.7997249580002972,
+        "visible_answers": 1,
+        "median_visible": 6.1668285409978125,
+        "visible_characters": 119,
+        "reasoning_characters": 966,
+        "elapsed": 6.6948947079981735,
+        "finishes": [
+          "stop"
+        ],
+        "cached": [
+          150
+        ]
+      },
+      "m1": {
+        "cases": [
+          "same_template_edit"
+        ],
+        "prompt_tokens": [
+          220
+        ],
+        "tokens": 275,
+        "generated_tps": 62.35390840530574,
+        "median_first": 1.4796622919966467,
+        "visible_answers": 1,
+        "median_visible": 5.691148041994893,
+        "visible_characters": 119,
+        "reasoning_characters": 1055,
+        "elapsed": 5.873933749993739,
+        "finishes": [
+          "stop"
+        ],
+        "cached": [
+          0
+        ]
+      },
+      "same_prompt_counts": true,
+      "same_output_counts": false,
+      "generation_ratio": null,
+      "elapsed_ratio": 1.1397634009755915,
+      "muse_correct": true,
+      "m1_correct": true,
+      "matched_inputs": true
+    }
+  }
+}

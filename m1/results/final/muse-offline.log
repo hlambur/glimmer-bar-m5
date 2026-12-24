@@ -1,0 +1,15 @@
+Using Python 3.13.12 environment at: .sources/muse-env
+Audited 1 package in 23ms
+Verifying model.pte
+Using downloaded model: model.pte
+Selected artifact: model.pte
+Location: $HOME/.cache/huggingface/hub/models--meta-models--Muse-Glimmer-1.5-30B-ExecuTorch/snapshots/e290bb1556dce9ffc4d90b19ee819ea3b5ad89f9/metal-int4-text/model.pte
+Run muse-inference serve to start serving.
+{
+  "version": "0.1.0rc7",
+  "files": 67,
+  "wheel": "b30001e3f04c478d6271543ccad7f358a3d24ec45808058a3a107444ea679325",
+  "worker": "e085bf4e67f5ab6ad51aa72ca2322575c9e975124f323858c288929db2770a05",
+  "template": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3",
+  "tokenizer": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d"
+}

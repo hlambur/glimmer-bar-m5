@@ -1,0 +1,15 @@
+{
+  "status": "Metal out of memory",
+  "error_code": 500,
+  "command": "bench/run.py meta/vanilla-long meta-auto near long-followups --seed 13",
+  "completed": false,
+  "seed": 13,
+  "budget": 64,
+  "reconstructed_tokens": 258049,
+  "reconstructed_ids": "a363f803d3f1bcee52c9159606378a0f00c94279939f32c359485708cb553892",
+  "last_report_tokens": 258045,
+  "last_report_seconds": 3519.07,
+  "first_text": null,
+  "follow_tps": null,
+  "code_tps": null
+}

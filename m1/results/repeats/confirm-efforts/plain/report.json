@@ -1,0 +1,274 @@
+{
+  "baseline": "muse-inference serve",
+  "worker": {
+    "model_id": "glimmer_1_5",
+    "tokenizer": "tokenizers/glimmer_1_5",
+    "worker": "muse_glimmer_batching_worker",
+    "tool_parser": "atem",
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "host": "127.0.0.1",
+    "port": 8000,
+    "context": 131072,
+    "default_max_tokens": 16384,
+    "concurrency": 4,
+    "prefix_cache_entries": 8,
+    "prefix_checkpoint_prompt_end": "every",
+    "dflash": true,
+    "dflash_n_draft": 7,
+    "kv_storage": null,
+    "helion_attention": true,
+    "helion_kernels": true,
+    "device_optimized_linears": true,
+    "native_device": "auto",
+    "native_dflash": true,
+    "native_dflash_on_cpu": false,
+    "dflash_draft": null,
+    "native_dflash_stats": false,
+    "native_dflash_max_verify_rows": null,
+    "native_cpu_threads": 0,
+    "native_kv_storage": "fp16",
+    "native_vision_ptn": null
+  },
+  "settings": {
+    "command": [
+      "muse-inference",
+      "serve"
+    ],
+    "version": "0.1.0rc7",
+    "revision": "e290bb1556dce9ffc4d90b19ee819ea3b5ad89f9",
+    "variant": "metal-int4-text",
+    "model": "glimmer_1_5",
+    "context": 131072,
+    "model_sha256": "43fa4068d0709a7c430ebed4ed8ee642a3778fc69f6767c6a038d0581ac37a6c",
+    "model_bytes": 16239454976,
+    "startup": 8.608498333996977,
+    "artifacts": {
+      "version": "0.1.0rc7",
+      "files": 67,
+      "wheel": "b30001e3f04c478d6271543ccad7f358a3d24ec45808058a3a107444ea679325",
+      "worker": "e085bf4e67f5ab6ad51aa72ca2322575c9e975124f323858c288929db2770a05",
+      "template": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3",
+      "tokenizer": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d"
+    }
+  },
+  "pack": "plain",
+  "matched": [],
+  "inputs": 4,
+  "memory": {
+    "muse": {
+      "observations": 7,
+      "pressure": 1,
+      "additional_swap_mib": 0.0,
+      "max_wired_gib": 18.324325561523438,
+      "ac": true
+    },
+    "m1": {
+      "observations": 2,
+      "pressure": 1,
+      "additional_swap_mib": 0.0,
+      "max_wired_gib": 1.422821044921875,
+      "ac": true
+    }
+  },
+  "groups": {
+    "coding": {
+      "muse": {
+        "cases": [
+          "coding_edit",
+          "coding_follow",
+          "coding_triage",
+          "coding_tests"
+        ],
+        "prompt_tokens": [
+          396,
+          675,
+          339,
+          304
+        ],
+        "tokens": 3506,
+        "generated_tps": 44.72152064368997,
+        "median_first": 1.809180791999097,
+        "visible_answers": 4,
+        "median_visible": 19.320240687997284,
+        "visible_characters": 1900,
+        "reasoning_characters": 11870,
+        "elapsed": 85.58021762399585,
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "cached": [
+          149,
+          396,
+          149,
+          149
+        ],
+        "passed": 4,
+        "scored": 4,
+        "failed": [],
+        "median_elapsed": 21.18511941649922,
+        "hits": 0,
+        "possible": 0
+      },
+      "m1": {
+        "cases": [
+          "coding_edit",
+          "coding_follow",
+          "coding_triage",
+          "coding_tests"
+        ],
+        "prompt_tokens": [
+          254,
+          533,
+          197,
+          162
+        ],
+        "tokens": 569,
+        "generated_tps": 75.74074743908098,
+        "median_first": 1.154549479495472,
+        "visible_answers": 4,
+        "median_visible": 1.1545496044964239,
+        "visible_characters": 2098,
+        "reasoning_characters": 0,
+        "elapsed": 11.95609241699276,
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "cached": [
+          0,
+          444,
+          0,
+          0
+        ],
+        "passed": 3,
+        "scored": 4,
+        "failed": [
+          "coding_triage"
+        ],
+        "median_elapsed": 3.466831520996493,
+        "hits": 0,
+        "possible": 0
+      },
+      "elapsed_ratio": 7.157875218693007,
+      "matched_inputs": false,
+      "equal_output_tokens": false,
+      "same_text": 3,
+      "both_passed": [
+        "coding_edit",
+        "coding_follow",
+        "coding_tests"
+      ],
+      "elapsed_ratio_on_successes": 8.154631335769608,
+      "m1_finished_sooner": 4,
+      "faster_and_both_passed": 3,
+      "median_case_ratio": 6.59952934794056
+    },
+    "session": {
+      "muse": {
+        "cases": [
+          "coding_edit",
+          "coding_follow",
+          "coding_triage",
+          "coding_tests"
+        ],
+        "prompt_tokens": [
+          396,
+          675,
+          339,
+          304
+        ],
+        "tokens": 3506,
+        "generated_tps": 44.72152064368997,
+        "median_first": 1.809180791999097,
+        "visible_answers": 4,
+        "median_visible": 19.320240687997284,
+        "visible_characters": 1900,
+        "reasoning_characters": 11870,
+        "elapsed": 85.58021762399585,
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "cached": [
+          149,
+          396,
+          149,
+          149
+        ],
+        "passed": 4,
+        "scored": 4,
+        "failed": [],
+        "median_elapsed": 21.18511941649922,
+        "hits": 0,
+        "possible": 0
+      },
+      "m1": {
+        "cases": [
+          "coding_edit",
+          "coding_follow",
+          "coding_triage",
+          "coding_tests"
+        ],
+        "prompt_tokens": [
+          254,
+          533,
+          197,
+          162
+        ],
+        "tokens": 569,
+        "generated_tps": 75.74074743908098,
+        "median_first": 1.154549479495472,
+        "visible_answers": 4,
+        "median_visible": 1.1545496044964239,
+        "visible_characters": 2098,
+        "reasoning_characters": 0,
+        "elapsed": 11.95609241699276,
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "cached": [
+          0,
+          444,
+          0,
+          0
+        ],
+        "passed": 3,
+        "scored": 4,
+        "failed": [
+          "coding_triage"
+        ],
+        "median_elapsed": 3.466831520996493,
+        "hits": 0,
+        "possible": 0
+      },
+      "elapsed_ratio": 7.157875218693007,
+      "matched_inputs": false,
+      "equal_output_tokens": false,
+      "same_text": 3,
+      "both_passed": [
+        "coding_edit",
+        "coding_follow",
+        "coding_tests"
+      ],
+      "elapsed_ratio_on_successes": 8.154631335769608,
+      "m1_finished_sooner": 4,
+      "faster_and_both_passed": 3,
+      "median_case_ratio": 6.59952934794056
+    }
+  }
+}

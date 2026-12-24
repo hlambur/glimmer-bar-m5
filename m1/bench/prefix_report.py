@@ -54,10 +54,10 @@ def edits(suite, prefix=None):
 
 def messages(rows):
     text, keys = w.fixture(258048, SEED)
-    answer = rows["fresh258048"]["content"]
+    answer = " ".join(keys)
     base = [w.user(text), w.reply(answer)]
     yield "fresh258048", base[:1]
-    yield "follow258048", base + [w.user(w.FOLLOW)]
+    yield "follow258048", [base[0], w.reply(rows["fresh258048"]["content"]), w.user(w.FOLLOW)]
     for name, msgs, _, _ in followups.cases(SEED, answer):
         yield name, msgs
     yield "long_fileedit", edits("fileedit", base)[0]
@@ -77,6 +77,8 @@ def messages(rows):
                 w.user(effort.CORRECTION),
             ],
         )
+    if "unmodified262144" in rows:
+        yield "unmodified262144", capacity.fixture(SEED, False, 262016)
     late, earlier = edits("lateedit258048")
     yield "lateedit_tail258048", late
     yield "lateedit_earlier258048", earlier
@@ -89,7 +91,8 @@ def replay(folder):
     retry = folder / "installed-correction.jsonl"
     if retry.exists():
         extra.extend(load(retry))
-    ordered = primary[1:-3] + extra + primary[-3:]
+    n = 4 if any(r["case"] == "unmodified262144" for r in primary) else 3
+    ordered = primary[1:-n] + extra + primary[-n:]
     by_name = {r["case"]: r for r in ordered}
     assert primary[0]["case"] == "warm" and len(ordered) == len(by_name)
     previous = []

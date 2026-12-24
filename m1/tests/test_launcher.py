@@ -35,6 +35,14 @@ class Launcher(unittest.TestCase):
         cfg = json.loads(p.stdout)
         self.assertEqual(int(cfg["PORT"]), 8101)
         self.assertEqual(int(cfg["BAR_ARCHIVE_AT"]), 0)
+        self.assertEqual(int(cfg["BAR_PARK_AT"]), 0)
+
+    def test_history_settings_are_independent(self):
+        normal = json.loads(self.run_cli("--show").stdout)
+        small = json.loads(self.run_cli("--show", "--single-chat").stdout)
+        self.assertEqual(int(normal["BAR_PARK_AT"]), 32768)
+        self.assertEqual(int(small["BAR_PARK_AT"]), 0)
+        self.assertEqual(normal["BAR_ARCHIVE_AT"], small["BAR_ARCHIVE_AT"])
 
     def test_support_compatible_invocation(self):
         p = self.run_cli("--context", "256k", "--show")

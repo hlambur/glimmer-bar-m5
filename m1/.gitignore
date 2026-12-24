@@ -7,3 +7,7 @@ __pycache__/
 *.safetensors
 *.gguf
 .DS_Store
+
+# Complete local recovery snapshots
+checkpoints/*.bundle
+checkpoints/*.bundle.sha256

@@ -1,0 +1,38 @@
+Glimmer will load on the first chat request.
+INFO:     Started server process [22745]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:55766 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55775 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Loaded in 3.26 s, 15.01 GiB active
+Reply budget of 16384 tokens, effort medium
+Reading prompt (164 tokens, 0 reused)
+Read 164 new tokens in 1.071 s (153.2 tok/s, 15.04 GiB active, 15.90 GiB peak)
+Generated 124 tokens (114 reasoning) at 44.9 tok/s
+INFO:     127.0.0.1:55781 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 16384 tokens, effort medium
+Reading prompt (396 tokens, 149 reused)
+Read 247 new tokens in 1.531 s (161.3 tok/s, 15.10 GiB active, 16.19 GiB peak)
+Generated 774 tokens (575 reasoning) at 79.9 tok/s
+INFO:     127.0.0.1:55785 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 16384 tokens, effort medium
+Reading prompt (675 tokens, 396 reused)
+Read 279 new tokens in 1.758 s (158.7 tok/s, 15.21 GiB active, 16.19 GiB peak)
+Reused 396 projected assistant rows
+Generated 362 tokens (329 reasoning) at 63.7 tok/s
+INFO:     127.0.0.1:55786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 16384 tokens, effort medium
+Reading prompt (339 tokens, 149 reused)
+Read 190 new tokens in 1.181 s (160.8 tok/s, 15.22 GiB active, 16.33 GiB peak)
+Generated 601 tokens (494 reasoning) at 69.4 tok/s
+INFO:     127.0.0.1:55787 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 16384 tokens, effort medium
+Reading prompt (304 tokens, 149 reused)
+Read 155 new tokens in 0.998 s (155.3 tok/s, 15.16 GiB active, 16.33 GiB peak)
+Generated 680 tokens (486 reasoning) at 63.7 tok/s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [22745]

@@ -97,6 +97,39 @@ class LocalAPI(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(plain["choices"][0]["message"]["content"], "42")
                 self.assertEqual(plain["usage"], parts[-1]["usage"])
 
+    async def test_reports_cache_use_from_the_selected_turn_under_the_server_lock(self):
+        @asynccontextmanager
+        async def no_weights():
+            yield None, None
+
+        selected = {}
+
+        def select(active, ids, budget):
+            self.assertTrue(serve.gpu.locked())
+            self.assertEqual(budget, 1)
+            return selected
+
+        def tiny_reply(*args, **kw):
+            self.assertIs(kw["prefix"], selected)
+            selected["reused"] = 4
+            yield [serve.tokenizer.encode("42", add_special_tokens=False).ids[0]]
+
+        with (
+            patch.object(serve, "resident_weights", no_weights),
+            patch.object(serve, "generate", tiny_reply),
+            patch.object(serve.conversations, "select", side_effect=select) as choose,
+            patch.object(serve, "template", None, create=True),
+        ):
+            transport = httpx2.ASGITransport(app=serve.app)
+            async with httpx2.AsyncClient(transport=transport, base_url="http://127.0.0.1") as client:
+                response = await client.post(
+                    "/v1/chat/completions",
+                    json={"messages": [{"role": "user", "content": "Hi"}], "max_tokens": 1},
+                )
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json()["usage"]["prompt_tokens_details"]["cached_tokens"], 4)
+            choose.assert_called_once()
+
     def test_invalid_json_schema_rejected_locally(self):
         with self.assertRaises(ValidationError):
             chat.Chat(

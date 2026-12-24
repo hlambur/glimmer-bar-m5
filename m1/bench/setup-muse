@@ -1,0 +1,16 @@
+#!/bin/sh
+# Independent first-party install from https://dev.meta.ai/docs/muse-glimmer/muse-inference
+set -eu
+cd "$(dirname "$0")/.."
+export VIRTUAL_ENV="$PWD/.sources/muse-env"
+if [ ! -x "$VIRTUAL_ENV/bin/python" ]; then
+    uv venv --python .venv/bin/python "$VIRTUAL_ENV"
+fi
+case "${1:-}" in
+    --offline) export UV_OFFLINE=1 HF_HUB_OFFLINE=1 ;;
+    "") ;;
+    *) echo "Usage: ./bench/setup-muse [--offline]" >&2; exit 2 ;;
+esac
+uv pip install --python "$VIRTUAL_ENV/bin/python" 'muse-inference==0.1.0rc7'
+"$VIRTUAL_ENV/bin/muse-inference" pull glimmer_1_5
+PYTHONPATH=bench .venv/bin/python -c 'import muse,json;print(json.dumps(muse.artifacts(),indent=2))'

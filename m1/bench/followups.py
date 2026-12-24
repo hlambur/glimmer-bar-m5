@@ -9,8 +9,8 @@ import generation
 import workload as w
 
 
-def cases(seed, first_answer):
-    content, known = w.fixture(258048, seed)
+def cases(seed, first_answer, size=258048):
+    content, known = w.fixture(size, seed)
     base = [w.user(content), w.reply(first_answer)]
     for label, prompt in generation.PROMPTS.items():
         task = prompt + " Give complete source code only. Include imports."
@@ -27,9 +27,14 @@ def cases(seed, first_answer):
         yield f"long_lookup_{i + 1}", base + [w.user(question)], 64, [key for _, key in picked]
 
 
-def run(port, seed, first_answer, emit):
+def run(port, seed, first_answer, emit, *, engine="bar", extended=True):
+    # The preceding conversational turn uses the server's own answer. Freeze
+    # the independent branches so a typo on that turn cannot change all 69
+    # subsequent questions. The actual answer remains in the scored transcript.
+    source, keys = w.fixture(258048, seed)
+    first_answer = " ".join(keys)
     for name, messages, limit, answers in cases(seed, first_answer):
-        row = w.measure(port, "bar", messages, limit, timeout=240)
+        row = w.measure(port, engine, messages, limit, timeout=240)
         row.update(case=name, seed=seed, token_budget=limit)
         if answers:
             row.update(
@@ -38,8 +43,11 @@ def run(port, seed, first_answer, emit):
                 hits=sum(key in row["content"] for key in answers),
             )
         emit(row)
-        if row["cached"] < 250000:
+        if engine == "bar" and row["cached"] < 250000:
             raise RuntimeError("Expected a warm branch of the original conversation")
-    source, _ = w.fixture(258048, seed)
     base = [w.user(source), w.reply(first_answer)]
-    w.run(port, "bar", "fileedit", seed, emit, edit_prefix=base)
+    w.run(port, engine, "fileedit", seed, emit, edit_prefix=base)
+    if extended and engine == "llama" and seed == 13:
+        import branch_checks
+
+        branch_checks.run(port, seed, first_answer, emit)

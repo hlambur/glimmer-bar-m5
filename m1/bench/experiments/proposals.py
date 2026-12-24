@@ -27,7 +27,7 @@ TASKS = [
 ]
 
 
-def collect(dest, depth=8192, budget=160):
+def collect(dest, depth=8192, budget=160, *, both=False):
     profile = json.loads((ROOT / "profiles.json").read_text())["default"]
     os.environ.update({k: str(v) for k, v in profile.items()})
     os.environ.update(BAR_ARCHIVE_AT="0", BAR_SEEK="0", GLIMMER_CONTEXT="262144")
@@ -76,20 +76,34 @@ def collect(dest, depth=8192, budget=160):
             hidden = mx.contiguous(hidden[len(suffix) :])
             mx.eval(hidden, first)
             del cache
-            rolling = {}
-            ids = []
-            scores = []
-            for j, anchor in enumerate(tokens):
-                feat = first if j == 0 else hidden[j - 1 : j]
-                a, b = g.propose(
-                    main, draft, anchor, feat, rolling, depth + len(suffix) + j, return_lattice=True
-                )
-                mx.eval(a, b, rolling)
-                ids.append(np.asarray(a))
-                scores.append(np.asarray(b))
+            # Same target rows and anchor tokens for every proposal width.
             output[f"t{idx}"] = np.array(tokens)
-            output[f"c{idx}"] = np.stack(ids)
-            output[f"s{idx}"] = np.stack(scores)
+            for width in [8, 16] if both else [8]:
+                original = g.DRAFT_WIDTH
+                g.DRAFT_WIDTH = width
+                try:
+                    prefix = "" if width == 8 else "wide_"
+                    rolling = {}
+                    ids = []
+                    scores = []
+                    for j, anchor in enumerate(tokens):
+                        feat = first if j == 0 else hidden[j - 1 : j]
+                        a, b = g.propose(
+                            main,
+                            draft,
+                            anchor,
+                            feat,
+                            rolling,
+                            depth + len(suffix) + j,
+                            return_lattice=True,
+                        )
+                        mx.eval(a, b, rolling)
+                        ids.append(np.asarray(a))
+                        scores.append(np.asarray(b))
+                    output[f"{prefix}c{idx}"] = np.stack(ids)
+                    output[f"{prefix}s{idx}"] = np.stack(scores)
+                finally:
+                    g.DRAFT_WIDTH = original
             print("Captured", idx, len(tokens), "target tokens", file=sys.stderr, flush=True)
         np.savez_compressed(dest, **output)
     finally:

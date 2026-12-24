@@ -1,0 +1,123 @@
+{
+  "rounds_including_warmup": 53,
+  "copy_rounds": 34,
+  "copied": 729,
+  "proposed_copy_rows": 1224,
+  "muse": {
+    "cases": [
+      "refactor_name",
+      "refactor_guard",
+      "refactor_multi",
+      "refactor_delete",
+      "refactor_insert",
+      "refactor_return",
+      "refactor_identifier",
+      "refactor_literal"
+    ],
+    "prompt_tokens": [
+      290,
+      295,
+      295,
+      297,
+      307,
+      307,
+      296,
+      294
+    ],
+    "tokens": 5438,
+    "generated_tps": 46.13312488850277,
+    "median_first": 1.3554011875003198,
+    "visible_answers": 8,
+    "median_visible": 14.500099645500086,
+    "visible_characters": 3457,
+    "reasoning_characters": 20339,
+    "elapsed": 129.20848245800153,
+    "finishes": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "cached": [
+      46,
+      149,
+      150,
+      149,
+      149,
+      151,
+      150,
+      151
+    ],
+    "passed": 8,
+    "scored": 8,
+    "failed": [],
+    "median_elapsed": 16.139501916501104,
+    "hits": 0,
+    "possible": 0
+  },
+  "m1": {
+    "cases": [
+      "refactor_name",
+      "refactor_guard",
+      "refactor_multi",
+      "refactor_delete",
+      "refactor_insert",
+      "refactor_return",
+      "refactor_identifier",
+      "refactor_literal"
+    ],
+    "prompt_tokens": [
+      148,
+      153,
+      153,
+      155,
+      165,
+      165,
+      154,
+      152
+    ],
+    "tokens": 806,
+    "generated_tps": 65.80648872183114,
+    "median_first": 0.9990383749991452,
+    "visible_answers": 8,
+    "median_visible": 0.9990385209985106,
+    "visible_characters": 3457,
+    "reasoning_characters": 0,
+    "elapsed": 20.17235320900363,
+    "finishes": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "cached": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "passed": 8,
+    "scored": 8,
+    "failed": [],
+    "median_elapsed": 2.500623187999736,
+    "hits": 0,
+    "possible": 0
+  },
+  "elapsed_ratio": 6.405226059611688,
+  "pack": "default",
+  "realign": 0,
+  "equal_text": 8,
+  "source": "7eabd86e67c0b3265f735168de5ee275361d9afc480dbc13629fcce702f5c299"
+}

@@ -1,0 +1,353 @@
+{
+  "baseline": "muse-inference serve",
+  "worker": {
+    "model_id": "glimmer_1_5",
+    "tokenizer": "tokenizers/glimmer_1_5",
+    "worker": "muse_glimmer_batching_worker",
+    "tool_parser": "atem",
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "host": "127.0.0.1",
+    "port": 8000,
+    "context": 131072,
+    "default_max_tokens": 16384,
+    "concurrency": 4,
+    "prefix_cache_entries": 8,
+    "prefix_checkpoint_prompt_end": "every",
+    "dflash": true,
+    "dflash_n_draft": 7,
+    "kv_storage": null,
+    "helion_attention": true,
+    "helion_kernels": true,
+    "device_optimized_linears": true,
+    "native_device": "auto",
+    "native_dflash": true,
+    "native_dflash_on_cpu": false,
+    "dflash_draft": null,
+    "native_dflash_stats": false,
+    "native_dflash_max_verify_rows": null,
+    "native_cpu_threads": 0,
+    "native_kv_storage": "fp16",
+    "native_vision_ptn": null
+  },
+  "settings": {
+    "command": [
+      "muse-inference",
+      "serve"
+    ],
+    "version": "0.1.0rc7",
+    "revision": "e290bb1556dce9ffc4d90b19ee819ea3b5ad89f9",
+    "variant": "metal-int4-text",
+    "model": "glimmer_1_5",
+    "context": 131072,
+    "model_sha256": "43fa4068d0709a7c430ebed4ed8ee642a3778fc69f6767c6a038d0581ac37a6c",
+    "model_bytes": 16239454976,
+    "startup": 8.80062683300639,
+    "artifacts": {
+      "version": "0.1.0rc7",
+      "files": 67,
+      "wheel": "b30001e3f04c478d6271543ccad7f358a3d24ec45808058a3a107444ea679325",
+      "worker": "e085bf4e67f5ab6ad51aa72ca2322575c9e975124f323858c288929db2770a05",
+      "template": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3",
+      "tokenizer": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d"
+    }
+  },
+  "pack": "edits",
+  "matched": [
+    "refactor_name",
+    "refactor_guard",
+    "refactor_multi",
+    "refactor_delete",
+    "refactor_insert",
+    "refactor_return",
+    "refactor_identifier",
+    "refactor_literal"
+  ],
+  "inputs": 8,
+  "memory": {
+    "muse": {
+      "observations": 5,
+      "pressure": 1,
+      "additional_swap_mib": 0.0,
+      "max_wired_gib": 18.283218383789062,
+      "ac": true
+    },
+    "m1": {
+      "observations": 4,
+      "pressure": 1,
+      "additional_swap_mib": 0.0,
+      "max_wired_gib": 18.544219970703125,
+      "ac": true
+    }
+  },
+  "groups": {
+    "refactors": {
+      "muse": {
+        "cases": [
+          "refactor_name",
+          "refactor_guard",
+          "refactor_multi",
+          "refactor_delete",
+          "refactor_insert",
+          "refactor_return",
+          "refactor_identifier",
+          "refactor_literal"
+        ],
+        "prompt_tokens": [
+          290,
+          295,
+          295,
+          297,
+          307,
+          307,
+          296,
+          294
+        ],
+        "tokens": 1824,
+        "generated_tps": 48.86283342240168,
+        "median_first": 1.338698875002592,
+        "visible_answers": 8,
+        "median_visible": 4.4305612499993,
+        "visible_characters": 3457,
+        "reasoning_characters": 4307,
+        "elapsed": 47.883247166995716,
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "cached": [
+          149,
+          149,
+          150,
+          149,
+          149,
+          151,
+          150,
+          151
+        ],
+        "passed": 8,
+        "scored": 8,
+        "failed": [],
+        "median_elapsed": 6.126055937496858,
+        "hits": 0,
+        "possible": 0
+      },
+      "m1": {
+        "cases": [
+          "refactor_name",
+          "refactor_guard",
+          "refactor_multi",
+          "refactor_delete",
+          "refactor_insert",
+          "refactor_return",
+          "refactor_identifier",
+          "refactor_literal"
+        ],
+        "prompt_tokens": [
+          290,
+          295,
+          295,
+          297,
+          307,
+          307,
+          296,
+          294
+        ],
+        "tokens": 2062,
+        "generated_tps": 70.48513106225957,
+        "median_first": 1.0944232080000802,
+        "visible_answers": 8,
+        "median_visible": 4.283516082999995,
+        "visible_characters": 3457,
+        "reasoning_characters": 5362,
+        "elapsed": 38.22962887400354,
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "cached": [
+          149,
+          149,
+          150,
+          149,
+          149,
+          149,
+          149,
+          151
+        ],
+        "passed": 8,
+        "scored": 8,
+        "failed": [],
+        "median_elapsed": 5.135311645499314,
+        "hits": 0,
+        "possible": 0
+      },
+      "elapsed_ratio": 1.2525166625291704,
+      "matched_inputs": true,
+      "equal_output_tokens": false,
+      "same_text": 8,
+      "both_passed": [
+        "refactor_name",
+        "refactor_guard",
+        "refactor_multi",
+        "refactor_delete",
+        "refactor_insert",
+        "refactor_return",
+        "refactor_identifier",
+        "refactor_literal"
+      ],
+      "elapsed_ratio_on_successes": 1.2525166625291704,
+      "m1_finished_sooner": 7,
+      "faster_and_both_passed": 7,
+      "median_case_ratio": 1.2278057001896934
+    },
+    "session": {
+      "muse": {
+        "cases": [
+          "refactor_name",
+          "refactor_guard",
+          "refactor_multi",
+          "refactor_delete",
+          "refactor_insert",
+          "refactor_return",
+          "refactor_identifier",
+          "refactor_literal"
+        ],
+        "prompt_tokens": [
+          290,
+          295,
+          295,
+          297,
+          307,
+          307,
+          296,
+          294
+        ],
+        "tokens": 1824,
+        "generated_tps": 48.86283342240168,
+        "median_first": 1.338698875002592,
+        "visible_answers": 8,
+        "median_visible": 4.4305612499993,
+        "visible_characters": 3457,
+        "reasoning_characters": 4307,
+        "elapsed": 47.883247166995716,
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "cached": [
+          149,
+          149,
+          150,
+          149,
+          149,
+          151,
+          150,
+          151
+        ],
+        "passed": 8,
+        "scored": 8,
+        "failed": [],
+        "median_elapsed": 6.126055937496858,
+        "hits": 0,
+        "possible": 0
+      },
+      "m1": {
+        "cases": [
+          "refactor_name",
+          "refactor_guard",
+          "refactor_multi",
+          "refactor_delete",
+          "refactor_insert",
+          "refactor_return",
+          "refactor_identifier",
+          "refactor_literal"
+        ],
+        "prompt_tokens": [
+          290,
+          295,
+          295,
+          297,
+          307,
+          307,
+          296,
+          294
+        ],
+        "tokens": 2062,
+        "generated_tps": 70.48513106225957,
+        "median_first": 1.0944232080000802,
+        "visible_answers": 8,
+        "median_visible": 4.283516082999995,
+        "visible_characters": 3457,
+        "reasoning_characters": 5362,
+        "elapsed": 38.22962887400354,
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "cached": [
+          149,
+          149,
+          150,
+          149,
+          149,
+          149,
+          149,
+          151
+        ],
+        "passed": 8,
+        "scored": 8,
+        "failed": [],
+        "median_elapsed": 5.135311645499314,
+        "hits": 0,
+        "possible": 0
+      },
+      "elapsed_ratio": 1.2525166625291704,
+      "matched_inputs": true,
+      "equal_output_tokens": false,
+      "same_text": 8,
+      "both_passed": [
+        "refactor_name",
+        "refactor_guard",
+        "refactor_multi",
+        "refactor_delete",
+        "refactor_insert",
+        "refactor_return",
+        "refactor_identifier",
+        "refactor_literal"
+      ],
+      "elapsed_ratio_on_successes": 1.2525166625291704,
+      "m1_finished_sooner": 7,
+      "faster_and_both_passed": 7,
+      "median_case_ratio": 1.2278057001896934
+    }
+  }
+}

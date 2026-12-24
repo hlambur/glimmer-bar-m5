@@ -51,10 +51,10 @@ def correction(prior, out):
     failed = original_report()
     assert failed["ids"] == current["ids"] and not failed["correct"] and '"PASS"' in failed["content"]
     print("Replaying the recorded pre-change CI answer for the paired correction.", flush=True)
-    source, _ = w.fixture(258048, SEED)
+    source, keys = w.fixture(258048, SEED)
     messages = [
         w.user(source),
-        w.reply(initial["content"]),
+        w.reply(" ".join(keys)),
         w.user(task.TRIAGE),
         w.reply(failed["content"]),
         w.user(CORRECTION),

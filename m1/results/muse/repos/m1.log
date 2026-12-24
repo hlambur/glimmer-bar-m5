@@ -1,0 +1,74 @@
+Glimmer will load on the first chat request.
+INFO:     Started server process [21573]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:55368 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55377 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55378 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Loaded in 3.18 s, 15.01 GiB active
+Reply budget of 16384 tokens, effort off
+Reading prompt (22 tokens, 0 reused)
+Read 22 new tokens in 0.243 s (90.5 tok/s, 15.02 GiB active, 15.42 GiB peak)
+Generated 1 token
+INFO:     127.0.0.1:55379 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 16384 tokens, effort off
+Reading prompt (17203 tokens, 0 reused)
+  512/17203 tokens (2.969 s, 16.37 GiB peak MLX)
+  1024/17203 tokens (5.956 s, 16.43 GiB peak MLX)
+  1536/17203 tokens (8.999 s, 16.49 GiB peak MLX)
+  2048/17203 tokens (12.127 s, 16.57 GiB peak MLX)
+  2560/17203 tokens (15.201 s, 16.57 GiB peak MLX)
+  3072/17203 tokens (18.283 s, 16.58 GiB peak MLX)
+  3584/17203 tokens (21.371 s, 16.59 GiB peak MLX)
+  4096/17203 tokens (24.491 s, 16.65 GiB peak MLX)
+  4608/17203 tokens (27.593 s, 16.73 GiB peak MLX)
+  5120/17203 tokens (30.710 s, 16.73 GiB peak MLX)
+  5632/17203 tokens (33.826 s, 16.73 GiB peak MLX)
+  6144/17203 tokens (36.963 s, 16.80 GiB peak MLX)
+  6656/17203 tokens (40.091 s, 16.80 GiB peak MLX)
+  7168/17203 tokens (43.233 s, 16.80 GiB peak MLX)
+  7680/17203 tokens (46.375 s, 16.80 GiB peak MLX)
+  8192/17203 tokens (49.538 s, 16.80 GiB peak MLX)
+  8704/17203 tokens (52.685 s, 16.80 GiB peak MLX)
+  9216/17203 tokens (55.836 s, 16.80 GiB peak MLX)
+  9728/17203 tokens (58.992 s, 16.80 GiB peak MLX)
+  10240/17203 tokens (62.169 s, 16.84 GiB peak MLX)
+  10752/17203 tokens (65.336 s, 16.84 GiB peak MLX)
+  11264/17203 tokens (68.511 s, 16.84 GiB peak MLX)
+  11776/17203 tokens (71.693 s, 16.84 GiB peak MLX)
+  12288/17203 tokens (74.894 s, 16.84 GiB peak MLX)
+  12800/17203 tokens (78.085 s, 16.84 GiB peak MLX)
+  13312/17203 tokens (81.285 s, 16.84 GiB peak MLX)
+  13824/17203 tokens (84.490 s, 16.84 GiB peak MLX)
+  14336/17203 tokens (87.715 s, 16.84 GiB peak MLX)
+  14848/17203 tokens (90.930 s, 16.84 GiB peak MLX)
+  15360/17203 tokens (94.152 s, 16.84 GiB peak MLX)
+  15872/17203 tokens (97.382 s, 16.89 GiB peak MLX)
+  16384/17203 tokens (100.638 s, 16.96 GiB peak MLX)
+  16896/17203 tokens (103.881 s, 17.14 GiB peak MLX)
+Archived local history in 1 segments
+Read 17203 new tokens in 106.010 s (162.3 tok/s, 15.85 GiB active, 17.14 GiB peak)
+Generated 11 tokens at 24.7 tok/s
+INFO:     127.0.0.1:55403 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 16384 tokens, effort off
+Reading prompt (17324 tokens, 17214 reused)
+Archived local history in 1 segments
+Read 110 new tokens in 1.015 s (108.4 tok/s, 16.13 GiB active, 17.14 GiB peak)
+Generated 8 tokens at 29.2 tok/s
+INFO:     127.0.0.1:55404 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 16384 tokens, effort off
+Reading prompt (17269 tokens, 17218 reused)
+Archived local history in 1 segments
+Read 51 new tokens in 0.582 s (87.6 tok/s, 16.18 GiB active, 17.14 GiB peak)
+Generated 46 tokens at 38.5 tok/s
+INFO:     127.0.0.1:55405 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 16384 tokens, effort off
+Reading prompt (17260 tokens, 17219 reused)
+Archived local history in 1 segments
+Read 41 new tokens in 0.383 s (107.0 tok/s, 16.17 GiB active, 17.14 GiB peak)
+Generated 104 tokens at 65.4 tok/s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [21573]

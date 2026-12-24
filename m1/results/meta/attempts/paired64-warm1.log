@@ -1,0 +1,34 @@
+0.00.118.458 I srv  llama_server: initializing ...
+0.00.118.485 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.177.015 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.181.162 I srv    load_model: loading model 'Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf'
+0.01.616.554 W load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
+0.01.617.139 W load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
+0.07.181.759 I cmn          init: llama threadpool init, n_threads = 8
+0.07.347.995 I common_speculative_init_result: loading draft model 'dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf'
+0.07.491.752 W load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
+0.07.492.356 W load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
+0.09.513.437 I srv    load_model: loaded multimodal model, 'mmproj-Muse-Glimmer-1.5-30B-INT4.gguf'
+0.09.753.515 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 270336, kv_unified = 'true'
+0.09.753.892 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'
+0.09.753.895 I common_speculative_impl_draft_dflash: - n_max=15, n_min=0, p_min=0.00
+0.09.753.895 I common_speculative_impl_draft_dflash: - block_size=16, mask_token_id=201818, n_extract=5
+0.09.772.692 I init: DFlash target features via device buffer
+0.09.807.077 I srv    load_model: prompt sharing between slots is disabled: not supported with a sliding window, it needs --swa-full
+0.09.818.399 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.09.818.431 I srv  server_run_i: model loaded
+0.09.818.712 I srv  server_on_li: listening on http://localhost:9931
+0.10.442.717 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.10.442.743 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.10.843.418 E ggml_metal_synchronize: error: command buffer 0 failed with status 5
+0.10.843.432 E error: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory)
+0.10.856.925 E ggml_metal_graph_compute: backend is in error state from a previous command buffer failure - recreate the backend to recover
+0.10.856.928 E graph_compute: ggml_backend_sched_graph_compute_async failed with error -1
+0.10.856.941 E process_ubatch: failed to compute graph, compute status: -1
+0.10.856.942 W decode: removing memory module entries for seq_id = 0, pos = [15, +inf)
+0.10.856.965 E srv        decode: Compute error. off = 0, n_batch = 2048, ret = -3
+0.10.856.966 E srv    send_error: task id = 0, error: Compute error.
+0.10.856.970 I slot      release: id  0 | task 0 | stop processing: n_tokens = 19, truncated = 0
+0.10.856.979 W srv          stop: cancel task, id_task = 0
+0.10.863.138 E srv  update_slots: decode() failed: Compute error.
+0.10.863.521 I srv    operator(): operator(): cleaning up before exit...

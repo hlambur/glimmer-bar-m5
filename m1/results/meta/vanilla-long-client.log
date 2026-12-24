@@ -1,0 +1,21 @@
+Ready in 6.20s. Active slot context 270336, slots 4
+meta/vanilla-long meta-auto 9931 pid 12926
+meta/vanilla-long warm 19 (0 cached) + 32, first 1.603s, total 6.047s, 6.98 tok/s
+Traceback (most recent call last):
+  File "$PROJECT/bench/run.py", line 171, in <module>
+    parser.add_argument("--set", action="append", default=[], metavar="BAR_OPTION=VALUE")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PROJECT/bench/run.py", line 157, in trial
+    import capacity
+  File "$PROJECT/bench/workload.py", line 399, in run
+    (
+  File "$PROJECT/bench/workload.py", line 267, in fresh
+    res["answers"] = answers
+          ^^^^^^^^^^^^^^^^^^
+  File "$PROJECT/bench/workload.py", line 261, in send
+    return dict(case=case, seed=seed, **res)
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PROJECT/bench/workload.py", line 191, in measure
+    if e.get("usage"):
+        ^^^^^^^^^^^^^^
+RuntimeError: {'code': 500, 'message': 'decode() failed: failed to process speculative batch', 'type': 'server_error'}

@@ -133,10 +133,10 @@ def main():
             emit(row)
 
         w.run(8000, "bar", "fresh258048", SEED, observe)
-        base = [w.user(source), w.reply(results[0]["content"])]
+        base = [w.user(source), w.reply(original)]
         assert results[1]["cached"] >= 258048
         if args.full:
-            # Match upstream's request order through the entire comparison.
+            # Match Meta's request order through the entire comparison.
             followups.run(8000, SEED, results[0]["content"], emit)
         for index, mode, text, ids, answers in probes:
             row = w.measure(8000, "bar", base + [w.user(text)], 64, timeout=180)
@@ -164,6 +164,7 @@ def main():
             assert row["cached"] >= 258048
         if args.full:
             import capacity
+            import branch_checks
 
             # Keep the long prefix alive for these diagnostics, then edit the
             # source itself and test the final token of the context budget.
@@ -181,6 +182,7 @@ def main():
             subprocess.run(
                 [sys.executable, "-u", scripts / "effort.py", args.out, correction], check=True
             )
+            branch_checks.boundary(8000, "bar", SEED, emit)
             w.run(8000, "bar", "lateedit258048", SEED, emit)
             capacity.run(8000, SEED, emit)
     assert service() == digest

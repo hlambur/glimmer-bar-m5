@@ -1,0 +1,107 @@
+Glimmer will load on the first chat request.
+INFO:     Started server process [18229]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:54384 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54394 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54395 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Loaded in 3.37 s, 15.01 GiB active
+Reply budget of 128 tokens, effort low
+Reading prompt (164 tokens, 0 reused)
+Read 164 new tokens in 1.068 s (153.5 tok/s, 15.04 GiB active, 15.90 GiB peak)
+round pos=164 rows=8 accepted=8 tree=0 copy=0 propose_ms=29.05 verify_ms=77.58
+round pos=172 rows=8 accepted=5 tree=1 copy=0 propose_ms=15.15 verify_ms=85.07
+round pos=177 rows=8 accepted=6 tree=1 copy=0 propose_ms=15.39 verify_ms=80.41
+round pos=183 rows=8 accepted=8 tree=0 copy=0 propose_ms=15.77 verify_ms=78.75
+round pos=191 rows=8 accepted=3 tree=0 copy=0 propose_ms=13.62 verify_ms=77.92
+Generated 30 tokens (20 reasoning) at 58.8 tok/s
+INFO:     127.0.0.1:54396 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1536 tokens, effort off
+Reading prompt (148 tokens, 0 reused)
+Read 148 new tokens in 0.978 s (151.4 tok/s, 15.07 GiB active, 15.93 GiB peak)
+round pos=148 rows=32 accepted=23 tree=0 copy=1 propose_ms=26.78 verify_ms=263.49
+round pos=171 rows=32 accepted=19 tree=0 copy=1 propose_ms=17.86 verify_ms=261.69
+round pos=190 rows=8 accepted=8 tree=0 copy=0 propose_ms=17.39 verify_ms=76.85
+round pos=198 rows=8 accepted=8 tree=0 copy=0 propose_ms=13.57 verify_ms=76.50
+round pos=206 rows=8 accepted=8 tree=0 copy=0 propose_ms=13.46 verify_ms=76.67
+round pos=214 rows=8 accepted=8 tree=0 copy=0 propose_ms=13.36 verify_ms=75.99
+round pos=222 rows=28 accepted=20 tree=0 copy=1 propose_ms=13.30 verify_ms=265.17
+round pos=242 rows=8 accepted=1 tree=1 copy=0 propose_ms=17.56 verify_ms=79.13
+Generated 95 tokens at 71.4 tok/s
+INFO:     127.0.0.1:54397 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1536 tokens, effort off
+Reading prompt (153 tokens, 0 reused)
+Read 153 new tokens in 0.998 s (153.3 tok/s, 15.07 GiB active, 15.93 GiB peak)
+round pos=153 rows=32 accepted=32 tree=0 copy=1 propose_ms=28.75 verify_ms=262.72
+round pos=185 rows=70 accepted=12 tree=0 copy=1 propose_ms=0.01 verify_ms=519.98
+round pos=197 rows=32 accepted=32 tree=0 copy=1 propose_ms=22.38 verify_ms=262.60
+round pos=229 rows=26 accepted=18 tree=0 copy=1 propose_ms=0.04 verify_ms=272.96
+round pos=247 rows=8 accepted=1 tree=1 copy=0 propose_ms=24.29 verify_ms=81.09
+Generated 95 tokens at 62.6 tok/s
+INFO:     127.0.0.1:54400 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1536 tokens, effort off
+Reading prompt (153 tokens, 0 reused)
+Read 153 new tokens in 1.000 s (153.0 tok/s, 15.07 GiB active, 15.93 GiB peak)
+round pos=153 rows=32 accepted=4 tree=0 copy=1 propose_ms=25.59 verify_ms=261.17
+round pos=157 rows=8 accepted=8 tree=0 copy=0 propose_ms=14.82 verify_ms=77.68
+round pos=165 rows=8 accepted=8 tree=0 copy=0 propose_ms=13.49 verify_ms=77.06
+round pos=173 rows=32 accepted=15 tree=0 copy=1 propose_ms=13.56 verify_ms=258.07
+round pos=188 rows=8 accepted=8 tree=0 copy=0 propose_ms=16.53 verify_ms=77.16
+round pos=196 rows=32 accepted=10 tree=0 copy=1 propose_ms=13.41 verify_ms=259.46
+round pos=206 rows=32 accepted=32 tree=0 copy=1 propose_ms=16.07 verify_ms=260.40
+round pos=238 rows=24 accepted=3 tree=0 copy=1 propose_ms=0.01 verify_ms=208.01
+round pos=241 rows=22 accepted=14 tree=0 copy=1 propose_ms=19.42 verify_ms=210.02
+Generated 102 tokens at 55.2 tok/s
+INFO:     127.0.0.1:54402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1536 tokens, effort off
+Reading prompt (155 tokens, 0 reused)
+Read 155 new tokens in 0.997 s (155.4 tok/s, 15.08 GiB active, 15.93 GiB peak)
+round pos=155 rows=32 accepted=32 tree=0 copy=1 propose_ms=25.15 verify_ms=261.16
+round pos=187 rows=81 accepted=23 tree=0 copy=1 propose_ms=0.01 verify_ms=667.76
+round pos=210 rows=32 accepted=32 tree=0 copy=1 propose_ms=22.28 verify_ms=262.34
+round pos=242 rows=16 accepted=8 tree=0 copy=1 propose_ms=0.01 verify_ms=152.32
+Generated 95 tokens at 67.1 tok/s
+INFO:     127.0.0.1:54403 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1536 tokens, effort off
+Reading prompt (165 tokens, 0 reused)
+Read 165 new tokens in 1.054 s (156.6 tok/s, 15.08 GiB active, 15.98 GiB peak)
+round pos=165 rows=32 accepted=32 tree=0 copy=1 propose_ms=28.90 verify_ms=262.45
+round pos=197 rows=81 accepted=38 tree=0 copy=1 propose_ms=0.05 verify_ms=674.55
+round pos=235 rows=32 accepted=32 tree=0 copy=1 propose_ms=24.98 verify_ms=263.92
+round pos=267 rows=16 accepted=8 tree=0 copy=1 propose_ms=0.02 verify_ms=154.91
+round pos=275 rows=8 accepted=1 tree=1 copy=0 propose_ms=18.99 verify_ms=81.36
+Generated 111 tokens at 71.5 tok/s
+INFO:     127.0.0.1:54404 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1536 tokens, effort off
+Reading prompt (165 tokens, 0 reused)
+Read 165 new tokens in 1.050 s (157.2 tok/s, 15.08 GiB active, 15.98 GiB peak)
+round pos=165 rows=32 accepted=32 tree=0 copy=1 propose_ms=28.98 verify_ms=262.31
+round pos=197 rows=81 accepted=31 tree=0 copy=1 propose_ms=0.01 verify_ms=671.40
+round pos=228 rows=32 accepted=32 tree=0 copy=1 propose_ms=23.75 verify_ms=262.28
+round pos=260 rows=21 accepted=13 tree=0 copy=1 propose_ms=0.01 verify_ms=210.95
+round pos=273 rows=8 accepted=1 tree=1 copy=0 propose_ms=19.10 verify_ms=79.97
+Generated 109 tokens at 69.0 tok/s
+INFO:     127.0.0.1:54405 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1536 tokens, effort off
+Reading prompt (154 tokens, 0 reused)
+Read 154 new tokens in 0.998 s (154.3 tok/s, 15.08 GiB active, 15.98 GiB peak)
+round pos=154 rows=32 accepted=19 tree=0 copy=1 propose_ms=28.06 verify_ms=261.97
+round pos=173 rows=32 accepted=11 tree=0 copy=1 propose_ms=21.80 verify_ms=263.08
+round pos=184 rows=32 accepted=8 tree=0 copy=1 propose_ms=19.87 verify_ms=263.10
+round pos=192 rows=32 accepted=32 tree=0 copy=1 propose_ms=19.15 verify_ms=261.85
+round pos=224 rows=38 accepted=30 tree=0 copy=1 propose_ms=0.01 verify_ms=307.63
+round pos=254 rows=8 accepted=1 tree=1 copy=0 propose_ms=24.75 verify_ms=81.29
+Generated 101 tokens at 63.4 tok/s
+INFO:     127.0.0.1:54406 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1536 tokens, effort off
+Reading prompt (152 tokens, 0 reused)
+Read 152 new tokens in 0.969 s (156.8 tok/s, 15.08 GiB active, 15.98 GiB peak)
+round pos=152 rows=32 accepted=25 tree=0 copy=1 propose_ms=25.59 verify_ms=260.97
+round pos=177 rows=32 accepted=32 tree=0 copy=1 propose_ms=17.45 verify_ms=261.11
+round pos=209 rows=49 accepted=41 tree=0 copy=1 propose_ms=0.01 verify_ms=409.96
+Generated 98 tokens at 99.1 tok/s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [18229]

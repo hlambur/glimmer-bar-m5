@@ -119,6 +119,14 @@ if STRIPS not in (4, 8):
     raise ValueError("M1 strips must be 4 or 8")
 
 
+def target_tiles(rows):
+    # A pair of eight-row fragments uses the same prepacked path as
+    # narrow verification. Larger batches prefer shared 32- or 24-row tiles.
+    if rows == 16:
+        return 1
+    return next(t for t in (4, 3, 2, 1) if rows % (8 * t) == 0)
+
+
 def linear(x, weights, *, draft=False, swiglu=False):
     w, so = weights
     m, k = x.shape
@@ -126,7 +134,7 @@ def linear(x, weights, *, draft=False, swiglu=False):
     if m % 8:
         x = mx.pad(x, [(0, -m % 8), (0, 0)])
     rows = x.shape[0]
-    tiles = next(t for t in (4, 3, 2, 1) if rows % (8 * t) == 0)
+    tiles = 2 if draft and rows == 16 else target_tiles(rows)
     # Two or more full 32-row tiles amortize a separate dispatch for the
     # tail when it would otherwise force the whole batch down to 8 or 16.
     if not draft and rows > 64 and tiles <= 2:
@@ -151,7 +159,7 @@ def linear(x, weights, *, draft=False, swiglu=False):
         )
     # Eight output strips amortize activation loads. Parallelize long input
     # dimensions only for narrow batches. Wider batches fill the GPU already.
-    strips, splits = 4, 1
+    strips, splits = (STRIPS if not draft and tiles == 1 else 4), 1
     if rows == 8 and (not draft or DRAFT_SPLIT):
         strips = STRIPS
         if (DRAFT_SPLIT if draft else SPLIT) and n < 65536:

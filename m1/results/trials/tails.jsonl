@@ -1,0 +1,16 @@
+{"depth": 258048, "synthetic": true, "verify": false, "width": 4, "mode": "global", "ms": 113.76570000000001, "samples": [114.3893, 113.5653, 113.8519, 113.6795], "top": [70619], "peak": 20015414553}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 4, "mode": "native", "ms": 124.84885, "samples": [125.3166, 124.8026, 124.8951, 124.0105], "top": [70619], "peak": 20015414553}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 6, "mode": "global", "ms": 131.97045, "samples": [131.9799, 131.9895, 131.961, 130.3057], "top": [19508], "peak": 20023809709}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 6, "mode": "native", "ms": 142.11995000000002, "samples": [142.1249, 142.3539, 142.115, 141.3916], "top": [19508], "peak": 20023809709}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 8, "mode": "global", "ms": 137.5943, "samples": [137.5393, 139.305, 136.8398, 137.6493], "top": [277], "peak": 20032807573}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 8, "mode": "native", "ms": 157.0804, "samples": [155.7874, 156.9902, 157.3518, 157.1706], "top": [277], "peak": 20032807573}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 23, "mode": "global", "ms": 360.9808, "samples": [360.725, 361.027, 361.0866, 360.9346], "top": [1985], "peak": 20161556833}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 23, "mode": "native", "ms": 393.62284999999997, "samples": [393.9622, 393.0007, 393.8221, 393.4236], "top": [5128], "peak": 20161556833}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 34, "mode": "global", "ms": 522.2692, "samples": [522.6547, 523.0261, 521.8837, 521.8017], "top": [3246], "peak": 20240899885}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 34, "mode": "native", "ms": 904.0988, "samples": [905.2485, 904.1485, 903.959, 904.0491], "top": [3246], "peak": 20240899885}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 47, "mode": "global", "ms": 654.9334, "samples": [656.7663, 655.2879, 654.5789, 654.1526], "top": [12781], "peak": 20312346013}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 47, "mode": "native", "ms": 967.77685, "samples": [968.3055, 971.6605, 967.2482, 967.1683], "top": [12781], "peak": 20312346013}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 56, "mode": "global", "ms": 734.5522000000001, "samples": [735.0515, 734.8273, 734.2771, 732.8445], "top": [75], "peak": 20312346013}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 56, "mode": "native", "ms": 1000.5838, "samples": [1001.7037, 1001.5851, 997.9832, 999.5825], "top": [75], "peak": 20312346013}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 128, "mode": "global", "ms": 1585.43745, "samples": [1585.4409, 1585.2142, 1585.434, 1588.7854], "top": [75], "peak": 20505223553}
+{"depth": 258048, "synthetic": true, "verify": false, "width": 128, "mode": "native", "ms": 1795.1306, "samples": [1795.4113, 1794.8499, 1796.0596, 1791.2922], "top": [75], "peak": 20505223553}

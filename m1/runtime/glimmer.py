@@ -16,8 +16,19 @@ from mlx.utils import tree_unflatten
 from metal import linear, pack
 from buffer_kv import History, extend, commit
 from reuse import CopySource
+from edit_proposals import search_source
+from draft_reuse import DraftHistory
 from seek import Book
 from rolling_archive import Archive, FileArchive
+
+
+def adaptive_widths():
+    """Six rows can cost almost as much as eight on the M1 Max."""
+    rows = tuple(map(int, os.getenv("BAR_AUTO_WIDTHS", "4,6,8").split(",")))
+    if rows not in ((4, 8), (4, 6, 8)):
+        raise ValueError("Use 4,8 or 4,6,8 for the adaptive verification widths")
+    return rows
+
 
 REPO = "meta-models/Muse-Glimmer-1.5-30B-INT4"
 TARGET_REV = "a40eef960bfbb0afd41ced4ba1fc168f46d968bf"
@@ -27,6 +38,10 @@ WIDTH = int(os.getenv("BAR_WIDTH", "8"))
 DRAFT_WIDTH = int(os.getenv("BAR_DRAFT_WIDTH", str(min(WIDTH, 16))))
 if not 4 <= WIDTH <= 64 or not 4 <= DRAFT_WIDTH <= 16:
     raise ValueError("Use 4 to 64 verification rows and 4 to 16 assistant rows")
+COMPILE_DRAFT = os.getenv("BAR_DRAFT_COMPILE", "0") == "1"
+DRAFT_REUSE = int(os.getenv("BAR_DRAFT_REUSE", "0"))
+EDIT_PROPOSALS = os.getenv("BAR_EDIT_PROPOSALS", "0") == "1"
+COPY_REALIGN = int(os.getenv("BAR_COPY_REALIGN", "0"))
 COPY_MIN = int(os.getenv("BAR_COPY_MIN", "0"))
 COPY_LOCAL = int(os.getenv("BAR_COPY_LOCAL", "0"))
 COPY_START = int(os.getenv("BAR_COPY_START", "32"))
@@ -45,6 +60,7 @@ if COPY_START not in (16, 32, 64, 96, 128):
     raise ValueError("Invalid initial speculative copy size")
 if COPY_MAX not in (128, 256, 384, 512):
     raise ValueError("Invalid speculative copy limit")
+TARGET_WINDOW = os.getenv("BAR_TARGET_WINDOW", "0") == "1"
 WINDOW_KERNEL = os.getenv("BAR_WINDOW", "0") == "1"
 GROUPED_TREE = os.getenv("BAR_TREE", "original") == "grouped"
 TREE_TEMPERATURE = float(os.getenv("BAR_TREE_TEMP", "1.5"))
@@ -57,13 +73,14 @@ TREE_COST = {
 AUTO_MS = float(os.getenv("BAR_AUTO_MS", "0"))
 ROW_NS = float(os.getenv("BAR_ROW_NS", "39"))
 AUTO_AT = int(os.getenv("BAR_AUTO_AT", "65536"))
-AUTO_WIDTHS = (4, 6, 8)
+AUTO_WIDTHS = adaptive_widths()
 if AUTO_MS < 0 or (AUTO_MS and (ROW_NS <= 0 or WIDTH != 8 or AUTO_AT < 0)):
     raise ValueError("Adaptive verification needs an eight-row tree and positive costs")
 CHAIN_AT = int(os.getenv("BAR_CHAIN_AT", "-1"))
 CHAIN_WIDTH = int(os.getenv("BAR_CHAIN_WIDTH", str(min(WIDTH, 16))))
 BUFFER_AT = int(os.getenv("BAR_BUFFER_AT", "-1"))
 BUFFER_STEP = int(os.getenv("BAR_BUFFER_STEP", "8192"))
+NORMALIZED_AT = int(os.getenv("BAR_NORMALIZED_AT", "-1"))
 BRANCH_AT = int(os.getenv("BAR_BRANCH_AT", "-1"))
 BRANCH_PARTS = int(os.getenv("BAR_BRANCH_PARTS", "192"))
 LONG_AT = int(os.getenv("BAR_LONG_AT", str(BRANCH_AT)))
@@ -159,7 +176,12 @@ def rope(x, pos):
     # A tree has one offset per row. MLX takes one offset per batch item.
     batch = isinstance(pos, mx.array)
     x = mx.fast.rope(
-        x.swapaxes(0, 2) if batch else x, 128, traditional=False, base=500000.0, scale=1.0, offset=pos
+        x.swapaxes(0, 2) if batch else x,
+        128,
+        traditional=False,
+        base=500000.0,
+        scale=1.0,
+        offset=pos,
     )
     return x.swapaxes(0, 2) if batch else x
 
@@ -179,9 +201,9 @@ def attention_parts(past):
     return BRANCH_PARTS if past >= 65536 else min(32, BRANCH_PARTS)
 
 
-def attention(q, k, v, cache, layer, local=True, mask="causal"):
+def append_history(k, v, cache, layer, local):
     # Keep the entire tentative block until the target has decided how much to commit.
-    q, k, v = (t.astype(mx.float16) for t in (q, k, heads(v)))
+    k, v = k.astype(mx.float16), heads(v).astype(mx.float16)
     previous = cache.get(layer)
     if (
         not local
@@ -197,13 +219,42 @@ def attention(q, k, v, cache, layer, local=True, mask="causal"):
         if previous is not None:
             k, v = (mx.concatenate(pair, axis=2) for pair in zip(previous, (k, v)))
         cache[layer] = (k, v)
+    return k, v
+
+
+def attention(q, k, v, cache, layer, local=True, mask="causal", *, target_window=False):
+    q = q.astype(mx.float16)
+    k, v = append_history(k, v, cache, layer, local)
     # Tree masks already account for the window at each branch depth.
     m, n = q.shape[2], k.shape[2]
+    # The assistant also uses local attention, with learned gains. Only the
+    # normalized target is eligible for the fixed-range attention kernel.
+    if (
+        local
+        and target_window
+        and TARGET_WINDOW
+        and 512 <= n
+        and m <= 128
+        and (isinstance(mask, str) or (isinstance(mask, mx.array) and mask.shape == (m, n)))
+    ):
+        from global_metal import normalized_attention
+
+        y = normalized_attention(q, k, v, None if isinstance(mask, str) else mask, window=WINDOW)
+        return y.swapaxes(1, 2).reshape(m, -1).astype(mx.float32)
     fused_window = WINDOW_KERNEL and local and n > WINDOW and m > WIDTH and isinstance(mask, str)
     if local and n > WINDOW and not isinstance(mask, mx.array) and not fused_window:
         distance = mx.arange(n - m, n)[:, None] - mx.arange(n)
         mask = distance < WINDOW if mask is None else (distance < WINDOW) & (distance >= 0)
-    if not local and 0 <= BRANCH_AT <= n - m and m <= 32 and isinstance(mask, mx.array):
+    if (
+        not local
+        and 0 <= NORMALIZED_AT <= n - m
+        and 1 < m <= 2048
+        and (isinstance(mask, str) or (isinstance(mask, mx.array) and mask.shape == (m, m)))
+    ):
+        from global_metal import normalized_attention
+
+        y = normalized_attention(q, k, v, None if isinstance(mask, str) else mask)
+    elif not local and 0 <= BRANCH_AT <= n - m and m <= 32 and isinstance(mask, mx.array):
         from branch_metal import branch_attention
 
         y = branch_attention(q, k, v, mask, parts=attention_parts(n - m))
@@ -267,6 +318,16 @@ def heads_in(x, scale, packed):
 
 
 @mx.compile
+def final_kv(x, scale, packed):
+    # Complete 32-channel packs can be selected by output row. A middle
+    # prefill piece only needs the 512 K/V channels in the final layer.
+    codes, metadata = packed
+    kv = codes[4096:4608], mx.contiguous(metadata[:, 4096:4608])
+    k, v = mx.split(linear(norm(x, scale), kv), 2, axis=-1)
+    return norm(heads(k)), v
+
+
+@mx.compile
 def block_out(x, y, gate, projection, post_attn, pre_ffn, ff, down, post_ffn):
     a = linear(y * mx.sigmoid(gate), projection)
     x = x + norm(a, post_attn, 1e-8)
@@ -274,7 +335,7 @@ def block_out(x, y, gate, projection, post_attn, pre_ffn, ff, down, post_ffn):
     return x + norm(y, post_ffn, 1e-8)
 
 
-def target(w, ids, cache, pos, paths=None):
+def target(w, ids, cache, pos, paths=None, *, need_logits=True):
     full_mask = local_mask = "causal"
     compact = 0 <= BRANCH_AT <= pos and len(ids) <= 32
     if paths and len(paths[-1]) != len(paths):
@@ -287,13 +348,18 @@ def target(w, ids, cache, pos, paths=None):
             full_mask = mx.tile(full_mask, (16, 1))
         local_mask = mx.concatenate([depth[:, None] - past < WINDOW, tree], axis=1)
         pos = pos + depth
-    elif compact and len(ids) > 8:
+    elif compact and len(ids) > 8 and not 0 <= NORMALIZED_AT <= pos:
         # The native narrow causal kernel is effective through eight rows.
         # For wider blocks only the tentative suffix needs a triangular mask.
         full_mask = mx.tril(mx.ones((len(ids), len(ids)), dtype=mx.bool_))
     x = norm(embed(w, ids))
     features = []
     for i, layer in enumerate(w["layers"]):
+        if i == 51 and not need_logits:
+            assert paths is None
+            k, v = final_kv(x, layer["input_layernorm"], layer["qkvg"])
+            append_history(k, v, cache, i, False)
+            return None, mx.concatenate(features, axis=-1)
         if COMPILE_LAYERS:
             q, k, v, gate = heads_in(x, layer["input_layernorm"], layer["qkvg"])
         else:
@@ -303,10 +369,13 @@ def target(w, ids, cache, pos, paths=None):
         local = i % 4 != 3
         if local:
             q, k = rope(q, pos), rope(k, pos)
-        y = attention(q, k, v, cache, i, local, local_mask if local else full_mask)
-        # Once the last layer has its KV, only the final prompt row needs a prediction.
+        # All final-layer K/V rows are needed by later turns. Only the last
+        # query can contribute to the next prediction, and it sees the entire
+        # prompt. Verification still needs every proposed query.
         if paths is None and i == 51:
-            x, y, gate = x[-1:], y[-1:], gate[-1:]
+            x, q, gate = x[-1:], q[:, :, -1:], gate[-1:]
+            full_mask = "causal"
+        y = attention(q, k, v, cache, i, local, local_mask if local else full_mask, target_window=local)
         if COMPILE_LAYERS:
             x = block_out(
                 x,
@@ -341,6 +410,12 @@ def conv_input(x, conv):
     return convolve(x, kernel[:, 0]), kernel[:, 1]
 
 
+# Fuse the small elementwise operations around the five DFlash layers.
+# The target never uses these projections or their speculative choices.
+compiled_conv_input = mx.compile(conv_input)
+compiled_convolve = mx.compile(convolve)
+
+
 def top16(logits):
     # Only the 16 groups with the largest maxima can contain a winner.
     groups = logits.reshape(len(logits), -1, 64)
@@ -361,21 +436,23 @@ def verification_costs(pos):
 
 
 def propose(w, d, anchor, features, cache, pos, *, return_lattice=False):
+    project_conv = compiled_conv_input if COMPILE_DRAFT else conv_input
+    apply_conv = compiled_convolve if COMPILE_DRAFT else convolve
     chain = 0 <= CHAIN_AT <= pos
     width = CHAIN_WIDTH if chain else DRAFT_WIDTH
     ids = mx.array([anchor] + [201818] * (width - 1))
     x = embed(w, ids)
     context = norm(linear(features, d["fc"], draft=True), d["hidden_norm"])
     for i, layer in enumerate(d["layers"]):
-        u, out = conv_input(norm(x, layer["input_layernorm"]), layer["attention_conv"])
+        u, out = project_conv(norm(x, layer["input_layernorm"]), layer["attention_conv"])
         q = linear(u, layer["q"], draft=True)
         k, v = mx.split(linear(mx.concatenate([context, u]), layer["kv"], draft=True), 2, axis=-1)
         q = rope(norm(heads(q), layer["self_attn"]["q_norm"]), pos)
         k = rope(norm(heads(k), layer["self_attn"]["k_norm"]), pos - len(context))
         y = attention(q, k, v, cache, i, mask=None)
-        x = x + convolve(linear(y, layer["o"], draft=True), out)
-        u, out = conv_input(norm(x, layer["post_attention_layernorm"]), layer["mlp_conv"])
-        x = x + convolve(mlp(u, layer["ff"], layer["down"], draft=True), out)
+        x = x + apply_conv(linear(y, layer["o"], draft=True), out)
+        u, out = project_conv(norm(x, layer["post_attention_layernorm"]), layer["mlp_conv"])
+        x = x + apply_conv(mlp(u, layer["ff"], layer["down"], draft=True), out)
     trim(cache, width, draft=True)
 
     h = norm(x, d["norm"])
@@ -430,6 +507,17 @@ def propose(w, d, anchor, features, cache, pos, *, return_lattice=False):
             for j, prob in enumerate(probs[len(parent)][k]):
                 heappush(queue, (weight * prob * TREE_BIAS, paths[-1], j, top[len(parent)][j]))
     return tokens[:best_width], paths[:best_width]
+
+
+def limit_tree(ids, paths, remaining):
+    """Discard descendants beyond the reply budget. Siblings still help."""
+    if len(paths[-1]) == len(paths):
+        return ids[:remaining], paths[:remaining]
+    if all(len(p) <= remaining for p in paths):
+        return ids, paths
+    retained = [i for i, path in enumerate(paths) if len(path) <= remaining]
+    index = {i: j for j, i in enumerate(retained)}
+    return [ids[i] for i in index], [[index[node] for node in paths[i]] for i in index]
 
 
 def sample(logits, temperature):
@@ -639,6 +727,7 @@ def generate(
     limit=CONTEXT,
     shared=0,
     patch_sources=None,
+    edit_tokens=None,
 ):
     cache, draft_cache = {}, {}
     pos, features = 0, []
@@ -654,6 +743,15 @@ def generate(
         pos, cache, features, draft_cache, fork_base = cached_prefix(
             prompt, saved, prefix.get("system")
         )
+        # The other project's K/V rows are sufficient for the target. The
+        # new suffix must fill the assistant's complete feature window.
+        fork = prefix.pop("fork", None)
+        if fork:
+            end = len(fork[0])
+            if pos < end <= len(prompt) - WINDOW + 1 and prompt[:end] == fork[0]:
+                pos, cache, features, draft_cache, fork_base = end, fork[1], [], {}, None
+                logging.info("Shared %d input tokens with the other document", pos)
+        del fork
         if ARCHIVE_AT and len(prompt) >= ARCHIVE_AT:
             archive_cls = FileArchive if ARCHIVE_KIND == "file" else Archive
             archive = archive_cls(prompt, WINDOW, mx)
@@ -701,7 +799,7 @@ def generate(
         if prefix is not None and last and start and fork_base is None:
             current[0] = prompt[:start], cache.copy(), features, draft_cache.copy()
         ids = mx.array(prompt[start:end])
-        logits, hidden = target(w, ids, cache, pos)
+        logits, hidden = target(w, ids, cache, pos, need_logits=last)
         if archive:
             archive.capture(end, cache, force=last)
         if prefix is not None and last and len(ids) > 1 and fork_base is None:
@@ -773,7 +871,15 @@ def generate(
     anchor = sample(logits, temperature).item()
     yield [anchor]
     # Start with one 32-row tile. Only widen after a fully verified match.
-    copies = CopySource(prompt, COPY_MIN, COPY_LOCAL) if COPY_MIN and not temperature else None
+    copies = None
+    if COPY_MIN and not temperature:
+        alternative = edit_tokens() if EDIT_PROPOSALS and edit_tokens and not tools else None
+        search = search_source(prompt, alternative)
+        copies = CopySource(search, COPY_MIN, COPY_LOCAL, realign=COPY_REALIGN)
+        if alternative and not thinking and anchor == alternative[0]:
+            # The target supplied this first token. Begin verifying the
+            # proposed source immediately, with no assistant pass first.
+            copies.cursor = len(search) - len(alternative)
     if copies is not None:
         copies.accept([anchor])
     stops = range(WIDTH, len(prompt) - WIDTH + 2)
@@ -801,10 +907,24 @@ def generate(
         if patch:
             source, at = patch
             extra = source[at : at + 15]
-        if match or extra:
+        if remaining == 1:
+            # The target need only score the current token. No draft can
+            # contribute another input to the reply.
+            ids, paths = [anchor], COPY_PATHS[:1]
+            match, extra = None, []
+        elif match or extra:
             ids = [anchor]
         else:
+            first_draft = prefix is not None and DRAFT_REUSE and pos == len(prompt)
+            if first_draft:
+                history = prefix.setdefault("draft_history", DraftHistory(WINDOW, DRAFT_REUSE, overlap))
+                before = len(features)
+                features, draft_cache = history.resume(prompt, features, draft_cache)
+                if before > len(features):
+                    logging.info("Reused %d projected assistant rows", before - len(features))
             ids, paths = propose(w, d, anchor, features, draft_cache, pos)
+            if first_draft:
+                history.remember(prompt, draft_cache)
             features = None
             if len(paths[-1]) == WIDTH:
                 match = lookup.get(tuple(ids))
@@ -816,7 +936,7 @@ def generate(
                     if branch[:-1] == path:
                         path = branch
                 prediction = [ids[j] for j in path[1:]]
-                if len(prediction) + 1 >= COPY_MIN:
+                if len(prediction) + 1 >= COPY_MIN or (copies.edit and len(prediction) >= 2):
                     extra = copies.continuation(width - 1 - len(prediction), prediction)
                     if len(extra) >= 4:
                         ids = [anchor] + prediction
@@ -830,6 +950,8 @@ def generate(
             size = max(WIDTH, available // 32 * 32)
             ids += prompt[match : match + size - len(ids)]
             paths = COPY_PATHS[:size]
+        if len(ids) > remaining:
+            ids, paths = limit_tree(ids, paths, remaining)
         if pos + len(ids) >= CONTEXT:
             # The final target row predicts the last token. Do not allocate a
             # new global buffer block just to evaluate speculative overflow.

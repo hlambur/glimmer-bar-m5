@@ -1,0 +1,17 @@
+Ready in 4.97s. Active slot context 270336, slots 4
+final/meta-paired64 meta-auto 9931 pid 16631
+Traceback (most recent call last):
+  File "$PROJECT/bench/run.py", line 176, in <module>
+    trial(args.name, args.profile, args.suites, args.seed, opts)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PROJECT/bench/run.py", line 130, in trial
+    workload.run(port, engine, "warm", 0, emit)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PROJECT/bench/workload.py", line 283, in run
+    emit(send("warm", [user("Give three names for a small Python library.")], 32))
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PROJECT/bench/workload.py", line 260, in send
+    res = measure(port, engine, msgs, limit, **kw)
+  File "$PROJECT/bench/workload.py", line 190, in measure
+    raise RuntimeError(str(e["error"])[:400])
+RuntimeError: {'code': 500, 'message': 'Compute error.', 'type': 'server_error'}
