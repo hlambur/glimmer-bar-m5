@@ -1,0 +1,8 @@
+# Unified diff context lines need their leading space even when empty.
+llama/m5.patch -text whitespace=-blank-at-eol
+# Preserve the byte sequences used in the offline source checks.
+m5/runtime/* text eol=lf
+m5/profiles.json text eol=lf
+benchmarks/fixtures/* text eol=lf
+benchmarks/limit-only.patch text eol=lf
+benchmarks/original/** text eol=lf

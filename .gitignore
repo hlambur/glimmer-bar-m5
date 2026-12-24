@@ -10,3 +10,15 @@ build/
 .cache/
 *.safetensors
 /glimmer_m2
+
+# Local benchmark receipts, downloaded models and temporary launchers
+/benchmarks/runs/
+/llama/work/
+*.gguf
+*.npz
+*.dmg
+.ruff_cache/
+.pytest_cache/
+*.part
+*.jsonl
+*.patch.rej
