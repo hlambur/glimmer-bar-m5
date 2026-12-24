@@ -6,6 +6,8 @@ Run commands from the repository root. **Checking the saved results needs only P
 
 ## Check the published numbers offline
 
+For the separate [coding accuracy study](../evaluation/README.md), run `python3 evaluation/verify.py`. Its two-server comparison includes functional tests of the generated code.
+
 ```sh
 python3 benchmarks/verify.py
 ```

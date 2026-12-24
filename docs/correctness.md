@@ -4,7 +4,11 @@
 
 **The model files are unchanged. The arithmetic and the answers can change.** Use `./run-m5 --reference-order` if you want behavior closer to glimmer-bar v0.1. Use the default profile to prioritize elapsed time. Neither setting guarantees equivalent output on a new task.
 
-## Task success
+## Coding accuracy
+
+In a separate [paired coding study](../evaluation/README.md), we executed generated code against tests. The default M5 profile and Meta’s stock llama.cpp recipe each passed 431 of 542 public Python problems on the first attempt. They disagreed on ten. The [methodology](../evaluation/METHODOLOGY.md) covers the new bug fixes, native tool calls, control cases and long-context trials.
+
+## Original 31 checks
 
 We checked visible text, structured results and tool arguments without executing generated code or proposed tools. The set includes 12 held-out questions. Some other tasks informed development.
 

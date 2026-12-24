@@ -6,3 +6,6 @@ m5/profiles.json text eol=lf
 benchmarks/fixtures/* text eol=lf
 benchmarks/limit-only.patch text eol=lf
 benchmarks/original/** text eol=lf
+evaluation/**/*.py text eol=lf
+evaluation/results/*.csv text eol=lf
+evaluation/results/*.gz binary

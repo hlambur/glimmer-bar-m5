@@ -33,6 +33,8 @@ The default is **64K**. Stop the server with Ctrl-C before switching. Use `./run
 
 Each short test used eight alternating pairs. Most of the time saved on the mixed workload came from reading the fresh prompt. The biggest single win in [the tuning experiments](docs/optimizations.md) was changing how MLX multiplies the packed four-bit weights. The model files stayed unchanged.
 
+Both MLX versions passed 28 of 31 initial checks. At 64K, `--reference-order` matched all 72 short responses we compared and still ran the mixed workload 2.46× as fast. [Numerical differences and a failed retrieval](docs/correctness.md)
+
 ## 256K · How it compares with Meta’s recipe
 
 | Server on the same Mac | Short mix ↓ | First text on 258,049 tokens ↓ | Cached reply ↑ |
@@ -44,12 +46,19 @@ Each short test used eight alternating pairs. Most of the time saved on the mixe
 
 The short mix is a median of eight runs per server. The long read and cached follow-up are **one sequence per server**. All four retrieved the same three values. The two GGUF builds produced identical code. Tuned MLX produced different text. The 64K study above was a separate experiment with two MLX servers.
 
-**Speed changes can change answers.** Both MLX versions passed 28 of 31 checks. The faster profile often chose different wording. At 64K, `--reference-order` matched all 72 short responses we compared and still ran the mixed workload 2.46× as fast. [Accuracy, numerical differences and a failed retrieval](docs/correctness.md)
+## Did the speedup cost coding accuracy?
+
+Tuned glimmer-bar and Meta’s stock llama.cpp recipe **each passed 431/542 (79.5%)** on the first try across HumanEval+ and MBPP+. Each solved five problems the other missed. Tuned took **9m 09s** of warm inference versus **26m 00s** for stock, or **2.84× as many passing solutions per inference hour**.
+
+On 60 new Python bugs, tuned passed **53/60** on the first try and stock passed **56/60**. With one failing test as feedback, both reached **59/60**. In separate runs, both passed **100/100** single-file tool edits and **24/24** tasks with roughly 258K input tokens.
+
+The two servers use different four-bit formats. The tie leaves room for a small accuracy difference (paired 95% interval of −1.11 to +1.11 percentage points on the public problems). [Results and reproduction scripts](evaluation/README.md) · [Full methodology](evaluation/METHODOLOGY.md) · [Numerical differences](docs/correctness.md)
 
 ## Reproduce or adapt it
 
 ```sh
-python3 benchmarks/verify.py     # Check the published measurements offline. No GPU needed.
+python3 benchmarks/verify.py     # Check the published speed measurements offline.
+python3 evaluation/verify.py     # Recompute coding scores offline, without a GPU.
 ./bench-m5 compare               # One paired run of each 64K suite. Stop other servers first.
 ./bench-m5 compare --pairs 8     # Repeat the full paired schedule.
 ```

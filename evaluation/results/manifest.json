@@ -1,0 +1,247 @@
+{
+  "based_on": "e7f2dd2524da8061405a91adb356b5468fc345ec",
+  "llama_cpp": "4ad6576f7e67ee72ca812e6619a0333302aafc8f",
+  "platform": "Apple M5 Pro, 20 GPU cores, 64 GB, macOS 27.3",
+  "context": 262144,
+  "measured_requests": 2740,
+  "server_starts": 156,
+  "profile": "default",
+  "results_sha256": {
+    "answers.json.gz": "d8a4a0d57370f17688fc758c002bc6491c847d05b28c418052e210127225c2f5",
+    "attempts.csv": "e4dbb7541d057a5270dc13d50ba1952dd82f665aeb35a478cbb2ac918b50f4c3"
+  },
+  "plan_sha256": {
+    "agent.jsonl": "fe2ce62e75fe2e57ec42fd0ed86a1d625a431bdbc7c7260d848ddd809e6557a7",
+    "brief.jsonl": "29217a72ca556a6356c00276db9f7c4e7a6878af57acb53f312ccce8050f1617",
+    "context.jsonl": "119d72cf02c5287e712fa3c9f97cc73abf3225084419ff063f194d1a806fe34f",
+    "debug.jsonl": "f8bb06de456bfee1220e85ad78083b60e4f325ce2521ec34528ab0004c108d97",
+    "edits.jsonl": "f81c041288d3f087292331181b3c8140f400b4afc26bf8487bb48745c6005d9a",
+    "fix.jsonl": "0e010eb754bb5fdda20465033ae2a1c85cd105a0f4f3d9c7cff71006ad825bab",
+    "fixrepair.jsonl": "afc995e49713adfa793c2f69b2f3c95b7e69fe307a5c88a89ec72c055582c923",
+    "primary.jsonl": "434225223cc5a4a39b175cf46ec559ebb228b8256bf51428ce32942705cb19bf",
+    "repair.jsonl": "9e0b6352eff7a282eeef115467ea6fbb33d9d516e8996e52633758147ce77d5e",
+    "repeatfix.jsonl": "9df45738b16698471b545dae1ecb301a58ca472f57e358bd96d72452f64510fc",
+    "replica.jsonl": "fce056bab3b4e660994643b4e3663a597ff960eba94e4bb8845bbce2473d016a",
+    "toolfix.jsonl": "8a05e0aaa9e145964a53df4cad458ae2a641b79416f9d292a16f2ac30b404a3e"
+  },
+  "test_sha256": {
+    "HumanEvalPlus.jsonl.gz": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+    "MbppPlus.jsonl.gz": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+    "brief.jsonl": "43029844dec3e57fb7e31f9465b95dbf6c33fd2844e77c2956e6c6c697d11b9f",
+    "context.jsonl": "43029844dec3e57fb7e31f9465b95dbf6c33fd2844e77c2956e6c6c697d11b9f",
+    "debug.jsonl": "c3262945764a895a3e496e2e2c7942747bdc132699cdd120c88bb06452e18129",
+    "edits.jsonl": "b1027af8ee332a06d7ab2e3622880ca3dc002dca4b1bcb8309b969a3e6fa0898",
+    "fix.jsonl": "040ebac079f339d31c9bc18024404c91762662d152ba650aac4a9a3f47627247",
+    "fixrepair.jsonl": "2cd708038d59887e42d29bb25460f1ffc4e3216720964e8930e59415ba062dde",
+    "mutants.jsonl": "d6455585a0c33ec38db0c48cbf587505115b5f44716c2cb837f693094405641e",
+    "repeatfix.jsonl": "040ebac079f339d31c9bc18024404c91762662d152ba650aac4a9a3f47627247",
+    "replica.jsonl": "df1155b7b731fc4fecdc04f91a1354799cf32a698ec90d40593b426c2b845616"
+  },
+  "checks": {
+    "HumanEval": [
+      164,
+      149,
+      148,
+      3,
+      2,
+      598.057,
+      209.086
+    ],
+    "Mbpp": [
+      378,
+      282,
+      283,
+      2,
+      3,
+      962.2,
+      339.966
+    ],
+    "basic_tests": [
+      542,
+      493,
+      494,
+      6,
+      7,
+      1560.257,
+      549.053
+    ],
+    "no_truncation": [
+      540,
+      431,
+      431,
+      5,
+      5,
+      1467.288,
+      542.005
+    ],
+    "no_shared_timeout": [
+      540,
+      431,
+      431,
+      5,
+      5,
+      1553.602,
+      545.545
+    ],
+    "primary": [
+      542,
+      431,
+      431,
+      5,
+      5,
+      1560.257,
+      549.053
+    ],
+    "fix": [
+      60,
+      56,
+      53,
+      4,
+      1,
+      175.066,
+      67.518
+    ],
+    "edits": [
+      40,
+      40,
+      39,
+      1,
+      0,
+      106.125,
+      35.891
+    ],
+    "agent": [
+      40,
+      40,
+      40,
+      0,
+      0,
+      415.294,
+      157.156
+    ],
+    "brief": [
+      24,
+      24,
+      24,
+      0,
+      0,
+      66.049,
+      26.134
+    ],
+    "replica": [
+      30,
+      21,
+      21,
+      5,
+      5,
+      100.159,
+      26.833
+    ],
+    "repeatfix": [
+      60,
+      56,
+      53,
+      4,
+      1,
+      168.641,
+      64.635
+    ],
+    "debug": [
+      336,
+      307,
+      308,
+      2,
+      3,
+      876.241,
+      295.259
+    ],
+    "context": [
+      24,
+      24,
+      24,
+      0,
+      0,
+      5040.954,
+      2005.055
+    ],
+    "toolfix": [
+      60,
+      60,
+      60,
+      0,
+      0,
+      796.797,
+      283.913
+    ],
+    "after": [
+      542,
+      443,
+      440,
+      7,
+      4,
+      1898.947,
+      641.667
+    ],
+    "without_root": [
+      541,
+      431,
+      431,
+      5,
+      5,
+      1531.376,
+      536.354
+    ],
+    "fix_after": [
+      60,
+      59,
+      59,
+      0,
+      0,
+      186.4,
+      75.238
+    ],
+    "fix_expanded": [
+      60,
+      56,
+      53,
+      4,
+      1,
+      175.066,
+      67.518
+    ]
+  },
+  "intervals": {
+    "primary": [
+      -1.107,
+      1.107
+    ],
+    "HumanEval": [
+      -3.049,
+      1.829
+    ],
+    "Mbpp": [
+      -0.794,
+      1.323
+    ],
+    "fix": [
+      -13.333,
+      1.667
+    ],
+    "debug": [
+      -0.893,
+      1.488
+    ],
+    "after": [
+      -1.845,
+      0.554
+    ]
+  },
+  "source_sha256": {
+    "benchmarks/workload.py": "367300abf6dcadedfb89a4209f2c19902d25d9eada3c7acae711a90cc22803a2",
+    "llama/run.py": "530234e2a4f3f56ab2fcb9358f54ecf1a681d4a578d032340e1b5127e8943e3e",
+    "llama/build.sh": "a52aeffcbb324bdd6cc5e09973ec4dbaf05a619d22070ff24ac4523b63744553",
+    "m5/launch.py": "fb355a544f632d952ffedc6954f4aabe19c0ab7ade49d0b2bc3df30e04200751",
+    "m5/uv.lock": "0a838ff0851c19fb0d67472e6c339e6c7e79ed09ec3393c3d5760aaffeb9e55f",
+    "m5/profiles.json": "52f84ab55329ae1038ed4c01797590e907be6a33677132c5d27c7788f5cc61c7"
+  }
+}
