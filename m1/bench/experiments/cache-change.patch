@@ -1,0 +1,144 @@
+--- runtime/glimmer.py
++++ runtime/glimmer.py
+@@ -534,6 +534,24 @@
+     return end, cache, [states], draft.copy()
+ 
+ 
++def edit_base(entry, length, matched):
++    """Keep a rewind point across repeated branches of the same prompt."""
++    if not EDIT_TAIL:
++        return None
++    start = max(0, length - EDIT_TAIL)
++    if start >= matched:
++        # The prefill loop will capture a new checkpoint on the way in.
++        return None
++    if entry[4][0] >= start:
++        return entry[4]
++    # A longer question has moved the earliest editable position. Advance
++    # just that far, keeping target rows and assistant inputs in sync.
++    _, snapshot, states, _ = fork_prefix(entry, start)
++    local = {i: pair for i, pair in snapshot.items() if i % 4 != 3}
++    mx.eval(local, states)
++    return start, local, states
++
++
+ def cached_prefix(prompt, saved, system):
+     best = 0, {}, [], {}
+     candidates = [system, *(item for entry in saved for item in entry)]
+@@ -541,7 +559,14 @@
+     for entry in filter(None, candidates):
+         tokens, kv, states, draft = entry[:4]
+         if len(entry) == 5 and len(tokens) > best[0]:
+-            match = overlap(prompt, tokens, entry[4][0])
++            start, _, prior = entry[4]
++            # An archive restore begins with target KV only. If the next
++            # question is shorter, its new rows may not fill the assistant
++            # window. In that case try an older checkpoint or the archive.
++            available = sum(map(len, prior)) + (draft[0][0].shape[2] if draft else 0)
++            if available + len(prompt) - start < min(len(prompt), WINDOW - 1):
++                continue
++            match = overlap(prompt, tokens, start)
+             # A common chat template alone is cheaper to read than to rebuild.
+             if match > best[0] and (match >= 64 or match == min(len(prompt) - 1, len(tokens))):
+                 best = match, {}, [], {}
+@@ -552,11 +577,12 @@
+             best = len(tokens), kv.copy(), states, draft.copy()
+             delayed = None
+     if delayed is not None:
+-        return fork_prefix(delayed, best[0])
+-    return best
++        base = edit_base(delayed, len(prompt), best[0])
++        return *fork_prefix(delayed, best[0]), base
++    return *best, None
+ 
+ 
+-def own_prefix(prefix, cache, pos):
++def own_prefix(prefix, cache, pos, new_length=0):
+     """Retire superseded large branches before donating a global buffer.
+ 
+     This runs under the one-user lock after moving the edit archive into
+@@ -565,18 +591,29 @@
+     """
+     saved = prefix["entries"]
+     history = cache.get(3)
+-    keep = None
++    keep = []
+     if isinstance(history, History):
+-        for entry in saved:
+-            anchor = entry[0]
+-            if (
++        # Keep at most two distinct rewind points. A continuation can use a
++        # newer draft state while the next question still edits the source.
++        for anchor in (item for entry in saved for item in entry):
++            if not (
+                 anchor
+                 and len(anchor) == 5
+-                and len(anchor[0]) <= pos
+                 and isinstance(anchor[1].get(3), History)
+                 and anchor[1][3].storage is history.storage
+             ):
+-                keep = [anchor, None, None]
++                continue
++            start = anchor[4][0]
++            if keep and (start >= keep[0][4][0] or pos - len(anchor[0]) >= WINDOW):
++                continue
++            if len(anchor[0]) <= pos:
++                keep.append(anchor)
++            elif start < pos and new_length - start > EDIT_TAIL:
++                # The new input would move past this rewind point. Clip
++                # its snapshot before the global buffer overwrites it.
++                _, kv, hidden, draft = fork_prefix(anchor, pos)
++                keep.append((anchor[0][:pos], kv, hidden, draft, anchor[4]))
++            if len(keep) == 2:
+                 break
+     saved.clear()
+     if keep:
+@@ -614,25 +651,18 @@
+         saved = prefix.setdefault("entries", deque(maxlen=2))
+         if system and (not prefix.get("system") or prefix["system"][0] != prompt[:system]):
+             prefix["system"] = system_cache(prefix.get("file"), prompt[:system])
+-        pos, cache, features, draft_cache = cached_prefix(prompt, saved, prefix.get("system"))
+-        # A retry usually reuses all but one token. Preserve the wider editable
+-        # tail instead of replacing it with a one-token window on each retry.
+-        if EDIT_TAIL and pos == len(prompt) - 1:
+-            for older in saved:
+-                anchor = older[0]
+-                if (
+-                    anchor
+-                    and len(anchor) == 5
+-                    and anchor[0] == prompt
+-                    and (fork_base is None or anchor[4][0] < fork_base[0])
+-                ):
+-                    fork_base = anchor[4]
++        pos, cache, features, draft_cache, fork_base = cached_prefix(
++            prompt, saved, prefix.get("system")
++        )
+         if ARCHIVE_AT and len(prompt) >= ARCHIVE_AT:
+             archive_cls = FileArchive if ARCHIVE_KIND == "file" else Archive
+             archive = archive_cls(prompt, WINDOW, mx)
++            matched = pos
+             pos, cache, features, draft_cache = archive.resume(
+                 prefix.get("archive"), (pos, cache, features, draft_cache), overlap
+             )
++            if pos != matched:
++                fork_base = None
+             # Capture into a new history. If a request is cancelled, a missing
+             # archive costs a cache miss, without exposing uncommitted rows.
+             prefix.pop("archive", None)
+@@ -643,6 +673,7 @@
+             inherited = []
+             if reused:
+                 (pos, cache, features, draft_cache), inherited = reused
++                fork_base = None
+             elif old and pos:
+                 inherited = old.retained(prompt, pos, overlap)
+             book = Book(prompt, SEEK, SEEK_SLOTS, inherited)
+@@ -653,7 +684,7 @@
+                 prefix.pop("seek", None)
+             del old
+         if len(prompt) + limit > min(32768, CONTEXT // 2):
+-            own_prefix(prefix, cache, pos)
++            own_prefix(prefix, cache, pos, len(prompt))
+         prefix["reused"] = pos
+         current = [None, None, None]
+     logging.info("Reading prompt (%d tokens, %d reused)", len(prompt), pos)

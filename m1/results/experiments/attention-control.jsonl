@@ -1,0 +1,27 @@
+{"op": "attention", "keys": 8192, "rows": 8, "method": "causal", "max_diff": 0.0, "rms": 0.0, "ms": 1.1152, "min": 0.9281}
+{"op": "attention", "keys": 8192, "rows": 8, "method": "masked", "max_diff": 9.1552734375e-05, "rms": 1.1536493730091024e-05, "ms": 1.4038, "min": 1.0902}
+{"op": "attention", "keys": 8192, "rows": 8, "method": "fused", "error": "[scaled_dot_product_attention] force_fused=True but no fused kernel is available: the vector attention kernel requires the query length times the GQA factor to be at most 32; got query length 8 and GQA factor 16."}
+{"op": "attention", "keys": 8192, "rows": 8, "method": "grouped", "max_diff": 3.0517578125e-05, "rms": 6.428875849451288e-07, "ms": 3.6234, "min": 2.7924}
+{"op": "attention", "keys": 8192, "rows": 16, "method": "causal", "max_diff": 0.0, "rms": 0.0, "ms": 2.0921, "min": 1.874}
+{"op": "attention", "keys": 8192, "rows": 16, "method": "masked", "max_diff": 7.62939453125e-05, "rms": 1.1538490980456118e-05, "ms": 0.9756, "min": 0.9394}
+{"op": "attention", "keys": 8192, "rows": 16, "method": "fused", "max_diff": 0.0, "rms": 0.0, "ms": 1.9948, "min": 1.8562}
+{"op": "attention", "keys": 8192, "rows": 16, "method": "grouped", "max_diff": 0.0, "rms": 0.0, "ms": 1.651, "min": 1.5784}
+{"op": "attention", "keys": 8192, "rows": 512, "method": "causal", "max_diff": 0.0, "rms": 0.0, "ms": 9.5787, "min": 9.3527}
+{"op": "attention", "keys": 65536, "rows": 8, "method": "causal", "max_diff": 0.0, "rms": 0.0, "ms": 1.6183, "min": 1.6145}
+{"op": "attention", "keys": 65536, "rows": 8, "method": "masked", "max_diff": 3.0517578125e-05, "rms": 5.934481123404112e-06, "ms": 5.9715, "min": 5.8428}
+{"op": "attention", "keys": 65536, "rows": 8, "method": "fused", "error": "[scaled_dot_product_attention] force_fused=True but no fused kernel is available: the vector attention kernel requires the query length times the GQA factor to be at most 32; got query length 8 and GQA factor 16."}
+{"op": "attention", "keys": 65536, "rows": 8, "method": "grouped", "max_diff": 1.52587890625e-05, "rms": 3.2679119499334774e-07, "ms": 12.1383, "min": 12.1309}
+{"op": "attention", "keys": 65536, "rows": 16, "method": "causal", "max_diff": 0.0, "rms": 0.0, "ms": 9.6988, "min": 9.4053}
+{"op": "attention", "keys": 65536, "rows": 16, "method": "masked", "max_diff": 3.0517578125e-05, "rms": 5.93273080085055e-06, "ms": 7.1381, "min": 7.0365}
+{"op": "attention", "keys": 65536, "rows": 16, "method": "fused", "max_diff": 0.0, "rms": 0.0, "ms": 12.1186, "min": 12.0198}
+{"op": "attention", "keys": 65536, "rows": 16, "method": "grouped", "max_diff": 0.0, "rms": 0.0, "ms": 12.0605, "min": 12.0035}
+{"op": "attention", "keys": 65536, "rows": 512, "method": "causal", "max_diff": 0.0, "rms": 0.0, "ms": 80.0575, "min": 76.7249}
+{"op": "attention", "keys": 258049, "rows": 8, "method": "causal", "max_diff": 0.0, "rms": 0.0, "ms": 6.2679, "min": 6.159}
+{"op": "attention", "keys": 258049, "rows": 8, "method": "masked", "max_diff": 4.1961669921875e-05, "rms": 8.963489563029725e-06, "ms": 23.009, "min": 22.875}
+{"op": "attention", "keys": 258049, "rows": 8, "method": "fused", "error": "[scaled_dot_product_attention] force_fused=True but no fused kernel is available: the vector attention kernel requires the query length times the GQA factor to be at most 32; got query length 8 and GQA factor 16."}
+{"op": "attention", "keys": 258049, "rows": 8, "method": "grouped", "max_diff": 7.62939453125e-06, "rms": 2.310956261908359e-07, "ms": 49.0017, "min": 48.9131}
+{"op": "attention", "keys": 258049, "rows": 16, "method": "causal", "max_diff": 0.0, "rms": 0.0, "ms": 43.9402, "min": 43.766}
+{"op": "attention", "keys": 258049, "rows": 16, "method": "masked", "max_diff": 4.1961669921875e-05, "rms": 8.918563253246248e-06, "ms": 26.3389, "min": 26.2599}
+{"op": "attention", "keys": 258049, "rows": 16, "method": "fused", "max_diff": 0.0, "rms": 0.0, "ms": 53.447, "min": 53.0655}
+{"op": "attention", "keys": 258049, "rows": 16, "method": "grouped", "max_diff": 0.0, "rms": 0.0, "ms": 48.9448, "min": 48.9029}
+{"op": "attention", "keys": 258049, "rows": 512, "method": "causal", "max_diff": 0.0, "rms": 0.0, "ms": 340.7101, "min": 318.2715}

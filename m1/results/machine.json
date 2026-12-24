@@ -1,0 +1,22 @@
+{
+  "chip": "Apple M1 Max",
+  "physical_cores": 10,
+  "gpu_cores": 32,
+  "memory_bytes": 34359738368,
+  "os": "27.3.1",
+  "build": "26C91",
+  "python": "3.13.12",
+  "packages": {
+    "mlx": "0.33.0",
+    "mlx-metal": "0.33.0",
+    "tokenizers": "1.0.0",
+    "numpy": "2.5.5",
+    "huggingface-hub": "2.8.0",
+    "fastapi": "0.168.3",
+    "uvicorn": "0.58.0"
+  },
+  "repos": {
+    "m5": "e7f2dd2524da8061405a91adb356b5468fc345ec",
+    "upstream": "45b75d239e551c645f639f79b659990fb94f9df9"
+  }
+}

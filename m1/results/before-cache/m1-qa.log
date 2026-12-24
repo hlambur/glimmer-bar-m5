@@ -1,0 +1,194 @@
+Glimmer will load on the first chat request.
+INFO:     Started server process [5796]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:50942 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50951 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50952 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Loaded in 3.26 s, 15.01 GiB active
+Reply budget of 32 tokens, effort off
+Reading prompt (19 tokens, 0 reused)
+Read 19 new tokens in 0.269 s (70.6 tok/s, 15.02 GiB active, 15.42 GiB peak)
+Generated 32 tokens at 33.6 tok/s
+INFO:     127.0.0.1:50953 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (25 tokens, 0 reused)
+Read 25 new tokens in 0.259 s (96.5 tok/s, 15.03 GiB active, 15.42 GiB peak)
+Generated 1 token
+INFO:     127.0.0.1:50954 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (44 tokens, 0 reused)
+Read 44 new tokens in 0.349 s (126.0 tok/s, 15.03 GiB active, 15.51 GiB peak)
+Generated 18 tokens at 56.1 tok/s
+INFO:     127.0.0.1:50955 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (35 tokens, 0 reused)
+Read 35 new tokens in 0.295 s (118.7 tok/s, 15.04 GiB active, 15.51 GiB peak)
+Generated 9 tokens at 41.6 tok/s
+INFO:     127.0.0.1:50956 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (48 tokens, 0 reused)
+Read 48 new tokens in 0.346 s (138.8 tok/s, 15.04 GiB active, 15.51 GiB peak)
+Generated 16 tokens at 51.9 tok/s
+INFO:     127.0.0.1:50957 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (169 tokens, 0 reused)
+Read 169 new tokens in 1.116 s (151.5 tok/s, 15.05 GiB active, 15.81 GiB peak)
+Generated 47 tokens (37 reasoning) at 45.5 tok/s
+INFO:     127.0.0.1:50958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (670 tokens, 0 reused)
+Read 670 new tokens in 4.003 s (167.4 tok/s, 15.15 GiB active, 16.62 GiB peak)
+Generated 73 tokens (8 reasoning) at 42.4 tok/s
+INFO:     127.0.0.1:50960 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (702 tokens, 194 reused)
+Read 508 new tokens in 3.117 s (163.0 tok/s, 15.24 GiB active, 16.89 GiB peak)
+Generated 114 tokens (37 reasoning) at 47.8 tok/s
+INFO:     127.0.0.1:50963 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 320 tokens, effort low
+Reading prompt (1854 tokens, 702 reused)
+  1214/1854 tokens (3.006 s, 16.89 GiB peak MLX)
+  1726/1854 tokens (6.050 s, 16.89 GiB peak MLX)
+Read 1152 new tokens in 6.873 s (167.6 tok/s, 15.44 GiB active, 16.89 GiB peak)
+Generated 61 tokens (40 reasoning) at 51.5 tok/s
+INFO:     127.0.0.1:50965 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (1891 tokens, 1854 reused)
+Read 37 new tokens in 0.317 s (116.6 tok/s, 15.67 GiB active, 16.89 GiB peak)
+Generated 49 tokens (36 reasoning) at 39.9 tok/s
+INFO:     127.0.0.1:50966 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 288 tokens, effort off
+Reading prompt (254 tokens, 0 reused)
+Read 254 new tokens in 1.544 s (164.5 tok/s, 15.65 GiB active, 17.35 GiB peak)
+Generated 190 tokens at 80.0 tok/s
+INFO:     127.0.0.1:50967 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 112 tokens, effort off
+Reading prompt (533 tokens, 444 reused)
+Read 89 new tokens in 0.648 s (137.3 tok/s, 15.19 GiB active, 17.35 GiB peak)
+Generated 24 tokens at 56.7 tok/s
+INFO:     127.0.0.1:50968 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 208 tokens, effort off
+Reading prompt (197 tokens, 0 reused)
+Read 197 new tokens in 1.254 s (157.1 tok/s, 15.22 GiB active, 17.35 GiB peak)
+Generated 170 tokens at 81.5 tok/s
+INFO:     127.0.0.1:50969 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 384 tokens, effort off
+Reading prompt (162 tokens, 0 reused)
+Read 162 new tokens in 1.056 s (153.3 tok/s, 15.17 GiB active, 17.35 GiB peak)
+Generated 185 tokens at 70.0 tok/s
+INFO:     127.0.0.1:50970 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 480 tokens, effort off
+Reading prompt (313 tokens, 0 reused)
+Read 313 new tokens in 1.912 s (163.7 tok/s, 15.18 GiB active, 17.35 GiB peak)
+Generated 259 tokens at 102.5 tok/s
+INFO:     127.0.0.1:50971 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 42 tokens, effort off
+Reading prompt (594 tokens, 572 reused)
+Read 22 new tokens in 0.208 s (106.0 tok/s, 15.22 GiB active, 17.35 GiB peak)
+Generated 5 tokens at 35.3 tok/s
+INFO:     127.0.0.1:50972 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (61 tokens, 0 reused)
+Read 61 new tokens in 0.455 s (134.0 tok/s, 15.24 GiB active, 17.35 GiB peak)
+Generated 19 tokens at 37.5 tok/s
+INFO:     127.0.0.1:50973 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (45 tokens, 0 reused)
+Read 45 new tokens in 0.350 s (128.4 tok/s, 15.12 GiB active, 17.35 GiB peak)
+Generated 12 tokens at 28.4 tok/s
+INFO:     127.0.0.1:50974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (104 tokens, 0 reused)
+Read 104 new tokens in 0.685 s (151.8 tok/s, 15.12 GiB active, 17.35 GiB peak)
+Generated 13 tokens at 32.4 tok/s
+INFO:     127.0.0.1:50975 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (66 tokens, 0 reused)
+Read 66 new tokens in 0.496 s (133.0 tok/s, 15.13 GiB active, 17.35 GiB peak)
+Generated 11 tokens at 48.6 tok/s
+INFO:     127.0.0.1:50976 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (69 tokens, 0 reused)
+Read 69 new tokens in 0.498 s (138.5 tok/s, 15.12 GiB active, 17.35 GiB peak)
+Generated 5 tokens at 19.4 tok/s
+INFO:     127.0.0.1:50977 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (67 tokens, 0 reused)
+Read 67 new tokens in 0.494 s (135.7 tok/s, 15.12 GiB active, 17.35 GiB peak)
+Generated 3 tokens at 10.3 tok/s
+INFO:     127.0.0.1:50978 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (75 tokens, 0 reused)
+Read 75 new tokens in 0.584 s (128.4 tok/s, 15.12 GiB active, 17.35 GiB peak)
+Generated 11 tokens at 50.3 tok/s
+INFO:     127.0.0.1:50979 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (62 tokens, 0 reused)
+Read 62 new tokens in 0.455 s (136.3 tok/s, 15.12 GiB active, 17.35 GiB peak)
+Generated 9 tokens at 41.6 tok/s
+INFO:     127.0.0.1:50980 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (70 tokens, 0 reused)
+Read 70 new tokens in 0.491 s (142.7 tok/s, 15.12 GiB active, 17.35 GiB peak)
+Generated 14 tokens at 44.9 tok/s
+INFO:     127.0.0.1:50981 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (70 tokens, 0 reused)
+Read 70 new tokens in 0.490 s (142.7 tok/s, 15.12 GiB active, 17.35 GiB peak)
+Generated 14 tokens at 44.9 tok/s
+INFO:     127.0.0.1:50982 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (759 tokens, 0 reused)
+  512/759 tokens (2.966 s, 17.35 GiB peak MLX)
+Read 759 new tokens in 4.523 s (167.8 tok/s, 15.15 GiB active, 17.35 GiB peak)
+Generated 125 tokens (19 reasoning) at 42.3 tok/s
+INFO:     127.0.0.1:50983 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (895 tokens, 759 reused)
+Read 136 new tokens in 0.864 s (157.3 tok/s, 15.28 GiB active, 17.35 GiB peak)
+Generated 37 tokens (20 reasoning) at 65.1 tok/s
+INFO:     127.0.0.1:50984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1 tokens, effort off
+Reading prompt (2048 tokens, 0 reused)
+  512/2048 tokens (2.966 s, 17.35 GiB peak MLX)
+  1024/2048 tokens (5.971 s, 17.35 GiB peak MLX)
+  1536/2048 tokens (9.016 s, 17.35 GiB peak MLX)
+Read 2048 new tokens in 12.093 s (169.4 tok/s, 15.57 GiB active, 17.35 GiB peak)
+Generated 1 token
+INFO:     127.0.0.1:50985 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (2048 tokens, 2047 reused)
+Read 1 new tokens in 0.090 s (11.1 tok/s, 15.67 GiB active, 17.35 GiB peak)
+Generated 15 tokens at 36.3 tok/s
+INFO:     127.0.0.1:50986 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 48 tokens, effort off
+Reading prompt (2071 tokens, 2048 reused)
+Read 23 new tokens in 0.225 s (102.3 tok/s, 15.68 GiB active, 17.35 GiB peak)
+Generated 4 tokens at 10.9 tok/s
+INFO:     127.0.0.1:50987 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1 tokens, effort off
+Reading prompt (3327 tokens, 0 reused)
+  512/3327 tokens (2.968 s, 17.44 GiB peak MLX)
+  1024/3327 tokens (5.974 s, 17.50 GiB peak MLX)
+  1536/3327 tokens (9.011 s, 17.56 GiB peak MLX)
+  2048/3327 tokens (12.080 s, 17.67 GiB peak MLX)
+  2560/3327 tokens (15.169 s, 17.73 GiB peak MLX)
+  3072/3327 tokens (18.268 s, 17.77 GiB peak MLX)
+Read 3327 new tokens in 19.895 s (167.2 tok/s, 16.05 GiB active, 17.78 GiB peak)
+Generated 1 token
+INFO:     127.0.0.1:50988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (3327 tokens, 3326 reused)
+Read 1 new tokens in 0.091 s (11.0 tok/s, 16.16 GiB active, 17.78 GiB peak)
+Generated 18 tokens at 21.1 tok/s
+INFO:     127.0.0.1:50989 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 48 tokens, effort off
+Reading prompt (3350 tokens, 3327 reused)
+Read 23 new tokens in 0.229 s (100.4 tok/s, 15.88 GiB active, 17.78 GiB peak)
+Generated 7 tokens at 21.7 tok/s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5796]

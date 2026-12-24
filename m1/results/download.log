@@ -1,0 +1,8 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Verified chat_template.jinja 17,034 bytes
+Verified tokenizer.json 28,129,897 bytes
+Verified model-00001-of-00004.safetensors 5,365,367,904 bytes
+Verified model-00002-of-00004.safetensors 5,325,425,088 bytes
+Verified model-00003-of-00004.safetensors 3,674,087,016 bytes
+Verified model.safetensors 1,750,416,504 bytes
+16,143,443,443 bytes in total

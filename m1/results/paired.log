@@ -1,0 +1,118 @@
+upstream-mix-21 upstream 52192 pid 8693
+upstream-mix-21 warm 19 (0 cached) + 32, first 4.625s, total 5.601s, 31.75 tok/s 
+upstream-mix-21 fresh2048 2049 (0 cached) + 17, first 12.644s, total 13.175s, 30.18 tok/s pass
+upstream-mix-21 follow2048 2113 (2066 cached) + 128, first 0.380s, total 3.310s, 43.33 tok/s 
+upstream-mix-21 code 55 (0 cached) + 128, first 0.396s, total 3.860s, 36.66 tok/s 
+upstream-mix-21 prose 42 (0 cached) + 128, first 0.358s, total 5.213s, 26.16 tok/s 
+upstream-mix-21 fileedit 921 (0 cached) + 868, first 5.664s, total 12.225s, 132.14 tok/s pass
+upstream-mix-21 write_typescript 54 (0 cached) + 192, first 0.389s, total 5.280s, 39.06 tok/s 
+upstream-mix-21 write_sql 56 (0 cached) + 192, first 0.384s, total 5.021s, 41.20 tok/s 
+upstream-mix-21 write_go 55 (0 cached) + 192, first 0.388s, total 5.504s, 37.33 tok/s 
+upstream-mix-21 write_python_tests 54 (0 cached) + 192, first 0.388s, total 5.167s, 39.96 tok/s 
+upstream-mix-21 write_rust 62 (0 cached) + 192, first 0.454s, total 5.225s, 40.03 tok/s 
+upstream-mix-21 write_swift 52 (0 cached) + 192, first 0.388s, total 4.041s, 52.29 tok/s 
+upstream-mix-21 write_shell 62 (0 cached) + 192, first 0.453s, total 5.552s, 37.46 tok/s 
+upstream-mix-21 write_python_api 52 (0 cached) + 192, first 0.388s, total 4.048s, 52.19 tok/s 
+m1-mix-21 default 52224 pid 8716
+m1-mix-21 warm 19 (0 cached) + 32, first 4.296s, total 5.215s, 33.73 tok/s 
+m1-mix-21 fresh2048 2049 (0 cached) + 17, first 12.148s, total 12.642s, 32.39 tok/s pass
+m1-mix-21 follow2048 2113 (2066 cached) + 128, first 0.381s, total 3.132s, 46.17 tok/s 
+m1-mix-21 code 55 (0 cached) + 128, first 0.403s, total 3.409s, 42.24 tok/s 
+m1-mix-21 prose 42 (0 cached) + 128, first 0.362s, total 4.768s, 28.82 tok/s 
+m1-mix-21 fileedit 921 (0 cached) + 868, first 5.485s, total 12.065s, 131.76 tok/s pass
+m1-mix-21 write_typescript 54 (0 cached) + 192, first 0.398s, total 4.729s, 44.10 tok/s 
+m1-mix-21 write_sql 56 (0 cached) + 192, first 0.393s, total 3.586s, 59.83 tok/s 
+m1-mix-21 write_go 55 (0 cached) + 192, first 0.392s, total 4.757s, 43.76 tok/s 
+m1-mix-21 write_python_tests 54 (0 cached) + 192, first 0.392s, total 5.168s, 39.99 tok/s 
+m1-mix-21 write_rust 62 (0 cached) + 192, first 0.461s, total 4.696s, 45.09 tok/s 
+m1-mix-21 write_swift 52 (0 cached) + 192, first 0.391s, total 5.196s, 39.75 tok/s 
+m1-mix-21 write_shell 62 (0 cached) + 192, first 0.460s, total 5.459s, 38.21 tok/s 
+m1-mix-21 write_python_api 52 (0 cached) + 192, first 0.393s, total 3.978s, 53.29 tok/s 
+m1-mix-22 default 52252 pid 8733
+m1-mix-22 warm 19 (0 cached) + 32, first 4.678s, total 5.549s, 35.58 tok/s 
+m1-mix-22 fresh2048 2049 (0 cached) + 17, first 12.135s, total 12.621s, 32.94 tok/s pass
+m1-mix-22 follow2048 2113 (2066 cached) + 128, first 0.379s, total 2.909s, 50.19 tok/s 
+m1-mix-22 code 55 (0 cached) + 128, first 0.402s, total 3.404s, 42.30 tok/s 
+m1-mix-22 prose 42 (0 cached) + 128, first 0.364s, total 4.775s, 28.79 tok/s 
+m1-mix-22 fileedit 925 (0 cached) + 869, first 5.489s, total 12.627s, 121.60 tok/s pass
+upstream-mix-22 upstream 52269 pid 8742
+upstream-mix-22 warm 19 (0 cached) + 32, first 4.670s, total 5.650s, 31.65 tok/s 
+upstream-mix-22 fresh2048 2049 (0 cached) + 17, first 12.588s, total 13.115s, 30.35 tok/s pass
+upstream-mix-22 follow2048 2113 (2066 cached) + 128, first 0.381s, total 3.174s, 45.47 tok/s 
+upstream-mix-22 code 55 (0 cached) + 128, first 0.390s, total 3.559s, 40.08 tok/s 
+upstream-mix-22 prose 42 (0 cached) + 128, first 0.352s, total 5.252s, 25.92 tok/s 
+upstream-mix-22 fileedit 925 (0 cached) + 869, first 5.681s, total 12.033s, 136.66 tok/s pass
+upstream-mix-23 upstream 52286 pid 8752
+upstream-mix-23 warm 19 (0 cached) + 32, first 4.586s, total 5.560s, 31.81 tok/s 
+upstream-mix-23 fresh2048 2049 (0 cached) + 13, first 12.588s, total 12.985s, 30.20 tok/s pass
+upstream-mix-23 follow2048 2109 (2062 cached) + 128, first 0.374s, total 3.245s, 44.23 tok/s 
+upstream-mix-23 code 55 (0 cached) + 128, first 0.396s, total 3.859s, 36.67 tok/s 
+upstream-mix-23 prose 42 (0 cached) + 128, first 0.361s, total 5.211s, 26.19 tok/s 
+upstream-mix-23 fileedit 929 (0 cached) + 869, first 5.699s, total 12.366s, 130.19 tok/s pass
+m1-mix-23 default 52303 pid 8763
+m1-mix-23 warm 19 (0 cached) + 32, first 4.327s, total 5.199s, 35.56 tok/s 
+m1-mix-23 fresh2048 2049 (0 cached) + 13, first 12.176s, total 12.559s, 31.36 tok/s pass
+m1-mix-23 follow2048 2109 (2062 cached) + 128, first 0.379s, total 3.123s, 46.29 tok/s 
+m1-mix-23 code 55 (0 cached) + 128, first 0.403s, total 3.390s, 42.52 tok/s 
+m1-mix-23 prose 42 (0 cached) + 128, first 0.365s, total 4.781s, 28.76 tok/s 
+m1-mix-23 fileedit 929 (0 cached) + 869, first 5.582s, total 12.453s, 126.33 tok/s pass
+m1-mix-24 default 52322 pid 8773
+m1-mix-24 warm 19 (0 cached) + 32, first 4.595s, total 5.517s, 33.61 tok/s 
+m1-mix-24 fresh2048 2049 (0 cached) + 18, first 12.145s, total 12.807s, 25.68 tok/s pass
+m1-mix-24 follow2048 2114 (2067 cached) + 128, first 0.374s, total 2.900s, 50.28 tok/s 
+m1-mix-24 code 55 (0 cached) + 128, first 0.403s, total 3.420s, 42.09 tok/s 
+m1-mix-24 prose 42 (0 cached) + 128, first 0.363s, total 4.773s, 28.79 tok/s 
+upstream-mix-24 upstream 52338 pid 8783
+upstream-mix-24 warm 19 (0 cached) + 32, first 4.722s, total 5.696s, 31.81 tok/s 
+upstream-mix-24 fresh2048 2049 (0 cached) + 18, first 12.593s, total 13.108s, 33.01 tok/s pass
+upstream-mix-24 follow2048 2114 (2067 cached) + 128, first 0.374s, total 3.474s, 40.97 tok/s 
+upstream-mix-24 code 55 (0 cached) + 128, first 0.397s, total 3.851s, 36.77 tok/s 
+upstream-mix-24 prose 42 (0 cached) + 128, first 0.360s, total 5.209s, 26.19 tok/s 
+upstream-mix-25 upstream 52354 pid 8790
+upstream-mix-25 warm 19 (0 cached) + 32, first 4.585s, total 5.559s, 31.83 tok/s 
+upstream-mix-25 fresh2048 2049 (0 cached) + 15, first 12.590s, total 12.999s, 34.25 tok/s pass
+upstream-mix-25 follow2048 2111 (2064 cached) + 128, first 0.386s, total 3.678s, 38.57 tok/s 
+upstream-mix-25 code 55 (0 cached) + 128, first 0.402s, total 3.870s, 36.62 tok/s 
+upstream-mix-25 prose 42 (0 cached) + 128, first 0.362s, total 5.212s, 26.18 tok/s 
+m1-mix-25 default 52370 pid 8795
+m1-mix-25 warm 19 (0 cached) + 32, first 4.219s, total 5.099s, 35.21 tok/s 
+m1-mix-25 fresh2048 2049 (0 cached) + 15, first 12.132s, total 12.515s, 36.63 tok/s pass
+m1-mix-25 follow2048 2111 (2064 cached) + 128, first 0.379s, total 2.875s, 50.88 tok/s 
+m1-mix-25 code 55 (0 cached) + 128, first 0.405s, total 3.426s, 42.04 tok/s 
+m1-mix-25 prose 42 (0 cached) + 128, first 0.364s, total 4.778s, 28.78 tok/s 
+m1-mix-26 default 52386 pid 8802
+m1-mix-26 warm 19 (0 cached) + 32, first 4.569s, total 5.490s, 33.68 tok/s 
+m1-mix-26 fresh2048 2049 (0 cached) + 13, first 12.146s, total 12.525s, 31.68 tok/s pass
+m1-mix-26 follow2048 2109 (2062 cached) + 128, first 0.379s, total 3.035s, 47.81 tok/s 
+m1-mix-26 code 55 (0 cached) + 128, first 0.404s, total 3.416s, 42.16 tok/s 
+m1-mix-26 prose 42 (0 cached) + 128, first 0.365s, total 4.776s, 28.79 tok/s 
+upstream-mix-26 upstream 52402 pid 8806
+upstream-mix-26 warm 19 (0 cached) + 32, first 4.697s, total 5.746s, 29.56 tok/s 
+upstream-mix-26 fresh2048 2049 (0 cached) + 13, first 12.596s, total 12.992s, 30.26 tok/s pass
+upstream-mix-26 follow2048 2109 (2062 cached) + 128, first 0.375s, total 3.340s, 42.82 tok/s 
+upstream-mix-26 code 55 (0 cached) + 128, first 0.395s, total 3.624s, 39.33 tok/s 
+upstream-mix-26 prose 42 (0 cached) + 128, first 0.352s, total 5.206s, 26.16 tok/s 
+upstream-mix-27 upstream 52418 pid 8814
+upstream-mix-27 warm 19 (0 cached) + 32, first 4.552s, total 5.527s, 31.82 tok/s 
+upstream-mix-27 fresh2048 2049 (0 cached) + 14, first 12.589s, total 12.987s, 32.65 tok/s pass
+upstream-mix-27 follow2048 2110 (2063 cached) + 128, first 0.374s, total 2.931s, 49.66 tok/s 
+upstream-mix-27 code 55 (0 cached) + 128, first 0.395s, total 3.849s, 36.77 tok/s 
+upstream-mix-27 prose 42 (0 cached) + 128, first 0.358s, total 5.208s, 26.19 tok/s 
+m1-mix-27 default 52434 pid 8818
+m1-mix-27 warm 19 (0 cached) + 32, first 4.212s, total 5.132s, 33.67 tok/s 
+m1-mix-27 fresh2048 2049 (0 cached) + 14, first 12.150s, total 12.533s, 33.94 tok/s pass
+m1-mix-27 follow2048 2110 (2063 cached) + 128, first 0.381s, total 3.218s, 44.77 tok/s 
+m1-mix-27 code 55 (0 cached) + 128, first 0.403s, total 3.408s, 42.25 tok/s 
+m1-mix-27 prose 42 (0 cached) + 128, first 0.364s, total 4.773s, 28.80 tok/s 
+m1-mix-28 default 52452 pid 8825
+m1-mix-28 warm 19 (0 cached) + 32, first 4.648s, total 5.520s, 35.57 tok/s 
+m1-mix-28 fresh2048 2049 (0 cached) + 16, first 12.168s, total 12.547s, 39.66 tok/s pass
+m1-mix-28 follow2048 2112 (2065 cached) + 128, first 0.380s, total 2.984s, 48.77 tok/s 
+m1-mix-28 code 55 (0 cached) + 128, first 0.404s, total 3.423s, 42.07 tok/s 
+m1-mix-28 prose 42 (0 cached) + 128, first 0.362s, total 4.772s, 28.80 tok/s 
+upstream-mix-28 upstream 52468 pid 8832
+upstream-mix-28 warm 19 (0 cached) + 32, first 4.768s, total 5.743s, 31.80 tok/s 
+upstream-mix-28 fresh2048 2049 (0 cached) + 16, first 12.590s, total 12.988s, 37.63 tok/s pass
+upstream-mix-28 follow2048 2112 (2065 cached) + 128, first 0.379s, total 3.673s, 38.56 tok/s 
+upstream-mix-28 code 55 (0 cached) + 128, first 0.405s, total 3.867s, 36.68 tok/s 
+upstream-mix-28 prose 42 (0 cached) + 128, first 0.360s, total 5.208s, 26.19 tok/s 

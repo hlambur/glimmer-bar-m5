@@ -1,0 +1,195 @@
+Glimmer will load on the first chat request.
+INFO:     Started server process [5806]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:50990 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50999 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51000 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Reply budget of 32 tokens, effort off
+Reading prompt (19 tokens, 0 reused)
+Prompt processed in 0.23s at 82.5 tok/s
+Generated 32 tokens at 31.8 tok/s
+INFO:     127.0.0.1:51001 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (25 tokens, 0 reused)
+Prompt processed in 0.25s at 98.9 tok/s
+Generated 1 token
+INFO:     127.0.0.1:51002 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (44 tokens, 0 reused)
+Prompt processed in 0.35s at 126.6 tok/s
+Generated 18 tokens at 52.6 tok/s
+INFO:     127.0.0.1:51003 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (35 tokens, 0 reused)
+Prompt processed in 0.28s at 123.1 tok/s
+Generated 9 tokens at 37.1 tok/s
+INFO:     127.0.0.1:51004 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (48 tokens, 0 reused)
+Prompt processed in 0.34s at 140.2 tok/s
+Generated 16 tokens at 46.1 tok/s
+INFO:     127.0.0.1:51005 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (169 tokens, 0 reused)
+Prompt processed in 1.12s at 151.5 tok/s
+Generated 47 tokens (37 reasoning) at 54.8 tok/s
+INFO:     127.0.0.1:51006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (670 tokens, 0 reused)
+Prompt 512/670 tokens at 166.6 tok/s
+Prompt processed in 4.11s at 163.2 tok/s
+Generated 73 tokens (8 reasoning) at 48.1 tok/s
+INFO:     127.0.0.1:51007 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (702 tokens, 0 reused)
+Prompt 512/702 tokens at 166.6 tok/s
+Prompt processed in 4.31s at 162.8 tok/s
+Generated 117 tokens (40 reasoning) at 50.1 tok/s
+INFO:     127.0.0.1:51011 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 320 tokens, effort low
+Reading prompt (1854 tokens, 640 reused)
+Prompt 1152/1854 tokens at 164.5 tok/s
+Prompt 1664/1854 tokens at 163.6 tok/s
+Prompt processed in 7.52s at 161.3 tok/s
+Generated 61 tokens (40 reasoning) at 49.6 tok/s
+INFO:     127.0.0.1:51012 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (1891 tokens, 1792 reused)
+Prompt processed in 0.73s at 135.2 tok/s
+Generated 49 tokens (36 reasoning) at 40.0 tok/s
+INFO:     127.0.0.1:51013 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 288 tokens, effort off
+Reading prompt (254 tokens, 0 reused)
+Prompt processed in 1.57s at 162.0 tok/s
+Generated 190 tokens at 103.9 tok/s
+INFO:     127.0.0.1:51015 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 112 tokens, effort off
+Reading prompt (533 tokens, 444 reused)
+Prompt processed in 0.63s at 141.2 tok/s
+Generated 24 tokens at 42.4 tok/s
+INFO:     127.0.0.1:51016 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 208 tokens, effort off
+Reading prompt (197 tokens, 0 reused)
+Prompt processed in 1.26s at 156.9 tok/s
+Generated 98 tokens at 72.0 tok/s
+INFO:     127.0.0.1:51017 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 384 tokens, effort off
+Reading prompt (162 tokens, 0 reused)
+Prompt processed in 1.05s at 154.0 tok/s
+Generated 185 tokens at 74.4 tok/s
+INFO:     127.0.0.1:51019 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 480 tokens, effort off
+Reading prompt (313 tokens, 0 reused)
+Prompt processed in 1.99s at 157.3 tok/s
+Generated 259 tokens at 117.4 tok/s
+INFO:     127.0.0.1:51020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 42 tokens, effort off
+Reading prompt (594 tokens, 572 reused)
+Prompt processed in 0.21s at 106.1 tok/s
+Generated 5 tokens at 32.7 tok/s
+INFO:     127.0.0.1:51021 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (61 tokens, 0 reused)
+Prompt processed in 0.45s at 135.3 tok/s
+Generated 19 tokens at 33.3 tok/s
+INFO:     127.0.0.1:51022 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (45 tokens, 0 reused)
+Prompt processed in 0.35s at 129.0 tok/s
+Generated 12 tokens at 24.5 tok/s
+INFO:     127.0.0.1:51023 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (104 tokens, 0 reused)
+Prompt processed in 0.69s at 149.8 tok/s
+Generated 13 tokens at 37.0 tok/s
+INFO:     127.0.0.1:51024 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (66 tokens, 0 reused)
+Prompt processed in 0.49s at 134.5 tok/s
+Generated 11 tokens at 43.4 tok/s
+INFO:     127.0.0.1:51025 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (69 tokens, 0 reused)
+Prompt processed in 0.49s at 140.3 tok/s
+Generated 6 tokens at 22.7 tok/s
+INFO:     127.0.0.1:51026 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (67 tokens, 0 reused)
+Prompt processed in 0.49s at 137.7 tok/s
+Generated 3 tokens at 9.2 tok/s
+INFO:     127.0.0.1:51027 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (75 tokens, 0 reused)
+Prompt processed in 0.58s at 129.4 tok/s
+Generated 11 tokens at 45.7 tok/s
+INFO:     127.0.0.1:51028 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (62 tokens, 0 reused)
+Prompt processed in 0.45s at 137.7 tok/s
+Generated 9 tokens at 36.9 tok/s
+INFO:     127.0.0.1:51029 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (70 tokens, 0 reused)
+Prompt processed in 0.49s at 142.5 tok/s
+Generated 14 tokens at 38.5 tok/s
+INFO:     127.0.0.1:51031 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (70 tokens, 0 reused)
+Prompt processed in 0.49s at 142.3 tok/s
+Generated 14 tokens at 40.5 tok/s
+INFO:     127.0.0.1:51032 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (759 tokens, 0 reused)
+Prompt 512/759 tokens at 166.6 tok/s
+Prompt processed in 4.63s at 164.0 tok/s
+Generated 127 tokens (19 reasoning) at 43.5 tok/s
+INFO:     127.0.0.1:51035 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (895 tokens, 640 reused)
+Prompt processed in 1.57s at 162.1 tok/s
+Generated 37 tokens (20 reasoning) at 59.4 tok/s
+INFO:     127.0.0.1:51036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1 tokens, effort off
+Reading prompt (2048 tokens, 0 reused)
+Prompt 512/2048 tokens at 166.6 tok/s
+Prompt 1024/2048 tokens at 165.7 tok/s
+Prompt 1536/2048 tokens at 164.8 tok/s
+Prompt processed in 12.50s at 163.9 tok/s
+Generated 1 token
+INFO:     127.0.0.1:51039 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (2048 tokens, 1920 reused)
+Prompt processed in 0.80s at 159.6 tok/s
+Generated 15 tokens at 35.5 tok/s
+INFO:     127.0.0.1:51040 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 48 tokens, effort off
+Reading prompt (2071 tokens, 1920 reused)
+Prompt processed in 1.02s at 147.8 tok/s
+Generated 4 tokens at 10.6 tok/s
+INFO:     127.0.0.1:51041 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 1 tokens, effort off
+Reading prompt (3327 tokens, 0 reused)
+Prompt 512/3327 tokens at 166.6 tok/s
+Prompt 1024/3327 tokens at 165.7 tok/s
+Prompt 1536/3327 tokens at 164.8 tok/s
+Prompt 2048/3327 tokens at 163.7 tok/s
+Prompt 2560/3327 tokens at 162.5 tok/s
+Prompt 3072/3327 tokens at 161.4 tok/s
+Prompt processed in 20.71s at 160.6 tok/s
+Generated 1 token
+INFO:     127.0.0.1:51043 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (3327 tokens, 3200 reused)
+Prompt processed in 0.84s at 151.5 tok/s
+Generated 18 tokens at 26.8 tok/s
+INFO:     127.0.0.1:51044 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 48 tokens, effort off
+Reading prompt (3350 tokens, 3200 reused)
+Prompt processed in 1.04s at 144.6 tok/s
+Generated 7 tokens at 21.6 tok/s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5806]

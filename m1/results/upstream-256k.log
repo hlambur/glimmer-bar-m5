@@ -1,0 +1,596 @@
+Glimmer will load on the first chat request.
+INFO:     Started server process [6500]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:51193 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51202 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51203 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Reply budget of 32 tokens, effort off
+Reading prompt (19 tokens, 0 reused)
+Prompt processed in 0.23s at 83.6 tok/s
+Generated 32 tokens at 31.7 tok/s
+INFO:     127.0.0.1:51205 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258049 tokens, 0 reused)
+Prompt 512/258049 tokens at 166.8 tok/s
+Prompt 1024/258049 tokens at 165.8 tok/s
+Prompt 1536/258049 tokens at 164.9 tok/s
+Prompt 2048/258049 tokens at 164.0 tok/s
+Prompt 2560/258049 tokens at 162.8 tok/s
+Prompt 3072/258049 tokens at 162.0 tok/s
+Prompt 3584/258049 tokens at 161.4 tok/s
+Prompt 4096/258049 tokens at 160.9 tok/s
+Prompt 4608/258049 tokens at 160.4 tok/s
+Prompt 5120/258049 tokens at 160.0 tok/s
+Prompt 5632/258049 tokens at 159.7 tok/s
+Prompt 6144/258049 tokens at 159.3 tok/s
+Prompt 6656/258049 tokens at 159.0 tok/s
+Prompt 7168/258049 tokens at 158.7 tok/s
+Prompt 7680/258049 tokens at 158.3 tok/s
+Prompt 8192/258049 tokens at 158.1 tok/s
+Prompt 8704/258049 tokens at 157.8 tok/s
+Prompt 9216/258049 tokens at 157.6 tok/s
+Prompt 9728/258049 tokens at 157.4 tok/s
+Prompt 10240/258049 tokens at 157.1 tok/s
+Prompt 10752/258049 tokens at 156.9 tok/s
+Prompt 11264/258049 tokens at 156.7 tok/s
+Prompt 11776/258049 tokens at 156.5 tok/s
+Prompt 12288/258049 tokens at 156.3 tok/s
+Prompt 12800/258049 tokens at 156.1 tok/s
+Prompt 13312/258049 tokens at 155.9 tok/s
+Prompt 13824/258049 tokens at 155.6 tok/s
+Prompt 14336/258049 tokens at 155.4 tok/s
+Prompt 14848/258049 tokens at 155.2 tok/s
+Prompt 15360/258049 tokens at 155.0 tok/s
+Prompt 15872/258049 tokens at 154.8 tok/s
+Prompt 16384/258049 tokens at 154.7 tok/s
+Prompt 16896/258049 tokens at 154.5 tok/s
+Prompt 17408/258049 tokens at 154.3 tok/s
+Prompt 17920/258049 tokens at 154.1 tok/s
+Prompt 18432/258049 tokens at 153.9 tok/s
+Prompt 18944/258049 tokens at 153.7 tok/s
+Prompt 19456/258049 tokens at 153.5 tok/s
+Prompt 19968/258049 tokens at 153.3 tok/s
+Prompt 20480/258049 tokens at 153.1 tok/s
+Prompt 20992/258049 tokens at 152.9 tok/s
+Prompt 21504/258049 tokens at 152.8 tok/s
+Prompt 22016/258049 tokens at 152.6 tok/s
+Prompt 22528/258049 tokens at 152.4 tok/s
+Prompt 23040/258049 tokens at 152.2 tok/s
+Prompt 23552/258049 tokens at 152.0 tok/s
+Prompt 24064/258049 tokens at 151.8 tok/s
+Prompt 24576/258049 tokens at 151.7 tok/s
+Prompt 25088/258049 tokens at 151.5 tok/s
+Prompt 25600/258049 tokens at 151.3 tok/s
+Prompt 26112/258049 tokens at 151.1 tok/s
+Prompt 26624/258049 tokens at 150.9 tok/s
+Prompt 27136/258049 tokens at 150.8 tok/s
+Prompt 27648/258049 tokens at 150.6 tok/s
+Prompt 28160/258049 tokens at 150.4 tok/s
+Prompt 28672/258049 tokens at 150.2 tok/s
+Prompt 29184/258049 tokens at 150.1 tok/s
+Prompt 29696/258049 tokens at 149.9 tok/s
+Prompt 30208/258049 tokens at 149.7 tok/s
+Prompt 30720/258049 tokens at 149.5 tok/s
+Prompt 31232/258049 tokens at 149.4 tok/s
+Prompt 31744/258049 tokens at 149.2 tok/s
+Prompt 32256/258049 tokens at 149.0 tok/s
+Prompt 32768/258049 tokens at 148.8 tok/s
+Prompt 33280/258049 tokens at 148.7 tok/s
+Prompt 33792/258049 tokens at 148.5 tok/s
+Prompt 34304/258049 tokens at 148.3 tok/s
+Prompt 34816/258049 tokens at 148.1 tok/s
+Prompt 35328/258049 tokens at 148.0 tok/s
+Prompt 35840/258049 tokens at 147.8 tok/s
+Prompt 36352/258049 tokens at 147.6 tok/s
+Prompt 36864/258049 tokens at 147.5 tok/s
+Prompt 37376/258049 tokens at 147.3 tok/s
+Prompt 37888/258049 tokens at 147.1 tok/s
+Prompt 38400/258049 tokens at 147.0 tok/s
+Prompt 38912/258049 tokens at 146.8 tok/s
+Prompt 39424/258049 tokens at 146.6 tok/s
+Prompt 39936/258049 tokens at 146.4 tok/s
+Prompt 40448/258049 tokens at 146.3 tok/s
+Prompt 40960/258049 tokens at 146.1 tok/s
+Prompt 41472/258049 tokens at 145.9 tok/s
+Prompt 41984/258049 tokens at 145.8 tok/s
+Prompt 42496/258049 tokens at 145.6 tok/s
+Prompt 43008/258049 tokens at 145.5 tok/s
+Prompt 43520/258049 tokens at 145.3 tok/s
+Prompt 44032/258049 tokens at 145.1 tok/s
+Prompt 44544/258049 tokens at 145.0 tok/s
+Prompt 45056/258049 tokens at 144.8 tok/s
+Prompt 45568/258049 tokens at 144.6 tok/s
+Prompt 46080/258049 tokens at 144.5 tok/s
+Prompt 46592/258049 tokens at 144.3 tok/s
+Prompt 47104/258049 tokens at 144.2 tok/s
+Prompt 47616/258049 tokens at 144.0 tok/s
+Prompt 48128/258049 tokens at 143.8 tok/s
+Prompt 48640/258049 tokens at 143.7 tok/s
+Prompt 49152/258049 tokens at 143.5 tok/s
+Prompt 49664/258049 tokens at 143.4 tok/s
+Prompt 50176/258049 tokens at 143.2 tok/s
+Prompt 50688/258049 tokens at 143.0 tok/s
+Prompt 51200/258049 tokens at 142.9 tok/s
+Prompt 51712/258049 tokens at 142.7 tok/s
+Prompt 52224/258049 tokens at 142.6 tok/s
+Prompt 52736/258049 tokens at 142.4 tok/s
+Prompt 53248/258049 tokens at 142.2 tok/s
+Prompt 53760/258049 tokens at 142.1 tok/s
+Prompt 54272/258049 tokens at 141.9 tok/s
+Prompt 54784/258049 tokens at 141.8 tok/s
+Prompt 55296/258049 tokens at 141.6 tok/s
+Prompt 55808/258049 tokens at 141.5 tok/s
+Prompt 56320/258049 tokens at 141.3 tok/s
+Prompt 56832/258049 tokens at 141.2 tok/s
+Prompt 57344/258049 tokens at 141.0 tok/s
+Prompt 57856/258049 tokens at 140.8 tok/s
+Prompt 58368/258049 tokens at 140.7 tok/s
+Prompt 58880/258049 tokens at 140.5 tok/s
+Prompt 59392/258049 tokens at 140.4 tok/s
+Prompt 59904/258049 tokens at 140.2 tok/s
+Prompt 60416/258049 tokens at 140.1 tok/s
+Prompt 60928/258049 tokens at 139.9 tok/s
+Prompt 61440/258049 tokens at 139.8 tok/s
+Prompt 61952/258049 tokens at 139.6 tok/s
+Prompt 62464/258049 tokens at 139.5 tok/s
+Prompt 62976/258049 tokens at 139.3 tok/s
+Prompt 63488/258049 tokens at 139.2 tok/s
+Prompt 64000/258049 tokens at 139.0 tok/s
+Prompt 64512/258049 tokens at 138.9 tok/s
+Prompt 65024/258049 tokens at 138.7 tok/s
+Prompt 65536/258049 tokens at 138.6 tok/s
+Prompt 66048/258049 tokens at 138.4 tok/s
+Prompt 66560/258049 tokens at 138.3 tok/s
+Prompt 67072/258049 tokens at 138.1 tok/s
+Prompt 67584/258049 tokens at 138.0 tok/s
+Prompt 68096/258049 tokens at 137.8 tok/s
+Prompt 68608/258049 tokens at 137.7 tok/s
+Prompt 69120/258049 tokens at 137.5 tok/s
+Prompt 69632/258049 tokens at 137.4 tok/s
+Prompt 70144/258049 tokens at 137.2 tok/s
+Prompt 70656/258049 tokens at 137.1 tok/s
+Prompt 71168/258049 tokens at 136.9 tok/s
+Prompt 71680/258049 tokens at 136.8 tok/s
+Prompt 72192/258049 tokens at 136.6 tok/s
+Prompt 72704/258049 tokens at 136.5 tok/s
+Prompt 73216/258049 tokens at 136.3 tok/s
+Prompt 73728/258049 tokens at 136.2 tok/s
+Prompt 74240/258049 tokens at 136.1 tok/s
+Prompt 74752/258049 tokens at 135.9 tok/s
+Prompt 75264/258049 tokens at 135.8 tok/s
+Prompt 75776/258049 tokens at 135.6 tok/s
+Prompt 76288/258049 tokens at 135.5 tok/s
+Prompt 76800/258049 tokens at 135.3 tok/s
+Prompt 77312/258049 tokens at 135.2 tok/s
+Prompt 77824/258049 tokens at 135.1 tok/s
+Prompt 78336/258049 tokens at 134.9 tok/s
+Prompt 78848/258049 tokens at 134.8 tok/s
+Prompt 79360/258049 tokens at 134.6 tok/s
+Prompt 79872/258049 tokens at 134.5 tok/s
+Prompt 80384/258049 tokens at 134.3 tok/s
+Prompt 80896/258049 tokens at 134.2 tok/s
+Prompt 81408/258049 tokens at 134.1 tok/s
+Prompt 81920/258049 tokens at 133.9 tok/s
+Prompt 82432/258049 tokens at 133.8 tok/s
+Prompt 82944/258049 tokens at 133.6 tok/s
+Prompt 83456/258049 tokens at 133.5 tok/s
+Prompt 83968/258049 tokens at 133.3 tok/s
+Prompt 84480/258049 tokens at 133.2 tok/s
+Prompt 84992/258049 tokens at 133.1 tok/s
+Prompt 85504/258049 tokens at 132.9 tok/s
+Prompt 86016/258049 tokens at 132.8 tok/s
+Prompt 86528/258049 tokens at 132.7 tok/s
+Prompt 87040/258049 tokens at 132.5 tok/s
+Prompt 87552/258049 tokens at 132.4 tok/s
+Prompt 88064/258049 tokens at 132.2 tok/s
+Prompt 88576/258049 tokens at 132.1 tok/s
+Prompt 89088/258049 tokens at 132.0 tok/s
+Prompt 89600/258049 tokens at 131.8 tok/s
+Prompt 90112/258049 tokens at 131.7 tok/s
+Prompt 90624/258049 tokens at 131.6 tok/s
+Prompt 91136/258049 tokens at 131.4 tok/s
+Prompt 91648/258049 tokens at 131.3 tok/s
+Prompt 92160/258049 tokens at 131.2 tok/s
+Prompt 92672/258049 tokens at 131.0 tok/s
+Prompt 93184/258049 tokens at 130.9 tok/s
+Prompt 93696/258049 tokens at 130.7 tok/s
+Prompt 94208/258049 tokens at 130.6 tok/s
+Prompt 94720/258049 tokens at 130.5 tok/s
+Prompt 95232/258049 tokens at 130.3 tok/s
+Prompt 95744/258049 tokens at 130.2 tok/s
+Prompt 96256/258049 tokens at 130.1 tok/s
+Prompt 96768/258049 tokens at 129.9 tok/s
+Prompt 97280/258049 tokens at 129.8 tok/s
+Prompt 97792/258049 tokens at 129.7 tok/s
+Prompt 98304/258049 tokens at 129.5 tok/s
+Prompt 98816/258049 tokens at 129.4 tok/s
+Prompt 99328/258049 tokens at 129.3 tok/s
+Prompt 99840/258049 tokens at 129.2 tok/s
+Prompt 100352/258049 tokens at 129.0 tok/s
+Prompt 100864/258049 tokens at 128.9 tok/s
+Prompt 101376/258049 tokens at 128.8 tok/s
+Prompt 101888/258049 tokens at 128.6 tok/s
+Prompt 102400/258049 tokens at 128.5 tok/s
+Prompt 102912/258049 tokens at 128.4 tok/s
+Prompt 103424/258049 tokens at 128.2 tok/s
+Prompt 103936/258049 tokens at 128.1 tok/s
+Prompt 104448/258049 tokens at 128.0 tok/s
+Prompt 104960/258049 tokens at 127.9 tok/s
+Prompt 105472/258049 tokens at 127.7 tok/s
+Prompt 105984/258049 tokens at 127.6 tok/s
+Prompt 106496/258049 tokens at 127.5 tok/s
+Prompt 107008/258049 tokens at 127.3 tok/s
+Prompt 107520/258049 tokens at 127.2 tok/s
+Prompt 108032/258049 tokens at 127.1 tok/s
+Prompt 108544/258049 tokens at 127.0 tok/s
+Prompt 109056/258049 tokens at 126.8 tok/s
+Prompt 109568/258049 tokens at 126.7 tok/s
+Prompt 110080/258049 tokens at 126.6 tok/s
+Prompt 110592/258049 tokens at 126.5 tok/s
+Prompt 111104/258049 tokens at 126.3 tok/s
+Prompt 111616/258049 tokens at 126.2 tok/s
+Prompt 112128/258049 tokens at 126.1 tok/s
+Prompt 112640/258049 tokens at 126.0 tok/s
+Prompt 113152/258049 tokens at 125.8 tok/s
+Prompt 113664/258049 tokens at 125.7 tok/s
+Prompt 114176/258049 tokens at 125.6 tok/s
+Prompt 114688/258049 tokens at 125.5 tok/s
+Prompt 115200/258049 tokens at 125.3 tok/s
+Prompt 115712/258049 tokens at 125.2 tok/s
+Prompt 116224/258049 tokens at 125.1 tok/s
+Prompt 116736/258049 tokens at 125.0 tok/s
+Prompt 117248/258049 tokens at 124.8 tok/s
+Prompt 117760/258049 tokens at 124.7 tok/s
+Prompt 118272/258049 tokens at 124.6 tok/s
+Prompt 118784/258049 tokens at 124.5 tok/s
+Prompt 119296/258049 tokens at 124.3 tok/s
+Prompt 119808/258049 tokens at 124.2 tok/s
+Prompt 120320/258049 tokens at 124.1 tok/s
+Prompt 120832/258049 tokens at 124.0 tok/s
+Prompt 121344/258049 tokens at 123.9 tok/s
+Prompt 121856/258049 tokens at 123.7 tok/s
+Prompt 122368/258049 tokens at 123.6 tok/s
+Prompt 122880/258049 tokens at 123.5 tok/s
+Prompt 123392/258049 tokens at 123.4 tok/s
+Prompt 123904/258049 tokens at 123.3 tok/s
+Prompt 124416/258049 tokens at 123.1 tok/s
+Prompt 124928/258049 tokens at 123.0 tok/s
+Prompt 125440/258049 tokens at 122.9 tok/s
+Prompt 125952/258049 tokens at 122.8 tok/s
+Prompt 126464/258049 tokens at 122.7 tok/s
+Prompt 126976/258049 tokens at 122.5 tok/s
+Prompt 127488/258049 tokens at 122.4 tok/s
+Prompt 128000/258049 tokens at 122.3 tok/s
+Prompt 128512/258049 tokens at 122.2 tok/s
+Prompt 129024/258049 tokens at 122.1 tok/s
+Prompt 129536/258049 tokens at 122.0 tok/s
+Prompt 130048/258049 tokens at 121.8 tok/s
+Prompt 130560/258049 tokens at 121.7 tok/s
+Prompt 131072/258049 tokens at 121.6 tok/s
+Prompt 131584/258049 tokens at 121.5 tok/s
+Prompt 132096/258049 tokens at 121.4 tok/s
+Prompt 132608/258049 tokens at 121.3 tok/s
+Prompt 133120/258049 tokens at 121.1 tok/s
+Prompt 133632/258049 tokens at 121.0 tok/s
+Prompt 134144/258049 tokens at 120.9 tok/s
+Prompt 134656/258049 tokens at 120.8 tok/s
+Prompt 135168/258049 tokens at 120.7 tok/s
+Prompt 135680/258049 tokens at 120.6 tok/s
+Prompt 136192/258049 tokens at 120.4 tok/s
+Prompt 136704/258049 tokens at 120.3 tok/s
+Prompt 137216/258049 tokens at 120.2 tok/s
+Prompt 137728/258049 tokens at 120.1 tok/s
+Prompt 138240/258049 tokens at 120.0 tok/s
+Prompt 138752/258049 tokens at 119.9 tok/s
+Prompt 139264/258049 tokens at 119.8 tok/s
+Prompt 139776/258049 tokens at 119.6 tok/s
+Prompt 140288/258049 tokens at 119.5 tok/s
+Prompt 140800/258049 tokens at 119.4 tok/s
+Prompt 141312/258049 tokens at 119.3 tok/s
+Prompt 141824/258049 tokens at 119.2 tok/s
+Prompt 142336/258049 tokens at 119.1 tok/s
+Prompt 142848/258049 tokens at 119.0 tok/s
+Prompt 143360/258049 tokens at 118.9 tok/s
+Prompt 143872/258049 tokens at 118.8 tok/s
+Prompt 144384/258049 tokens at 118.6 tok/s
+Prompt 144896/258049 tokens at 118.5 tok/s
+Prompt 145408/258049 tokens at 118.4 tok/s
+Prompt 145920/258049 tokens at 118.3 tok/s
+Prompt 146432/258049 tokens at 118.2 tok/s
+Prompt 146944/258049 tokens at 118.1 tok/s
+Prompt 147456/258049 tokens at 118.0 tok/s
+Prompt 147968/258049 tokens at 117.9 tok/s
+Prompt 148480/258049 tokens at 117.8 tok/s
+Prompt 148992/258049 tokens at 117.7 tok/s
+Prompt 149504/258049 tokens at 117.5 tok/s
+Prompt 150016/258049 tokens at 117.4 tok/s
+Prompt 150528/258049 tokens at 117.3 tok/s
+Prompt 151040/258049 tokens at 117.2 tok/s
+Prompt 151552/258049 tokens at 117.1 tok/s
+Prompt 152064/258049 tokens at 117.0 tok/s
+Prompt 152576/258049 tokens at 116.9 tok/s
+Prompt 153088/258049 tokens at 116.8 tok/s
+Prompt 153600/258049 tokens at 116.7 tok/s
+Prompt 154112/258049 tokens at 116.6 tok/s
+Prompt 154624/258049 tokens at 116.5 tok/s
+Prompt 155136/258049 tokens at 116.4 tok/s
+Prompt 155648/258049 tokens at 116.3 tok/s
+Prompt 156160/258049 tokens at 116.2 tok/s
+Prompt 156672/258049 tokens at 116.0 tok/s
+Prompt 157184/258049 tokens at 115.9 tok/s
+Prompt 157696/258049 tokens at 115.8 tok/s
+Prompt 158208/258049 tokens at 115.7 tok/s
+Prompt 158720/258049 tokens at 115.6 tok/s
+Prompt 159232/258049 tokens at 115.5 tok/s
+Prompt 159744/258049 tokens at 115.4 tok/s
+Prompt 160256/258049 tokens at 115.3 tok/s
+Prompt 160768/258049 tokens at 115.2 tok/s
+Prompt 161280/258049 tokens at 115.1 tok/s
+Prompt 161792/258049 tokens at 115.0 tok/s
+Prompt 162304/258049 tokens at 114.9 tok/s
+Prompt 162816/258049 tokens at 114.8 tok/s
+Prompt 163328/258049 tokens at 114.7 tok/s
+Prompt 163840/258049 tokens at 114.6 tok/s
+Prompt 164352/258049 tokens at 114.5 tok/s
+Prompt 164864/258049 tokens at 114.4 tok/s
+Prompt 165376/258049 tokens at 114.3 tok/s
+Prompt 165888/258049 tokens at 114.2 tok/s
+Prompt 166400/258049 tokens at 114.1 tok/s
+Prompt 166912/258049 tokens at 114.0 tok/s
+Prompt 167424/258049 tokens at 113.9 tok/s
+Prompt 167936/258049 tokens at 113.8 tok/s
+Prompt 168448/258049 tokens at 113.7 tok/s
+Prompt 168960/258049 tokens at 113.6 tok/s
+Prompt 169472/258049 tokens at 113.5 tok/s
+Prompt 169984/258049 tokens at 113.4 tok/s
+Prompt 170496/258049 tokens at 113.3 tok/s
+Prompt 171008/258049 tokens at 113.2 tok/s
+Prompt 171520/258049 tokens at 113.1 tok/s
+Prompt 172032/258049 tokens at 113.0 tok/s
+Prompt 172544/258049 tokens at 112.9 tok/s
+Prompt 173056/258049 tokens at 112.8 tok/s
+Prompt 173568/258049 tokens at 112.7 tok/s
+Prompt 174080/258049 tokens at 112.6 tok/s
+Prompt 174592/258049 tokens at 112.5 tok/s
+Prompt 175104/258049 tokens at 112.4 tok/s
+Prompt 175616/258049 tokens at 112.3 tok/s
+Prompt 176128/258049 tokens at 112.2 tok/s
+Prompt 176640/258049 tokens at 112.1 tok/s
+Prompt 177152/258049 tokens at 112.0 tok/s
+Prompt 177664/258049 tokens at 111.9 tok/s
+Prompt 178176/258049 tokens at 111.8 tok/s
+Prompt 178688/258049 tokens at 111.7 tok/s
+Prompt 179200/258049 tokens at 111.6 tok/s
+Prompt 179712/258049 tokens at 111.5 tok/s
+Prompt 180224/258049 tokens at 111.4 tok/s
+Prompt 180736/258049 tokens at 111.3 tok/s
+Prompt 181248/258049 tokens at 111.2 tok/s
+Prompt 181760/258049 tokens at 111.1 tok/s
+Prompt 182272/258049 tokens at 111.0 tok/s
+Prompt 182784/258049 tokens at 110.9 tok/s
+Prompt 183296/258049 tokens at 110.8 tok/s
+Prompt 183808/258049 tokens at 110.7 tok/s
+Prompt 184320/258049 tokens at 110.6 tok/s
+Prompt 184832/258049 tokens at 110.5 tok/s
+Prompt 185344/258049 tokens at 110.4 tok/s
+Prompt 185856/258049 tokens at 110.3 tok/s
+Prompt 186368/258049 tokens at 110.2 tok/s
+Prompt 186880/258049 tokens at 110.1 tok/s
+Prompt 187392/258049 tokens at 110.0 tok/s
+Prompt 187904/258049 tokens at 109.9 tok/s
+Prompt 188416/258049 tokens at 109.8 tok/s
+Prompt 188928/258049 tokens at 109.7 tok/s
+Prompt 189440/258049 tokens at 109.7 tok/s
+Prompt 189952/258049 tokens at 109.6 tok/s
+Prompt 190464/258049 tokens at 109.5 tok/s
+Prompt 190976/258049 tokens at 109.4 tok/s
+Prompt 191488/258049 tokens at 109.3 tok/s
+Prompt 192000/258049 tokens at 109.2 tok/s
+Prompt 192512/258049 tokens at 109.1 tok/s
+Prompt 193024/258049 tokens at 109.0 tok/s
+Prompt 193536/258049 tokens at 108.9 tok/s
+Prompt 194048/258049 tokens at 108.8 tok/s
+Prompt 194560/258049 tokens at 108.7 tok/s
+Prompt 195072/258049 tokens at 108.6 tok/s
+Prompt 195584/258049 tokens at 108.5 tok/s
+Prompt 196096/258049 tokens at 108.4 tok/s
+Prompt 196608/258049 tokens at 108.3 tok/s
+Prompt 197120/258049 tokens at 108.3 tok/s
+Prompt 197632/258049 tokens at 108.2 tok/s
+Prompt 198144/258049 tokens at 108.1 tok/s
+Prompt 198656/258049 tokens at 108.0 tok/s
+Prompt 199168/258049 tokens at 107.9 tok/s
+Prompt 199680/258049 tokens at 107.8 tok/s
+Prompt 200192/258049 tokens at 107.7 tok/s
+Prompt 200704/258049 tokens at 107.6 tok/s
+Prompt 201216/258049 tokens at 107.5 tok/s
+Prompt 201728/258049 tokens at 107.4 tok/s
+Prompt 202240/258049 tokens at 107.3 tok/s
+Prompt 202752/258049 tokens at 107.3 tok/s
+Prompt 203264/258049 tokens at 107.2 tok/s
+Prompt 203776/258049 tokens at 107.1 tok/s
+Prompt 204288/258049 tokens at 107.0 tok/s
+Prompt 204800/258049 tokens at 106.9 tok/s
+Prompt 205312/258049 tokens at 106.8 tok/s
+Prompt 205824/258049 tokens at 106.7 tok/s
+Prompt 206336/258049 tokens at 106.6 tok/s
+Prompt 206848/258049 tokens at 106.5 tok/s
+Prompt 207360/258049 tokens at 106.4 tok/s
+Prompt 207872/258049 tokens at 106.4 tok/s
+Prompt 208384/258049 tokens at 106.3 tok/s
+Prompt 208896/258049 tokens at 106.2 tok/s
+Prompt 209408/258049 tokens at 106.1 tok/s
+Prompt 209920/258049 tokens at 106.0 tok/s
+Prompt 210432/258049 tokens at 105.9 tok/s
+Prompt 210944/258049 tokens at 105.8 tok/s
+Prompt 211456/258049 tokens at 105.7 tok/s
+Prompt 211968/258049 tokens at 105.7 tok/s
+Prompt 212480/258049 tokens at 105.6 tok/s
+Prompt 212992/258049 tokens at 105.5 tok/s
+Prompt 213504/258049 tokens at 105.4 tok/s
+Prompt 214016/258049 tokens at 105.3 tok/s
+Prompt 214528/258049 tokens at 105.2 tok/s
+Prompt 215040/258049 tokens at 105.1 tok/s
+Prompt 215552/258049 tokens at 105.0 tok/s
+Prompt 216064/258049 tokens at 105.0 tok/s
+Prompt 216576/258049 tokens at 104.9 tok/s
+Prompt 217088/258049 tokens at 104.8 tok/s
+Prompt 217600/258049 tokens at 104.7 tok/s
+Prompt 218112/258049 tokens at 104.6 tok/s
+Prompt 218624/258049 tokens at 104.5 tok/s
+Prompt 219136/258049 tokens at 104.4 tok/s
+Prompt 219648/258049 tokens at 104.4 tok/s
+Prompt 220160/258049 tokens at 104.3 tok/s
+Prompt 220672/258049 tokens at 104.2 tok/s
+Prompt 221184/258049 tokens at 104.1 tok/s
+Prompt 221696/258049 tokens at 104.0 tok/s
+Prompt 222208/258049 tokens at 103.9 tok/s
+Prompt 222720/258049 tokens at 103.9 tok/s
+Prompt 223232/258049 tokens at 103.8 tok/s
+Prompt 223744/258049 tokens at 103.7 tok/s
+Prompt 224256/258049 tokens at 103.6 tok/s
+Prompt 224768/258049 tokens at 103.5 tok/s
+Prompt 225280/258049 tokens at 103.4 tok/s
+Prompt 225792/258049 tokens at 103.3 tok/s
+Prompt 226304/258049 tokens at 103.3 tok/s
+Prompt 226816/258049 tokens at 103.2 tok/s
+Prompt 227328/258049 tokens at 103.1 tok/s
+Prompt 227840/258049 tokens at 103.0 tok/s
+Prompt 228352/258049 tokens at 102.9 tok/s
+Prompt 228864/258049 tokens at 102.8 tok/s
+Prompt 229376/258049 tokens at 102.8 tok/s
+Prompt 229888/258049 tokens at 102.7 tok/s
+Prompt 230400/258049 tokens at 102.6 tok/s
+Prompt 230912/258049 tokens at 102.5 tok/s
+Prompt 231424/258049 tokens at 102.4 tok/s
+Prompt 231936/258049 tokens at 102.3 tok/s
+Prompt 232448/258049 tokens at 102.3 tok/s
+Prompt 232960/258049 tokens at 102.2 tok/s
+Prompt 233472/258049 tokens at 102.1 tok/s
+Prompt 233984/258049 tokens at 102.0 tok/s
+Prompt 234496/258049 tokens at 101.9 tok/s
+Prompt 235008/258049 tokens at 101.9 tok/s
+Prompt 235520/258049 tokens at 101.8 tok/s
+Prompt 236032/258049 tokens at 101.7 tok/s
+Prompt 236544/258049 tokens at 101.6 tok/s
+Prompt 237056/258049 tokens at 101.5 tok/s
+Prompt 237568/258049 tokens at 101.4 tok/s
+Prompt 238080/258049 tokens at 101.4 tok/s
+Prompt 238592/258049 tokens at 101.3 tok/s
+Prompt 239104/258049 tokens at 101.2 tok/s
+Prompt 239616/258049 tokens at 101.1 tok/s
+Prompt 240128/258049 tokens at 101.0 tok/s
+Prompt 240640/258049 tokens at 101.0 tok/s
+Prompt 241152/258049 tokens at 100.9 tok/s
+Prompt 241664/258049 tokens at 100.8 tok/s
+Prompt 242176/258049 tokens at 100.7 tok/s
+Prompt 242688/258049 tokens at 100.6 tok/s
+Prompt 243200/258049 tokens at 100.6 tok/s
+Prompt 243712/258049 tokens at 100.5 tok/s
+Prompt 244224/258049 tokens at 100.4 tok/s
+Prompt 244736/258049 tokens at 100.3 tok/s
+Prompt 245248/258049 tokens at 100.2 tok/s
+Prompt 245760/258049 tokens at 100.2 tok/s
+Prompt 246272/258049 tokens at 100.1 tok/s
+Prompt 246784/258049 tokens at 100.0 tok/s
+Prompt 247296/258049 tokens at 99.9 tok/s
+Prompt 247808/258049 tokens at 99.8 tok/s
+Prompt 248320/258049 tokens at 99.8 tok/s
+Prompt 248832/258049 tokens at 99.7 tok/s
+Prompt 249344/258049 tokens at 99.6 tok/s
+Prompt 249856/258049 tokens at 99.5 tok/s
+Prompt 250368/258049 tokens at 99.5 tok/s
+Prompt 250880/258049 tokens at 99.4 tok/s
+Prompt 251392/258049 tokens at 99.3 tok/s
+Prompt 251904/258049 tokens at 99.2 tok/s
+Prompt 252416/258049 tokens at 99.1 tok/s
+Prompt 252928/258049 tokens at 99.1 tok/s
+Prompt 253440/258049 tokens at 99.0 tok/s
+Prompt 253952/258049 tokens at 98.9 tok/s
+Prompt 254464/258049 tokens at 98.8 tok/s
+Prompt 254976/258049 tokens at 98.8 tok/s
+Prompt 255488/258049 tokens at 98.7 tok/s
+Prompt 256000/258049 tokens at 98.6 tok/s
+Prompt 256512/258049 tokens at 98.5 tok/s
+Prompt 257024/258049 tokens at 98.5 tok/s
+Prompt 257536/258049 tokens at 98.4 tok/s
+Prompt 258048/258049 tokens at 98.3 tok/s
+Prompt processed in 2625.12s at 98.3 tok/s
+Generated 15 tokens at 3.9 tok/s
+INFO:     127.0.0.1:51282 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (258111 tokens, 258064 reused)
+Prompt processed in 1.05s at 44.8 tok/s
+Generated 128 tokens at 15.0 tok/s
+INFO:     127.0.0.1:51283 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort off
+Reading prompt (258118 tokens, 258064 reused)
+Prompt processed in 1.08s at 50.0 tok/s
+Generated 192 tokens at 11.5 tok/s
+INFO:     127.0.0.1:51284 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort off
+Reading prompt (258120 tokens, 258064 reused)
+Prompt processed in 1.08s at 51.7 tok/s
+Generated 192 tokens at 18.4 tok/s
+INFO:     127.0.0.1:51288 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort off
+Reading prompt (258119 tokens, 258064 reused)
+Prompt processed in 1.08s at 50.8 tok/s
+Generated 192 tokens at 13.0 tok/s
+INFO:     127.0.0.1:51291 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort off
+Reading prompt (258118 tokens, 258064 reused)
+Prompt processed in 1.08s at 50.0 tok/s
+Generated 192 tokens at 10.0 tok/s
+INFO:     127.0.0.1:51294 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort off
+Reading prompt (258126 tokens, 258064 reused)
+Prompt processed in 1.15s at 54.1 tok/s
+Generated 192 tokens at 25.6 tok/s
+INFO:     127.0.0.1:51295 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort off
+Reading prompt (258116 tokens, 258064 reused)
+Prompt processed in 1.08s at 48.0 tok/s
+Generated 192 tokens at 17.5 tok/s
+INFO:     127.0.0.1:51296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort off
+Reading prompt (258126 tokens, 258064 reused)
+Prompt processed in 1.15s at 53.9 tok/s
+Generated 192 tokens at 9.5 tok/s
+INFO:     127.0.0.1:51299 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 192 tokens, effort off
+Reading prompt (258116 tokens, 258064 reused)
+Prompt processed in 1.08s at 48.1 tok/s
+Generated 192 tokens at 18.4 tok/s
+INFO:     127.0.0.1:51300 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258064 reused)
+Prompt processed in 1.04s at 45.0 tok/s
+Generated 14 tokens at 4.5 tok/s
+INFO:     127.0.0.1:51301 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258064 reused)
+Prompt processed in 1.04s at 45.0 tok/s
+Generated 16 tokens at 4.0 tok/s
+INFO:     127.0.0.1:51302 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258064 reused)
+Prompt processed in 1.05s at 44.9 tok/s
+Generated 17 tokens at 4.8 tok/s
+INFO:     127.0.0.1:51303 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258064 reused)
+Prompt processed in 1.04s at 45.0 tok/s
+Generated 14 tokens at 3.7 tok/s
+INFO:     127.0.0.1:51304 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 961 tokens, effort off
+Reading prompt (258989 tokens, 258064 reused)
+Prompt 258576/258989 tokens at 70.7 tok/s
+Prompt processed in 13.54s at 68.3 tok/s
+Generated 869 tokens at 57.9 tok/s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [6500]

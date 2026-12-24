@@ -1,0 +1,5 @@
+{"at": "2026-12-24T09:21:59+00:00", "pressure": 1, "swap_mib": 789.31, "swap_out": 2099314688, "wired": 1526644736, "compressed": 1113604096, "ac": true}
+{"at": "2026-12-24T09:22:19+00:00", "pressure": 1, "swap_mib": 789.31, "swap_out": 2099314688, "wired": 20734574592, "compressed": 1113292800, "ac": true}
+{"at": "2026-12-24T09:22:39+00:00", "pressure": 1, "swap_mib": 789.31, "swap_out": 2099314688, "wired": 23461462016, "compressed": 1111556096, "ac": true}
+{"at": "2026-12-24T09:22:59+00:00", "pressure": 1, "swap_mib": 789.31, "swap_out": 2099314688, "wired": 23734534144, "compressed": 1111490560, "ac": true}
+{"at": "2026-12-24T09:23:19+00:00", "pressure": 1, "swap_mib": 789.31, "swap_out": 2099314688, "wired": 22980870144, "compressed": 1111490560, "ac": true}

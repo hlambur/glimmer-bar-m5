@@ -1,0 +1,27 @@
+experiments/copy128-21 default 51611 pid 7308
+experiments/copy128-21 warm 19 (0 cached) + 32, first 4.054s, total 4.934s, 35.24 tok/s 
+experiments/copy128-21 fileedit 921 (0 cached) + 868, first 5.480s, total 12.062s, 131.74 tok/s pass
+experiments/copy256-21 default 51624 pid 7315
+experiments/copy256-21 warm 19 (0 cached) + 32, first 4.216s, total 5.129s, 33.96 tok/s 
+experiments/copy256-21 fileedit 921 (0 cached) + 868, first 5.486s, total 12.712s, 119.98 tok/s pass
+experiments/copy512-21 default 51638 pid 7318
+experiments/copy512-21 warm 19 (0 cached) + 32, first 4.259s, total 5.131s, 35.56 tok/s 
+experiments/copy512-21 fileedit 921 (0 cached) + 868, first 5.483s, total 14.236s, 99.06 tok/s pass
+experiments/copy256-22 default 51651 pid 7321
+experiments/copy256-22 warm 19 (0 cached) + 32, first 4.127s, total 4.999s, 35.59 tok/s 
+experiments/copy256-22 fileedit 925 (0 cached) + 869, first 5.484s, total 12.415s, 125.23 tok/s pass
+experiments/copy512-22 default 51667 pid 7322
+experiments/copy512-22 warm 19 (0 cached) + 32, first 4.250s, total 5.169s, 33.73 tok/s 
+experiments/copy512-22 fileedit 925 (0 cached) + 869, first 5.494s, total 12.410s, 125.50 tok/s pass
+experiments/copy128-22 default 51682 pid 7323
+experiments/copy128-22 warm 19 (0 cached) + 32, first 4.121s, total 5.046s, 33.53 tok/s 
+experiments/copy128-22 fileedit 925 (0 cached) + 869, first 5.494s, total 12.621s, 121.80 tok/s pass
+experiments/copy512-23 default 51695 pid 7324
+experiments/copy512-23 warm 19 (0 cached) + 32, first 4.187s, total 5.109s, 33.63 tok/s 
+experiments/copy512-23 fileedit 929 (0 cached) + 869, first 5.581s, total 12.219s, 130.76 tok/s pass
+experiments/copy128-23 default 51708 pid 7326
+experiments/copy128-23 warm 19 (0 cached) + 32, first 4.154s, total 5.085s, 33.27 tok/s 
+experiments/copy128-23 fileedit 929 (0 cached) + 869, first 5.583s, total 12.460s, 126.21 tok/s pass
+experiments/copy256-23 default 51721 pid 7327
+experiments/copy256-23 warm 19 (0 cached) + 32, first 4.284s, total 5.156s, 35.55 tok/s 
+experiments/copy256-23 fileedit 929 (0 cached) + 869, first 5.581s, total 12.316s, 128.86 tok/s pass

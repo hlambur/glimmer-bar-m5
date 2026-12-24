@@ -1,0 +1,86 @@
+"""Use real MLX arrays to exercise rewinds, retries and temporary edit history."""
+
+from collections import deque
+import sys, unittest
+from pathlib import Path
+import numpy as np
+import mlx.core as mx
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "runtime"))
+import glimmer
+from buffer_kv import extend
+from rolling_archive import FileArchive
+
+
+def tensor(seq):
+    return mx.array(list(seq), dtype=mx.float16).reshape(1, 1, -1, 1) + mx.arange(
+        8, dtype=mx.float16
+    ).reshape(1, 2, 1, 4)
+
+
+def history(end):
+    return extend(None, (tensor(range(end)), tensor(range(end, 2 * end))), 256)
+
+
+class LongCache(unittest.TestCase):
+    def test_strided_round_trip(self):
+        a = FileArchive(list(range(45)), 8, mx)
+        global_kv = history(45)
+        for i in range(9, 46, 9):
+            local = tensor(range(max(0, i - 16), i))
+            kv = {0: (local, local + 2), 1: (local - 1, local + 8), 3: global_kv.shorter(i)}
+            a.capture(i, kv, True)
+        a.finish(kv)
+        self.addCleanup(a.file.close)
+        restored = a.recover(24)
+        self.assertEqual(restored[3].end, 24)
+        for t, delta in zip(restored[0] + restored[1], (0, 2, -1, 8)):
+            np.testing.assert_array_equal(np.array(t), np.array(tensor(range(17, 24)) + delta))
+
+    def test_restoring_39_layers_only_allocates_one_window(self):
+        # A strided NumPy-to-MLX conversion can copy the entire packed backing
+        # allocation for each of 78 tensors. Measure real device allocations.
+        a = FileArchive(list(range(128)), 128, mx)
+        x = mx.ones((1, 2, 128, 128), dtype=mx.float16)
+        layers = {i: (x, x) for i in range(52) if i % 4 != 3}
+        a.capture(128, layers, True)
+        self.addCleanup(a.file.close)
+        mx.synchronize()
+        before = mx.get_active_memory()
+        data = a.recover(128)
+        mx.eval(data)
+        used = mx.get_active_memory() - before
+        self.assertEqual(len(data), 39)
+        self.assertLess(used, 12 * 1024**2, f"Recovered 5 MiB used {used / 2**20:.1f} MiB")
+
+    def test_rewind_releases_future_snapshots_before_overwrite(self):
+        self.assertTrue(
+            hasattr(glimmer, "own_prefix"),
+            "Large edited prefixes currently copy every global key and value",
+        )
+        full = history(140)
+        base = full.shorter(87)
+        anchor = (list(range(87)), {3: base}, [mx.arange(87)], {}, (75, {}, [mx.arange(75)]))
+        latest = (list(range(140)), {3: full}, [], {})
+        saved = deque([[anchor, latest, None]], maxlen=2)
+        prefix = {"entries": saved}
+        cache = {3: base}
+        glimmer.own_prefix(prefix, cache, 87)
+        new = extend(cache[3], (tensor([777]), tensor([778])), 256)
+        self.assertIs(new.storage, full.storage)
+        self.assertEqual(new.view()[0][0, 0, -1, 0].item(), 777)
+        for entry in saved:
+            for point in filter(None, entry):
+                self.assertLessEqual(len(point[0]), 87)
+        self.assertNotEqual(glimmer.cached_prefix(list(range(145)), saved, None)[0], 140)
+
+    def test_do_not_overwrite_system_or_other_live_snapshots(self):
+        self.assertTrue(hasattr(glimmer, "own_prefix"))
+        full = history(120)
+        earlier = full.shorter(100)
+        system = (list(range(120)), {3: full}, [], {})
+        cache = {3: earlier}
+        glimmer.own_prefix({"entries": deque(), "system": system}, cache, 100)
+        edited = extend(cache[3], (tensor([999]), tensor([997])), 256)
+        self.assertIsNot(edited.storage, full.storage)
+        self.assertEqual(full.view()[0][0, 0, 100, 0].item(), 100)

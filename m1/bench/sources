@@ -1,0 +1,19 @@
+#!/bin/sh
+# Fetch benchmark references only. The installed server uses neither checkout.
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+mkdir -p "$root/.sources"
+fetch_reference() {
+    target="$root/.sources/$1"
+    if [ ! -e "$target" ]; then
+        git clone --no-checkout "https://github.com/$2.git" "$target"
+        git -C "$target" checkout --detach "$3"
+    fi
+    if [ "$(git -C "$target" rev-parse HEAD)" != "$3" ] || [ -n "$(git -C "$target" status --porcelain --untracked-files=no)" ]; then
+        printf '%s\n' "Unexpected version or local edits in $target. Leaving it unchanged." >&2
+        exit 1
+    fi
+    printf '%s %s\n' "$2" "$3"
+}
+fetch_reference m5 hlambur/glimmer-bar-m5 e7f2dd2524da8061405a91adb356b5468fc345ec
+fetch_reference upstream angeris/glimmer-bar 45b75d239e551c645f639f79b659990fb94f9df9

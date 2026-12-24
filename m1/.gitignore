@@ -1,0 +1,9 @@
+.sources/
+.work/
+.venv/
+.run/
+__pycache__/
+*.pyc
+*.safetensors
+*.gguf
+.DS_Store

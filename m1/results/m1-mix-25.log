@@ -1,0 +1,41 @@
+Glimmer will load on the first chat request.
+INFO:     Started server process [8795]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:52370 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52380 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52381 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Loaded in 3.18 s, 15.01 GiB active
+Reply budget of 32 tokens, effort off
+Reading prompt (19 tokens, 0 reused)
+Read 19 new tokens in 0.240 s (79.2 tok/s, 15.02 GiB active, 15.42 GiB peak)
+Generated 32 tokens at 35.2 tok/s
+INFO:     127.0.0.1:52382 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (2049 tokens, 0 reused)
+  512/2049 tokens (2.966 s, 16.39 GiB peak MLX)
+  1024/2049 tokens (5.962 s, 16.47 GiB peak MLX)
+  1536/2049 tokens (8.988 s, 16.53 GiB peak MLX)
+  2048/2049 tokens (12.046 s, 16.59 GiB peak MLX)
+Read 2049 new tokens in 12.130 s (168.9 tok/s, 15.28 GiB active, 16.59 GiB peak)
+Generated 15 tokens at 36.7 tok/s
+INFO:     127.0.0.1:52383 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (2111 tokens, 2064 reused)
+Read 47 new tokens in 0.375 s (125.4 tok/s, 15.55 GiB active, 16.59 GiB peak)
+Generated 128 tokens at 50.9 tok/s
+INFO:     127.0.0.1:52384 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (55 tokens, 0 reused)
+Read 55 new tokens in 0.400 s (137.6 tok/s, 15.40 GiB active, 16.59 GiB peak)
+Generated 128 tokens at 42.1 tok/s
+INFO:     127.0.0.1:52385 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (42 tokens, 0 reused)
+Read 42 new tokens in 0.357 s (117.8 tok/s, 15.05 GiB active, 16.59 GiB peak)
+Generated 128 tokens at 28.8 tok/s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8795]

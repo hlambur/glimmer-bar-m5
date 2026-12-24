@@ -1,0 +1,47 @@
+Glimmer will load on the first chat request.
+INFO:     Started server process [8763]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:52303 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52313 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52314 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Loaded in 3.20 s, 15.01 GiB active
+Reply budget of 32 tokens, effort off
+Reading prompt (19 tokens, 0 reused)
+Read 19 new tokens in 0.236 s (80.6 tok/s, 15.02 GiB active, 15.42 GiB peak)
+Generated 32 tokens at 35.6 tok/s
+INFO:     127.0.0.1:52317 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (2049 tokens, 0 reused)
+  512/2049 tokens (2.966 s, 16.39 GiB peak MLX)
+  1024/2049 tokens (5.972 s, 16.47 GiB peak MLX)
+  1536/2049 tokens (9.009 s, 16.53 GiB peak MLX)
+  2048/2049 tokens (12.081 s, 16.59 GiB peak MLX)
+Read 2049 new tokens in 12.174 s (168.3 tok/s, 15.28 GiB active, 16.59 GiB peak)
+Generated 13 tokens at 31.4 tok/s
+INFO:     127.0.0.1:52318 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (2109 tokens, 2062 reused)
+Read 47 new tokens in 0.375 s (125.3 tok/s, 15.55 GiB active, 16.59 GiB peak)
+Generated 128 tokens at 46.3 tok/s
+INFO:     127.0.0.1:52319 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (55 tokens, 0 reused)
+Read 55 new tokens in 0.397 s (138.4 tok/s, 15.40 GiB active, 16.59 GiB peak)
+Generated 128 tokens at 42.6 tok/s
+INFO:     127.0.0.1:52320 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (42 tokens, 0 reused)
+Read 42 new tokens in 0.358 s (117.3 tok/s, 15.05 GiB active, 16.59 GiB peak)
+Generated 128 tokens at 28.8 tok/s
+INFO:     127.0.0.1:52321 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 961 tokens, effort off
+Reading prompt (929 tokens, 0 reused)
+  512/929 tokens (2.965 s, 16.59 GiB peak MLX)
+Read 929 new tokens in 5.579 s (166.5 tok/s, 15.14 GiB active, 16.62 GiB peak)
+Generated 869 tokens at 126.3 tok/s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8763]

@@ -1,0 +1,4 @@
+# Keep the runtime fingerprint and benchmark evidence stable on checkout.
+* text eol=lf
+results/** -text
+bench/experiments/*.patch -text whitespace=-blank-at-eol

@@ -1,0 +1,34 @@
+warm 19 0 32 1.429  
+fresh258048 258049 0 15 2444.233 True 3
+follow258048 258111 258064 128 5.621  
+lookup_00_module 258111 258068 17 2.273 False 2
+lookup_00_symbol 258115 258068 18 2.252 True 3
+lookup_01_symbol 258115 258077 15 2.312 True 3
+lookup_01_module 258111 258049 15 2.84 True 3
+lookup_02_module 258111 258078 15 2.392 True 3
+lookup_02_symbol 258115 258049 15 2.935 True 3
+lookup_03_symbol 258115 258077 14 2.354 False 2
+lookup_03_module 258111 258049 15 2.655 False 2
+lookup_04_module 258111 258077 15 2.677 False 1
+lookup_04_symbol 258115 258049 15 3.238 False 1
+lookup_05_symbol 258115 258077 18 2.376 True 3
+lookup_05_module 258111 258049 18 2.725 True 3
+lookup_06_symbol 258115 258068 17 2.443 True 3
+lookup_06_module 258111 258068 17 2.414 True 3
+lookup_07_module 258111 258077 16 2.346 True 3
+lookup_07_symbol 258115 258049 16 2.821 True 3
+lookup_08_symbol 258115 258077 15 2.355 True 3
+lookup_08_module 258111 258049 15 2.843 True 3
+lookup_09_symbol 258115 258068 19 2.466 True 3
+lookup_09_module 258111 258068 19 2.896 True 3
+lookup_10_symbol 258115 258068 17 2.418 True 3
+lookup_10_module 258111 258068 17 3.068 True 3
+lookup_11_module 258111 258077 17 3.044 True 3
+lookup_11_symbol 258115 258049 17 3.355 True 3
+lookup_12_module 258111 258068 16 2.744 True 3
+lookup_12_symbol 258115 258068 16 2.713 True 3
+lookup_00_single 258092 258068 5 1.401 False 0
+installed_edit 258318 258068 190 9.196 True 
+installed_follow 258597 258508 24 2.401 True 
+installed_triage 258261 258068 170 7.78 False 
+installed_tests 258226 258068 185 7.652 True 

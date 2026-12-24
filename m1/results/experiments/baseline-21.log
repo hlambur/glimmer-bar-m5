@@ -1,0 +1,64 @@
+Glimmer will load on the first chat request.
+INFO:     Started server process [3136]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:50150 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50169 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50170 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Reply budget of 32 tokens, effort off
+Reading prompt (19 tokens, 0 reused)
+Prompt processed in 2.53s at 7.5 tok/s
+Generated 32 tokens at 11.3 tok/s
+INFO:     127.0.0.1:50176 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (2049 tokens, 0 reused)
+Prompt 512/2049 tokens at 142.0 tok/s
+Prompt 1024/2049 tokens at 150.2 tok/s
+Prompt 1536/2049 tokens at 152.8 tok/s
+Prompt 2048/2049 tokens at 153.3 tok/s
+Prompt processed in 13.47s at 152.1 tok/s
+Generated 17 tokens at 24.7 tok/s
+INFO:     127.0.0.1:50191 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (2113 tokens, 2066 reused)
+Prompt processed in 0.39s at 119.2 tok/s
+Generated 128 tokens at 41.7 tok/s
+INFO:     127.0.0.1:50200 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (55 tokens, 0 reused)
+Prompt processed in 0.39s at 140.2 tok/s
+Generated 128 tokens at 35.5 tok/s
+INFO:     127.0.0.1:50205 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (42 tokens, 0 reused)
+Prompt processed in 0.36s at 117.1 tok/s
+Generated 128 tokens at 25.0 tok/s
+INFO:     127.0.0.1:50208 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 960 tokens, effort off
+Reading prompt (921 tokens, 0 reused)
+Prompt 512/921 tokens at 160.2 tok/s
+Prompt processed in 5.90s at 156.2 tok/s
+Generated 868 tokens at 123.4 tok/s
+INFO:     127.0.0.1:50224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (702 tokens, 0 reused)
+Prompt 512/702 tokens at 157.8 tok/s
+Prompt processed in 4.52s at 155.2 tok/s
+Generated 118 tokens (40 reasoning) at 47.8 tok/s
+INFO:     127.0.0.1:50231 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 320 tokens, effort low
+Reading prompt (1854 tokens, 640 reused)
+Prompt 1152/1854 tokens at 158.6 tok/s
+Prompt 1664/1854 tokens at 158.2 tok/s
+Prompt processed in 7.77s at 156.3 tok/s
+Generated 68 tokens (46 reasoning) at 39.8 tok/s
+INFO:     127.0.0.1:50241 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort low
+Reading prompt (1892 tokens, 1792 reused)
+Prompt processed in 0.75s at 133.4 tok/s
+Generated 52 tokens (38 reasoning) at 46.7 tok/s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [3136]

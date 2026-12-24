@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd -- "$(dirname -- "$0")"
+offline=
+for option in "$@"; do
+    if [ "$option" = "--offline" ]; then offline=--offline; fi
+done
+uv sync $offline --frozen --no-dev --python 3.13
+exec .venv/bin/python weights.py "$@"

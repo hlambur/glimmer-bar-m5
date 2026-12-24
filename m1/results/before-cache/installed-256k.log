@@ -1,0 +1,909 @@
+Glimmer 1.5 · M1 Max · 262,144 tokens · http://127.0.0.1:8000/v1
+Glimmer will load on the first chat request.
+INFO:     Started server process [7381]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51746 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51747 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51748 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51749 - "GET /v1/models HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Loaded in 2.53 s, 15.01 GiB active
+Reply budget of 128 tokens, effort off
+Reading prompt (27 tokens, 0 reused)
+Read 27 new tokens in 0.292 s (92.4 tok/s, 15.02 GiB active, 15.42 GiB peak)
+Generated 1 token
+INFO:     127.0.0.1:51750 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51751 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (51 tokens, 28 reused)
+Read 23 new tokens in 0.206 s (111.5 tok/s, 15.03 GiB active, 15.42 GiB peak)
+Generated 1 token
+Reply budget of 128 tokens, effort off
+Reading prompt (221 tokens, 0 reused)
+Read 221 new tokens in 1.358 s (162.7 tok/s, 15.06 GiB active, 16.19 GiB peak)
+Generated 6 tokens at 43.8 tok/s
+INFO:     127.0.0.1:51752 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 256 tokens, effort off
+Reading prompt (687 tokens, 0 reused)
+Read 687 new tokens in 4.139 s (166.0 tok/s, 15.16 GiB active, 16.52 GiB peak)
+Generated 40 tokens at 35.2 tok/s
+INFO:     127.0.0.1:51753 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51754 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:51755 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51756 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51758 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51759 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51760 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 32 tokens, effort off
+Reading prompt (19 tokens, 0 reused)
+Read 19 new tokens in 0.229 s (82.8 tok/s, 15.19 GiB active, 16.52 GiB peak)
+Generated 32 tokens at 31.9 tok/s
+INFO:     127.0.0.1:51761 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258049 tokens, 0 reused)
+  512/258049 tokens (2.981 s, 16.52 GiB peak MLX)
+  1024/258049 tokens (5.977 s, 16.52 GiB peak MLX)
+  1536/258049 tokens (9.006 s, 16.54 GiB peak MLX)
+INFO:     127.0.0.1:51762 - "GET /health HTTP/1.1" 200 OK
+  2048/258049 tokens (12.522 s, 16.62 GiB peak MLX)
+  2560/258049 tokens (15.602 s, 16.63 GiB peak MLX)
+  3072/258049 tokens (18.692 s, 16.64 GiB peak MLX)
+  3584/258049 tokens (21.790 s, 16.65 GiB peak MLX)
+  4096/258049 tokens (24.906 s, 16.70 GiB peak MLX)
+  4608/258049 tokens (28.014 s, 16.81 GiB peak MLX)
+  5120/258049 tokens (31.132 s, 16.81 GiB peak MLX)
+  5632/258049 tokens (34.255 s, 16.81 GiB peak MLX)
+  6144/258049 tokens (37.398 s, 16.85 GiB peak MLX)
+  6656/258049 tokens (40.532 s, 16.85 GiB peak MLX)
+  7168/258049 tokens (43.674 s, 16.85 GiB peak MLX)
+  7680/258049 tokens (46.826 s, 16.85 GiB peak MLX)
+  8192/258049 tokens (49.997 s, 16.85 GiB peak MLX)
+  8704/258049 tokens (53.158 s, 16.85 GiB peak MLX)
+  9216/258049 tokens (56.327 s, 16.85 GiB peak MLX)
+  9728/258049 tokens (59.504 s, 16.85 GiB peak MLX)
+  10240/258049 tokens (62.702 s, 16.85 GiB peak MLX)
+  10752/258049 tokens (65.890 s, 16.85 GiB peak MLX)
+  11264/258049 tokens (69.087 s, 16.85 GiB peak MLX)
+  11776/258049 tokens (72.292 s, 16.85 GiB peak MLX)
+  12288/258049 tokens (75.517 s, 16.85 GiB peak MLX)
+  12800/258049 tokens (78.733 s, 16.85 GiB peak MLX)
+  13312/258049 tokens (81.956 s, 16.85 GiB peak MLX)
+  13824/258049 tokens (85.189 s, 16.85 GiB peak MLX)
+  14336/258049 tokens (88.440 s, 16.85 GiB peak MLX)
+  14848/258049 tokens (91.683 s, 16.85 GiB peak MLX)
+  15360/258049 tokens (94.936 s, 16.85 GiB peak MLX)
+  15872/258049 tokens (98.195 s, 16.85 GiB peak MLX)
+  16384/258049 tokens (101.473 s, 16.85 GiB peak MLX)
+  16896/258049 tokens (104.748 s, 16.96 GiB peak MLX)
+  17408/258049 tokens (108.027 s, 17.00 GiB peak MLX)
+  17920/258049 tokens (111.314 s, 17.00 GiB peak MLX)
+  18432/258049 tokens (114.621 s, 17.05 GiB peak MLX)
+  18944/258049 tokens (117.919 s, 17.05 GiB peak MLX)
+  19456/258049 tokens (121.226 s, 17.05 GiB peak MLX)
+  19968/258049 tokens (124.539 s, 17.05 GiB peak MLX)
+  20480/258049 tokens (127.876 s, 17.05 GiB peak MLX)
+  20992/258049 tokens (131.201 s, 17.05 GiB peak MLX)
+  21504/258049 tokens (134.533 s, 17.05 GiB peak MLX)
+  22016/258049 tokens (137.874 s, 17.05 GiB peak MLX)
+  22528/258049 tokens (141.238 s, 17.05 GiB peak MLX)
+  23040/258049 tokens (144.590 s, 17.05 GiB peak MLX)
+  23552/258049 tokens (147.949 s, 17.05 GiB peak MLX)
+  24064/258049 tokens (151.317 s, 17.05 GiB peak MLX)
+  24576/258049 tokens (154.705 s, 17.05 GiB peak MLX)
+  25088/258049 tokens (158.084 s, 17.05 GiB peak MLX)
+  25600/258049 tokens (161.471 s, 17.05 GiB peak MLX)
+  26112/258049 tokens (164.866 s, 17.05 GiB peak MLX)
+  26624/258049 tokens (168.282 s, 17.05 GiB peak MLX)
+  27136/258049 tokens (171.688 s, 17.05 GiB peak MLX)
+  27648/258049 tokens (175.112 s, 17.05 GiB peak MLX)
+  28160/258049 tokens (178.533 s, 17.05 GiB peak MLX)
+  28672/258049 tokens (181.974 s, 17.05 GiB peak MLX)
+  29184/258049 tokens (185.408 s, 17.05 GiB peak MLX)
+  29696/258049 tokens (188.849 s, 17.05 GiB peak MLX)
+  30208/258049 tokens (192.299 s, 17.05 GiB peak MLX)
+  30720/258049 tokens (195.770 s, 17.05 GiB peak MLX)
+  31232/258049 tokens (199.231 s, 17.05 GiB peak MLX)
+  31744/258049 tokens (202.700 s, 17.05 GiB peak MLX)
+  32256/258049 tokens (206.176 s, 17.05 GiB peak MLX)
+  32768/258049 tokens (209.672 s, 17.05 GiB peak MLX)
+  33280/258049 tokens (213.167 s, 17.17 GiB peak MLX)
+  33792/258049 tokens (216.666 s, 17.17 GiB peak MLX)
+  34304/258049 tokens (220.169 s, 17.17 GiB peak MLX)
+  34816/258049 tokens (223.693 s, 17.18 GiB peak MLX)
+  35328/258049 tokens (227.209 s, 17.18 GiB peak MLX)
+  35840/258049 tokens (230.734 s, 17.18 GiB peak MLX)
+  36352/258049 tokens (234.265 s, 17.18 GiB peak MLX)
+  36864/258049 tokens (237.815 s, 17.18 GiB peak MLX)
+  37376/258049 tokens (241.358 s, 17.18 GiB peak MLX)
+  37888/258049 tokens (244.910 s, 17.18 GiB peak MLX)
+  38400/258049 tokens (248.471 s, 17.18 GiB peak MLX)
+  38912/258049 tokens (252.054 s, 17.18 GiB peak MLX)
+  39424/258049 tokens (255.625 s, 17.18 GiB peak MLX)
+  39936/258049 tokens (259.203 s, 17.18 GiB peak MLX)
+  40448/258049 tokens (262.790 s, 17.18 GiB peak MLX)
+  40960/258049 tokens (266.397 s, 17.18 GiB peak MLX)
+  41472/258049 tokens (269.995 s, 17.18 GiB peak MLX)
+  41984/258049 tokens (273.601 s, 17.18 GiB peak MLX)
+  42496/258049 tokens (277.213 s, 17.18 GiB peak MLX)
+  43008/258049 tokens (280.845 s, 17.18 GiB peak MLX)
+  43520/258049 tokens (284.471 s, 17.18 GiB peak MLX)
+  44032/258049 tokens (288.106 s, 17.18 GiB peak MLX)
+  44544/258049 tokens (291.745 s, 17.18 GiB peak MLX)
+  45056/258049 tokens (295.406 s, 17.18 GiB peak MLX)
+  45568/258049 tokens (299.058 s, 17.18 GiB peak MLX)
+  46080/258049 tokens (302.720 s, 17.18 GiB peak MLX)
+  46592/258049 tokens (306.387 s, 17.18 GiB peak MLX)
+  47104/258049 tokens (310.075 s, 17.18 GiB peak MLX)
+  47616/258049 tokens (313.754 s, 17.18 GiB peak MLX)
+  48128/258049 tokens (317.441 s, 17.18 GiB peak MLX)
+  48640/258049 tokens (321.135 s, 17.18 GiB peak MLX)
+  49152/258049 tokens (324.851 s, 17.18 GiB peak MLX)
+  49664/258049 tokens (328.568 s, 17.35 GiB peak MLX)
+  50176/258049 tokens (332.285 s, 17.36 GiB peak MLX)
+  50688/258049 tokens (336.008 s, 17.36 GiB peak MLX)
+  51200/258049 tokens (339.750 s, 17.39 GiB peak MLX)
+  51712/258049 tokens (343.485 s, 17.39 GiB peak MLX)
+  52224/258049 tokens (347.226 s, 17.39 GiB peak MLX)
+  52736/258049 tokens (350.976 s, 17.39 GiB peak MLX)
+  53248/258049 tokens (354.747 s, 17.39 GiB peak MLX)
+  53760/258049 tokens (358.508 s, 17.39 GiB peak MLX)
+  54272/258049 tokens (362.281 s, 17.39 GiB peak MLX)
+  54784/258049 tokens (366.057 s, 17.39 GiB peak MLX)
+  55296/258049 tokens (369.855 s, 17.39 GiB peak MLX)
+  55808/258049 tokens (373.642 s, 17.39 GiB peak MLX)
+  56320/258049 tokens (377.441 s, 17.39 GiB peak MLX)
+  56832/258049 tokens (381.245 s, 17.39 GiB peak MLX)
+  57344/258049 tokens (385.072 s, 17.39 GiB peak MLX)
+  57856/258049 tokens (388.888 s, 17.39 GiB peak MLX)
+  58368/258049 tokens (392.723 s, 17.39 GiB peak MLX)
+  58880/258049 tokens (396.552 s, 17.39 GiB peak MLX)
+  59392/258049 tokens (400.404 s, 17.39 GiB peak MLX)
+  59904/258049 tokens (404.247 s, 17.39 GiB peak MLX)
+  60416/258049 tokens (408.097 s, 17.39 GiB peak MLX)
+  60928/258049 tokens (411.955 s, 17.39 GiB peak MLX)
+  61440/258049 tokens (415.835 s, 17.39 GiB peak MLX)
+  61952/258049 tokens (419.705 s, 17.39 GiB peak MLX)
+  62464/258049 tokens (423.594 s, 17.39 GiB peak MLX)
+  62976/258049 tokens (427.479 s, 17.39 GiB peak MLX)
+  63488/258049 tokens (431.384 s, 17.39 GiB peak MLX)
+  64000/258049 tokens (435.282 s, 17.39 GiB peak MLX)
+  64512/258049 tokens (439.188 s, 17.39 GiB peak MLX)
+  65024/258049 tokens (443.101 s, 17.39 GiB peak MLX)
+  65536/258049 tokens (447.034 s, 17.39 GiB peak MLX)
+  66048/258049 tokens (450.972 s, 17.57 GiB peak MLX)
+  66560/258049 tokens (454.909 s, 17.57 GiB peak MLX)
+  67072/258049 tokens (458.856 s, 17.57 GiB peak MLX)
+  67584/258049 tokens (462.816 s, 17.59 GiB peak MLX)
+  68096/258049 tokens (466.769 s, 17.59 GiB peak MLX)
+  68608/258049 tokens (470.729 s, 17.59 GiB peak MLX)
+  69120/258049 tokens (474.697 s, 17.59 GiB peak MLX)
+  69632/258049 tokens (478.685 s, 17.59 GiB peak MLX)
+  70144/258049 tokens (482.665 s, 17.59 GiB peak MLX)
+  70656/258049 tokens (486.652 s, 17.59 GiB peak MLX)
+  71168/258049 tokens (490.646 s, 17.59 GiB peak MLX)
+  71680/258049 tokens (494.662 s, 17.59 GiB peak MLX)
+  72192/258049 tokens (498.668 s, 17.59 GiB peak MLX)
+  72704/258049 tokens (502.684 s, 17.59 GiB peak MLX)
+  73216/258049 tokens (506.707 s, 17.59 GiB peak MLX)
+  73728/258049 tokens (510.753 s, 17.59 GiB peak MLX)
+  74240/258049 tokens (514.792 s, 17.59 GiB peak MLX)
+  74752/258049 tokens (518.843 s, 17.59 GiB peak MLX)
+  75264/258049 tokens (522.893 s, 17.59 GiB peak MLX)
+  75776/258049 tokens (526.962 s, 17.59 GiB peak MLX)
+  76288/258049 tokens (531.022 s, 17.59 GiB peak MLX)
+  76800/258049 tokens (535.092 s, 17.59 GiB peak MLX)
+  77312/258049 tokens (539.167 s, 17.59 GiB peak MLX)
+  77824/258049 tokens (543.266 s, 17.59 GiB peak MLX)
+  78336/258049 tokens (547.354 s, 17.59 GiB peak MLX)
+  78848/258049 tokens (551.452 s, 17.59 GiB peak MLX)
+  79360/258049 tokens (555.555 s, 17.59 GiB peak MLX)
+  79872/258049 tokens (559.678 s, 17.59 GiB peak MLX)
+  80384/258049 tokens (563.793 s, 17.59 GiB peak MLX)
+  80896/258049 tokens (567.917 s, 17.59 GiB peak MLX)
+  81408/258049 tokens (572.047 s, 17.59 GiB peak MLX)
+  81920/258049 tokens (576.199 s, 17.59 GiB peak MLX)
+  82432/258049 tokens (580.359 s, 17.78 GiB peak MLX)
+  82944/258049 tokens (584.513 s, 17.78 GiB peak MLX)
+  83456/258049 tokens (588.672 s, 17.78 GiB peak MLX)
+  83968/258049 tokens (592.849 s, 17.80 GiB peak MLX)
+  84480/258049 tokens (597.020 s, 17.80 GiB peak MLX)
+  84992/258049 tokens (601.198 s, 17.80 GiB peak MLX)
+  85504/258049 tokens (605.383 s, 17.80 GiB peak MLX)
+  86016/258049 tokens (609.590 s, 17.80 GiB peak MLX)
+  86528/258049 tokens (613.788 s, 17.80 GiB peak MLX)
+  87040/258049 tokens (617.993 s, 17.80 GiB peak MLX)
+  87552/258049 tokens (622.206 s, 17.80 GiB peak MLX)
+  88064/258049 tokens (626.440 s, 17.80 GiB peak MLX)
+  88576/258049 tokens (630.665 s, 17.80 GiB peak MLX)
+  89088/258049 tokens (634.904 s, 17.80 GiB peak MLX)
+  89600/258049 tokens (639.142 s, 17.80 GiB peak MLX)
+  90112/258049 tokens (643.404 s, 17.80 GiB peak MLX)
+  90624/258049 tokens (647.656 s, 17.80 GiB peak MLX)
+  91136/258049 tokens (651.916 s, 17.80 GiB peak MLX)
+  91648/258049 tokens (656.183 s, 17.80 GiB peak MLX)
+  92160/258049 tokens (660.472 s, 17.80 GiB peak MLX)
+  92672/258049 tokens (664.752 s, 17.80 GiB peak MLX)
+  93184/258049 tokens (669.039 s, 17.80 GiB peak MLX)
+  93696/258049 tokens (673.333 s, 17.80 GiB peak MLX)
+  94208/258049 tokens (677.648 s, 17.80 GiB peak MLX)
+  94720/258049 tokens (681.960 s, 17.80 GiB peak MLX)
+  95232/258049 tokens (686.276 s, 17.80 GiB peak MLX)
+  95744/258049 tokens (690.599 s, 17.80 GiB peak MLX)
+  96256/258049 tokens (694.947 s, 17.80 GiB peak MLX)
+  96768/258049 tokens (699.282 s, 17.80 GiB peak MLX)
+  97280/258049 tokens (703.626 s, 17.80 GiB peak MLX)
+  97792/258049 tokens (707.978 s, 17.80 GiB peak MLX)
+  98304/258049 tokens (712.347 s, 17.80 GiB peak MLX)
+  98816/258049 tokens (716.728 s, 17.99 GiB peak MLX)
+  99328/258049 tokens (721.097 s, 17.99 GiB peak MLX)
+  99840/258049 tokens (725.476 s, 17.99 GiB peak MLX)
+  100352/258049 tokens (729.873 s, 18.00 GiB peak MLX)
+  100864/258049 tokens (734.261 s, 18.00 GiB peak MLX)
+  101376/258049 tokens (738.659 s, 18.00 GiB peak MLX)
+  101888/258049 tokens (743.063 s, 18.00 GiB peak MLX)
+  102400/258049 tokens (747.485 s, 18.00 GiB peak MLX)
+  102912/258049 tokens (751.902 s, 18.00 GiB peak MLX)
+  103424/258049 tokens (756.333 s, 18.00 GiB peak MLX)
+  103936/258049 tokens (760.763 s, 18.00 GiB peak MLX)
+  104448/258049 tokens (765.214 s, 18.00 GiB peak MLX)
+  104960/258049 tokens (769.658 s, 18.00 GiB peak MLX)
+  105472/258049 tokens (774.110 s, 18.00 GiB peak MLX)
+  105984/258049 tokens (778.568 s, 18.00 GiB peak MLX)
+  106496/258049 tokens (783.047 s, 18.00 GiB peak MLX)
+  107008/258049 tokens (787.518 s, 18.00 GiB peak MLX)
+  107520/258049 tokens (791.998 s, 18.00 GiB peak MLX)
+  108032/258049 tokens (796.484 s, 18.00 GiB peak MLX)
+  108544/258049 tokens (800.989 s, 18.00 GiB peak MLX)
+  109056/258049 tokens (805.487 s, 18.00 GiB peak MLX)
+  109568/258049 tokens (809.992 s, 18.00 GiB peak MLX)
+  110080/258049 tokens (814.505 s, 18.00 GiB peak MLX)
+  110592/258049 tokens (819.038 s, 18.00 GiB peak MLX)
+  111104/258049 tokens (823.563 s, 18.00 GiB peak MLX)
+  111616/258049 tokens (828.096 s, 18.00 GiB peak MLX)
+  112128/258049 tokens (832.636 s, 18.00 GiB peak MLX)
+  112640/258049 tokens (837.654 s, 18.00 GiB peak MLX)
+  113152/258049 tokens (842.470 s, 18.00 GiB peak MLX)
+  113664/258049 tokens (847.328 s, 18.00 GiB peak MLX)
+  114176/258049 tokens (852.243 s, 18.00 GiB peak MLX)
+  114688/258049 tokens (857.224 s, 18.00 GiB peak MLX)
+  115200/258049 tokens (862.201 s, 18.20 GiB peak MLX)
+  115712/258049 tokens (867.310 s, 18.20 GiB peak MLX)
+  116224/258049 tokens (872.275 s, 18.20 GiB peak MLX)
+  116736/258049 tokens (877.326 s, 18.20 GiB peak MLX)
+  117248/258049 tokens (882.395 s, 18.20 GiB peak MLX)
+  117760/258049 tokens (887.329 s, 18.20 GiB peak MLX)
+  118272/258049 tokens (892.217 s, 18.20 GiB peak MLX)
+  118784/258049 tokens (897.104 s, 18.20 GiB peak MLX)
+  119296/258049 tokens (902.014 s, 18.20 GiB peak MLX)
+  119808/258049 tokens (906.915 s, 18.20 GiB peak MLX)
+  120320/258049 tokens (911.736 s, 18.20 GiB peak MLX)
+  120832/258049 tokens (916.654 s, 18.20 GiB peak MLX)
+  121344/258049 tokens (921.474 s, 18.20 GiB peak MLX)
+  121856/258049 tokens (926.321 s, 18.20 GiB peak MLX)
+  122368/258049 tokens (931.257 s, 18.20 GiB peak MLX)
+  122880/258049 tokens (936.181 s, 18.20 GiB peak MLX)
+  123392/258049 tokens (941.083 s, 18.20 GiB peak MLX)
+  123904/258049 tokens (946.030 s, 18.20 GiB peak MLX)
+  124416/258049 tokens (950.914 s, 18.20 GiB peak MLX)
+  124928/258049 tokens (955.877 s, 18.20 GiB peak MLX)
+  125440/258049 tokens (961.174 s, 18.20 GiB peak MLX)
+  125952/258049 tokens (966.159 s, 18.20 GiB peak MLX)
+  126464/258049 tokens (971.113 s, 18.20 GiB peak MLX)
+  126976/258049 tokens (976.113 s, 18.20 GiB peak MLX)
+  127488/258049 tokens (981.261 s, 18.20 GiB peak MLX)
+  128000/258049 tokens (986.230 s, 18.20 GiB peak MLX)
+  128512/258049 tokens (991.272 s, 18.20 GiB peak MLX)
+  129024/258049 tokens (996.278 s, 18.20 GiB peak MLX)
+  129536/258049 tokens (1001.359 s, 18.20 GiB peak MLX)
+  130048/258049 tokens (1006.384 s, 18.20 GiB peak MLX)
+  130560/258049 tokens (1011.419 s, 18.20 GiB peak MLX)
+  131072/258049 tokens (1016.414 s, 18.20 GiB peak MLX)
+  131584/258049 tokens (1021.491 s, 18.41 GiB peak MLX)
+  132096/258049 tokens (1026.486 s, 18.41 GiB peak MLX)
+  132608/258049 tokens (1031.486 s, 18.41 GiB peak MLX)
+  133120/258049 tokens (1036.544 s, 18.41 GiB peak MLX)
+  133632/258049 tokens (1041.603 s, 18.41 GiB peak MLX)
+  134144/258049 tokens (1046.640 s, 18.41 GiB peak MLX)
+  134656/258049 tokens (1051.751 s, 18.41 GiB peak MLX)
+  135168/258049 tokens (1056.883 s, 18.41 GiB peak MLX)
+  135680/258049 tokens (1062.006 s, 18.41 GiB peak MLX)
+  136192/258049 tokens (1067.077 s, 18.41 GiB peak MLX)
+  136704/258049 tokens (1072.271 s, 18.41 GiB peak MLX)
+INFO:     127.0.0.1:51790 - "GET /health HTTP/1.1" 200 OK
+  137216/258049 tokens (1077.405 s, 18.41 GiB peak MLX)
+  137728/258049 tokens (1082.565 s, 18.41 GiB peak MLX)
+  138240/258049 tokens (1087.608 s, 18.41 GiB peak MLX)
+  138752/258049 tokens (1092.716 s, 18.41 GiB peak MLX)
+  139264/258049 tokens (1097.878 s, 18.41 GiB peak MLX)
+  139776/258049 tokens (1103.061 s, 18.41 GiB peak MLX)
+  140288/258049 tokens (1108.260 s, 18.41 GiB peak MLX)
+  140800/258049 tokens (1113.525 s, 18.41 GiB peak MLX)
+  141312/258049 tokens (1118.736 s, 18.41 GiB peak MLX)
+  141824/258049 tokens (1123.893 s, 18.41 GiB peak MLX)
+  142336/258049 tokens (1129.106 s, 18.41 GiB peak MLX)
+  142848/258049 tokens (1134.333 s, 18.41 GiB peak MLX)
+  143360/258049 tokens (1139.583 s, 18.41 GiB peak MLX)
+  143872/258049 tokens (1144.838 s, 18.41 GiB peak MLX)
+INFO:     127.0.0.1:51797 - "GET /health HTTP/1.1" 200 OK
+  144384/258049 tokens (1150.097 s, 18.41 GiB peak MLX)
+  144896/258049 tokens (1155.332 s, 18.41 GiB peak MLX)
+  145408/258049 tokens (1160.642 s, 18.41 GiB peak MLX)
+  145920/258049 tokens (1165.928 s, 18.41 GiB peak MLX)
+  146432/258049 tokens (1171.164 s, 18.41 GiB peak MLX)
+  146944/258049 tokens (1176.431 s, 18.41 GiB peak MLX)
+  147456/258049 tokens (1181.678 s, 18.41 GiB peak MLX)
+  147968/258049 tokens (1187.130 s, 18.62 GiB peak MLX)
+  148480/258049 tokens (1192.439 s, 18.62 GiB peak MLX)
+  148992/258049 tokens (1197.765 s, 18.62 GiB peak MLX)
+  149504/258049 tokens (1203.124 s, 18.62 GiB peak MLX)
+  150016/258049 tokens (1208.483 s, 18.62 GiB peak MLX)
+  150528/258049 tokens (1213.841 s, 18.62 GiB peak MLX)
+  151040/258049 tokens (1219.219 s, 18.62 GiB peak MLX)
+  151552/258049 tokens (1224.559 s, 18.62 GiB peak MLX)
+  152064/258049 tokens (1229.946 s, 18.62 GiB peak MLX)
+  152576/258049 tokens (1235.239 s, 18.62 GiB peak MLX)
+  153088/258049 tokens (1240.613 s, 18.62 GiB peak MLX)
+INFO:     127.0.0.1:51818 - "GET /health HTTP/1.1" 200 OK
+  153600/258049 tokens (1246.019 s, 18.62 GiB peak MLX)
+  154112/258049 tokens (1251.435 s, 18.62 GiB peak MLX)
+  154624/258049 tokens (1256.911 s, 18.62 GiB peak MLX)
+  155136/258049 tokens (1262.219 s, 18.62 GiB peak MLX)
+  155648/258049 tokens (1267.546 s, 18.62 GiB peak MLX)
+  156160/258049 tokens (1272.975 s, 18.62 GiB peak MLX)
+  156672/258049 tokens (1278.346 s, 18.62 GiB peak MLX)
+  157184/258049 tokens (1283.763 s, 18.62 GiB peak MLX)
+  157696/258049 tokens (1289.230 s, 18.62 GiB peak MLX)
+  158208/258049 tokens (1294.615 s, 18.62 GiB peak MLX)
+  158720/258049 tokens (1300.029 s, 18.62 GiB peak MLX)
+  159232/258049 tokens (1305.493 s, 18.62 GiB peak MLX)
+  159744/258049 tokens (1310.970 s, 18.62 GiB peak MLX)
+  160256/258049 tokens (1316.447 s, 18.62 GiB peak MLX)
+  160768/258049 tokens (1321.872 s, 18.62 GiB peak MLX)
+  161280/258049 tokens (1327.414 s, 18.62 GiB peak MLX)
+  161792/258049 tokens (1332.902 s, 18.62 GiB peak MLX)
+  162304/258049 tokens (1338.323 s, 18.62 GiB peak MLX)
+  162816/258049 tokens (1343.917 s, 18.62 GiB peak MLX)
+  163328/258049 tokens (1349.353 s, 18.62 GiB peak MLX)
+  163840/258049 tokens (1354.831 s, 18.62 GiB peak MLX)
+  164352/258049 tokens (1360.410 s, 18.83 GiB peak MLX)
+  164864/258049 tokens (1365.853 s, 18.83 GiB peak MLX)
+  165376/258049 tokens (1371.390 s, 18.83 GiB peak MLX)
+  165888/258049 tokens (1376.797 s, 18.83 GiB peak MLX)
+  166400/258049 tokens (1382.249 s, 18.83 GiB peak MLX)
+  166912/258049 tokens (1387.718 s, 18.83 GiB peak MLX)
+  167424/258049 tokens (1393.250 s, 18.83 GiB peak MLX)
+  167936/258049 tokens (1398.731 s, 18.83 GiB peak MLX)
+  168448/258049 tokens (1404.207 s, 18.83 GiB peak MLX)
+  168960/258049 tokens (1409.704 s, 18.83 GiB peak MLX)
+  169472/258049 tokens (1415.209 s, 18.83 GiB peak MLX)
+  169984/258049 tokens (1420.850 s, 18.83 GiB peak MLX)
+  170496/258049 tokens (1426.395 s, 18.83 GiB peak MLX)
+  171008/258049 tokens (1432.095 s, 18.83 GiB peak MLX)
+  171520/258049 tokens (1437.667 s, 18.83 GiB peak MLX)
+  172032/258049 tokens (1443.268 s, 18.83 GiB peak MLX)
+  172544/258049 tokens (1448.923 s, 18.83 GiB peak MLX)
+  173056/258049 tokens (1454.612 s, 18.83 GiB peak MLX)
+  173568/258049 tokens (1460.365 s, 18.83 GiB peak MLX)
+  174080/258049 tokens (1466.070 s, 18.83 GiB peak MLX)
+  174592/258049 tokens (1471.749 s, 18.83 GiB peak MLX)
+  175104/258049 tokens (1477.367 s, 18.83 GiB peak MLX)
+  175616/258049 tokens (1483.135 s, 18.83 GiB peak MLX)
+  176128/258049 tokens (1488.910 s, 18.83 GiB peak MLX)
+  176640/258049 tokens (1494.697 s, 18.83 GiB peak MLX)
+  177152/258049 tokens (1500.368 s, 18.83 GiB peak MLX)
+  177664/258049 tokens (1506.136 s, 18.83 GiB peak MLX)
+  178176/258049 tokens (1511.804 s, 18.83 GiB peak MLX)
+  178688/258049 tokens (1517.522 s, 18.83 GiB peak MLX)
+  179200/258049 tokens (1522.959 s, 18.83 GiB peak MLX)
+  179712/258049 tokens (1528.403 s, 18.83 GiB peak MLX)
+  180224/258049 tokens (1533.866 s, 18.83 GiB peak MLX)
+  180736/258049 tokens (1539.355 s, 19.04 GiB peak MLX)
+  181248/258049 tokens (1544.816 s, 19.04 GiB peak MLX)
+  181760/258049 tokens (1550.286 s, 19.04 GiB peak MLX)
+  182272/258049 tokens (1555.774 s, 19.04 GiB peak MLX)
+  182784/258049 tokens (1561.255 s, 19.04 GiB peak MLX)
+  183296/258049 tokens (1566.745 s, 19.04 GiB peak MLX)
+  183808/258049 tokens (1572.241 s, 19.04 GiB peak MLX)
+  184320/258049 tokens (1577.757 s, 19.04 GiB peak MLX)
+  184832/258049 tokens (1583.265 s, 19.04 GiB peak MLX)
+  185344/258049 tokens (1588.781 s, 19.04 GiB peak MLX)
+  185856/258049 tokens (1594.304 s, 19.04 GiB peak MLX)
+  186368/258049 tokens (1599.847 s, 19.04 GiB peak MLX)
+  186880/258049 tokens (1605.381 s, 19.04 GiB peak MLX)
+  187392/258049 tokens (1610.927 s, 19.04 GiB peak MLX)
+  187904/258049 tokens (1616.480 s, 19.04 GiB peak MLX)
+  188416/258049 tokens (1622.051 s, 19.04 GiB peak MLX)
+  188928/258049 tokens (1627.614 s, 19.04 GiB peak MLX)
+  189440/258049 tokens (1633.183 s, 19.04 GiB peak MLX)
+  189952/258049 tokens (1638.762 s, 19.04 GiB peak MLX)
+  190464/258049 tokens (1644.366 s, 19.04 GiB peak MLX)
+  190976/258049 tokens (1649.957 s, 19.04 GiB peak MLX)
+  191488/258049 tokens (1655.558 s, 19.04 GiB peak MLX)
+  192000/258049 tokens (1661.164 s, 19.04 GiB peak MLX)
+  192512/258049 tokens (1666.791 s, 19.04 GiB peak MLX)
+  193024/258049 tokens (1672.409 s, 19.04 GiB peak MLX)
+  193536/258049 tokens (1678.035 s, 19.04 GiB peak MLX)
+  194048/258049 tokens (1683.668 s, 19.04 GiB peak MLX)
+  194560/258049 tokens (1689.319 s, 19.04 GiB peak MLX)
+  195072/258049 tokens (1694.964 s, 19.04 GiB peak MLX)
+  195584/258049 tokens (1700.619 s, 19.04 GiB peak MLX)
+  196096/258049 tokens (1706.291 s, 19.04 GiB peak MLX)
+  196608/258049 tokens (1711.971 s, 19.04 GiB peak MLX)
+  197120/258049 tokens (1717.680 s, 19.25 GiB peak MLX)
+  197632/258049 tokens (1723.361 s, 19.25 GiB peak MLX)
+  198144/258049 tokens (1729.050 s, 19.25 GiB peak MLX)
+  198656/258049 tokens (1734.758 s, 19.25 GiB peak MLX)
+  199168/258049 tokens (1740.458 s, 19.25 GiB peak MLX)
+  199680/258049 tokens (1746.165 s, 19.25 GiB peak MLX)
+  200192/258049 tokens (1751.882 s, 19.25 GiB peak MLX)
+  200704/258049 tokens (1757.617 s, 19.25 GiB peak MLX)
+  201216/258049 tokens (1763.344 s, 19.25 GiB peak MLX)
+  201728/258049 tokens (1769.079 s, 19.25 GiB peak MLX)
+  202240/258049 tokens (1774.822 s, 19.25 GiB peak MLX)
+  202752/258049 tokens (1780.599 s, 19.25 GiB peak MLX)
+  203264/258049 tokens (1786.353 s, 19.25 GiB peak MLX)
+  203776/258049 tokens (1792.115 s, 19.25 GiB peak MLX)
+  204288/258049 tokens (1797.885 s, 19.25 GiB peak MLX)
+  204800/258049 tokens (1803.674 s, 19.25 GiB peak MLX)
+  205312/258049 tokens (1809.454 s, 19.25 GiB peak MLX)
+  205824/258049 tokens (1815.245 s, 19.25 GiB peak MLX)
+  206336/258049 tokens (1821.041 s, 19.25 GiB peak MLX)
+  206848/258049 tokens (1826.857 s, 19.25 GiB peak MLX)
+  207360/258049 tokens (1832.667 s, 19.25 GiB peak MLX)
+  207872/258049 tokens (1838.482 s, 19.25 GiB peak MLX)
+  208384/258049 tokens (1844.306 s, 19.25 GiB peak MLX)
+  208896/258049 tokens (1850.152 s, 19.25 GiB peak MLX)
+  209408/258049 tokens (1855.988 s, 19.25 GiB peak MLX)
+  209920/258049 tokens (1861.832 s, 19.25 GiB peak MLX)
+  210432/258049 tokens (1867.684 s, 19.25 GiB peak MLX)
+  210944/258049 tokens (1873.557 s, 19.25 GiB peak MLX)
+  211456/258049 tokens (1879.421 s, 19.25 GiB peak MLX)
+  211968/258049 tokens (1885.292 s, 19.25 GiB peak MLX)
+  212480/258049 tokens (1891.171 s, 19.25 GiB peak MLX)
+  212992/258049 tokens (1897.071 s, 19.25 GiB peak MLX)
+  213504/258049 tokens (1903.002 s, 19.46 GiB peak MLX)
+  214016/258049 tokens (1908.905 s, 19.46 GiB peak MLX)
+  214528/258049 tokens (1914.815 s, 19.46 GiB peak MLX)
+  215040/258049 tokens (1920.748 s, 19.46 GiB peak MLX)
+  215552/258049 tokens (1926.667 s, 19.46 GiB peak MLX)
+  216064/258049 tokens (1932.595 s, 19.46 GiB peak MLX)
+  216576/258049 tokens (1938.529 s, 19.46 GiB peak MLX)
+  217088/258049 tokens (1944.484 s, 19.46 GiB peak MLX)
+  217600/258049 tokens (1950.430 s, 19.46 GiB peak MLX)
+  218112/258049 tokens (1956.385 s, 19.46 GiB peak MLX)
+  218624/258049 tokens (1962.347 s, 19.46 GiB peak MLX)
+  219136/258049 tokens (1968.329 s, 19.46 GiB peak MLX)
+  219648/258049 tokens (1974.302 s, 19.46 GiB peak MLX)
+  220160/258049 tokens (1980.285 s, 19.46 GiB peak MLX)
+  220672/258049 tokens (1986.279 s, 19.46 GiB peak MLX)
+  221184/258049 tokens (1992.287 s, 19.46 GiB peak MLX)
+  221696/258049 tokens (1998.288 s, 19.46 GiB peak MLX)
+  222208/258049 tokens (2004.297 s, 19.46 GiB peak MLX)
+  222720/258049 tokens (2010.312 s, 19.46 GiB peak MLX)
+  223232/258049 tokens (2016.350 s, 19.46 GiB peak MLX)
+  223744/258049 tokens (2022.376 s, 19.46 GiB peak MLX)
+  224256/258049 tokens (2028.413 s, 19.46 GiB peak MLX)
+  224768/258049 tokens (2034.457 s, 19.46 GiB peak MLX)
+  225280/258049 tokens (2040.526 s, 19.46 GiB peak MLX)
+  225792/258049 tokens (2046.581 s, 19.46 GiB peak MLX)
+  226304/258049 tokens (2052.645 s, 19.46 GiB peak MLX)
+  226816/258049 tokens (2058.716 s, 19.46 GiB peak MLX)
+  227328/258049 tokens (2064.806 s, 19.46 GiB peak MLX)
+  227840/258049 tokens (2070.887 s, 19.46 GiB peak MLX)
+  228352/258049 tokens (2076.978 s, 19.46 GiB peak MLX)
+  228864/258049 tokens (2083.091 s, 19.46 GiB peak MLX)
+  229376/258049 tokens (2089.208 s, 19.46 GiB peak MLX)
+  229888/258049 tokens (2095.360 s, 19.70 GiB peak MLX)
+  230400/258049 tokens (2101.481 s, 19.70 GiB peak MLX)
+  230912/258049 tokens (2107.619 s, 19.70 GiB peak MLX)
+  231424/258049 tokens (2113.775 s, 19.70 GiB peak MLX)
+  231936/258049 tokens (2119.912 s, 19.70 GiB peak MLX)
+  232448/258049 tokens (2126.058 s, 19.70 GiB peak MLX)
+  232960/258049 tokens (2132.211 s, 19.70 GiB peak MLX)
+  233472/258049 tokens (2138.384 s, 19.70 GiB peak MLX)
+  233984/258049 tokens (2144.548 s, 19.70 GiB peak MLX)
+  234496/258049 tokens (2150.722 s, 19.70 GiB peak MLX)
+  235008/258049 tokens (2156.911 s, 19.70 GiB peak MLX)
+  235520/258049 tokens (2163.112 s, 19.70 GiB peak MLX)
+  236032/258049 tokens (2169.305 s, 19.70 GiB peak MLX)
+  236544/258049 tokens (2175.507 s, 19.70 GiB peak MLX)
+  237056/258049 tokens (2181.713 s, 19.70 GiB peak MLX)
+  237568/258049 tokens (2187.939 s, 19.70 GiB peak MLX)
+  238080/258049 tokens (2194.178 s, 19.70 GiB peak MLX)
+  238592/258049 tokens (2200.405 s, 19.70 GiB peak MLX)
+  239104/258049 tokens (2206.641 s, 19.70 GiB peak MLX)
+  239616/258049 tokens (2212.894 s, 19.70 GiB peak MLX)
+  240128/258049 tokens (2219.139 s, 19.70 GiB peak MLX)
+  240640/258049 tokens (2225.405 s, 19.70 GiB peak MLX)
+  241152/258049 tokens (2231.665 s, 19.70 GiB peak MLX)
+  241664/258049 tokens (2237.947 s, 19.70 GiB peak MLX)
+  242176/258049 tokens (2244.221 s, 19.70 GiB peak MLX)
+  242688/258049 tokens (2250.503 s, 19.70 GiB peak MLX)
+  243200/258049 tokens (2256.793 s, 19.70 GiB peak MLX)
+  243712/258049 tokens (2263.119 s, 19.70 GiB peak MLX)
+  244224/258049 tokens (2269.421 s, 19.70 GiB peak MLX)
+  244736/258049 tokens (2275.732 s, 19.70 GiB peak MLX)
+  245248/258049 tokens (2282.050 s, 19.70 GiB peak MLX)
+  245760/258049 tokens (2288.385 s, 19.70 GiB peak MLX)
+  246272/258049 tokens (2294.758 s, 19.93 GiB peak MLX)
+  246784/258049 tokens (2301.096 s, 19.93 GiB peak MLX)
+  247296/258049 tokens (2307.440 s, 19.93 GiB peak MLX)
+  247808/258049 tokens (2313.805 s, 19.93 GiB peak MLX)
+  248320/258049 tokens (2320.162 s, 19.93 GiB peak MLX)
+  248832/258049 tokens (2326.525 s, 19.93 GiB peak MLX)
+  249344/258049 tokens (2332.896 s, 19.93 GiB peak MLX)
+  249856/258049 tokens (2339.287 s, 19.93 GiB peak MLX)
+  250368/258049 tokens (2345.669 s, 19.93 GiB peak MLX)
+  250880/258049 tokens (2352.061 s, 19.93 GiB peak MLX)
+  251392/258049 tokens (2358.457 s, 19.93 GiB peak MLX)
+  251904/258049 tokens (2364.876 s, 19.93 GiB peak MLX)
+  252416/258049 tokens (2371.286 s, 19.93 GiB peak MLX)
+  252928/258049 tokens (2377.704 s, 19.93 GiB peak MLX)
+  253440/258049 tokens (2384.130 s, 19.93 GiB peak MLX)
+  253952/258049 tokens (2390.579 s, 19.93 GiB peak MLX)
+  254464/258049 tokens (2397.017 s, 19.93 GiB peak MLX)
+  254976/258049 tokens (2403.461 s, 19.93 GiB peak MLX)
+  255488/258049 tokens (2409.915 s, 19.93 GiB peak MLX)
+  256000/258049 tokens (2416.388 s, 19.93 GiB peak MLX)
+  256512/258049 tokens (2422.853 s, 19.93 GiB peak MLX)
+  257024/258049 tokens (2429.325 s, 19.93 GiB peak MLX)
+  257536/258049 tokens (2435.811 s, 19.95 GiB peak MLX)
+  258048/258049 tokens (2442.315 s, 19.99 GiB peak MLX)
+Archived local history in 1 segments
+Read 258049 new tokens in 2442.443 s (105.7 tok/s, 18.71 GiB active, 19.99 GiB peak)
+Generated 15 tokens at 8.0 tok/s
+INFO:     127.0.0.1:51849 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (258111 tokens, 258064 reused)
+Archived local history in 1 segments
+Read 47 new tokens in 1.043 s (45.1 tok/s, 18.94 GiB active, 19.99 GiB peak)
+Generated 128 tokens at 27.9 tok/s
+INFO:     127.0.0.1:51850 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 43 new tokens in 1.047 s (41.1 tok/s, 18.94 GiB active, 19.99 GiB peak)
+Generated 17 tokens at 13.2 tok/s
+INFO:     127.0.0.1:51851 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258115 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 47 new tokens in 1.043 s (45.1 tok/s, 18.94 GiB active, 19.99 GiB peak)
+Generated 18 tokens at 14.2 tok/s
+INFO:     127.0.0.1:51852 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258115 tokens, 258077 reused)
+Archived local history in 1 segments
+Read 38 new tokens in 0.983 s (38.6 tok/s, 18.94 GiB active, 19.99 GiB peak)
+INFO:     127.0.0.1:51854 - "GET /health HTTP/1.1" 200 OK
+Generated 15 tokens at 10.6 tok/s
+INFO:     127.0.0.1:51856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258049 reused)
+Archived local history in 1 segments
+Read 62 new tokens in 1.163 s (53.3 tok/s, 18.95 GiB active, 19.99 GiB peak)
+Generated 15 tokens at 8.4 tok/s
+INFO:     127.0.0.1:51858 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258078 reused)
+Archived local history in 1 segments
+Read 33 new tokens in 0.988 s (33.4 tok/s, 19.25 GiB active, 20.52 GiB peak)
+Generated 15 tokens at 10.3 tok/s
+INFO:     127.0.0.1:51859 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258115 tokens, 258049 reused)
+Archived local history in 1 segments
+Read 66 new tokens in 1.382 s (47.8 tok/s, 18.96 GiB active, 20.52 GiB peak)
+Generated 15 tokens at 9.1 tok/s
+INFO:     127.0.0.1:51861 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258115 tokens, 258077 reused)
+Archived local history in 1 segments
+Read 38 new tokens in 0.987 s (38.5 tok/s, 19.25 GiB active, 20.52 GiB peak)
+Generated 14 tokens at 9.7 tok/s
+INFO:     127.0.0.1:51862 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258049 reused)
+Archived local history in 1 segments
+Read 62 new tokens in 1.168 s (53.1 tok/s, 18.95 GiB active, 20.52 GiB peak)
+Generated 15 tokens at 9.5 tok/s
+INFO:     127.0.0.1:51865 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258077 reused)
+Archived local history in 1 segments
+Read 34 new tokens in 0.978 s (34.8 tok/s, 19.25 GiB active, 20.52 GiB peak)
+Generated 15 tokens at 8.4 tok/s
+INFO:     127.0.0.1:51866 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258115 tokens, 258049 reused)
+Archived local history in 1 segments
+Read 66 new tokens in 1.386 s (47.6 tok/s, 18.96 GiB active, 20.52 GiB peak)
+Generated 15 tokens at 7.6 tok/s
+INFO:     127.0.0.1:51868 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258115 tokens, 258077 reused)
+Archived local history in 1 segments
+Read 38 new tokens in 0.989 s (38.4 tok/s, 19.25 GiB active, 20.52 GiB peak)
+Generated 18 tokens at 12.7 tok/s
+INFO:     127.0.0.1:51869 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258049 reused)
+Archived local history in 1 segments
+Read 62 new tokens in 1.171 s (53.0 tok/s, 18.95 GiB active, 20.52 GiB peak)
+Generated 18 tokens at 11.3 tok/s
+INFO:     127.0.0.1:51870 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258115 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 47 new tokens in 1.050 s (44.8 tok/s, 19.25 GiB active, 20.52 GiB peak)
+Generated 17 tokens at 11.6 tok/s
+INFO:     127.0.0.1:51871 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 43 new tokens in 1.049 s (41.0 tok/s, 19.16 GiB active, 20.52 GiB peak)
+Generated 17 tokens at 11.9 tok/s
+INFO:     127.0.0.1:51872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258077 reused)
+Archived local history in 1 segments
+Read 34 new tokens in 0.980 s (34.7 tok/s, 19.15 GiB active, 20.52 GiB peak)
+Generated 16 tokens at 11.1 tok/s
+INFO:     127.0.0.1:51875 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258115 tokens, 258049 reused)
+Archived local history in 1 segments
+Read 66 new tokens in 1.385 s (47.7 tok/s, 18.96 GiB active, 20.52 GiB peak)
+Generated 16 tokens at 10.6 tok/s
+INFO:     127.0.0.1:51877 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258115 tokens, 258077 reused)
+Archived local history in 1 segments
+Read 38 new tokens in 0.981 s (38.7 tok/s, 19.25 GiB active, 20.52 GiB peak)
+Generated 15 tokens at 10.3 tok/s
+INFO:     127.0.0.1:51878 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258049 reused)
+Archived local history in 1 segments
+Read 62 new tokens in 1.167 s (53.1 tok/s, 18.95 GiB active, 20.52 GiB peak)
+Generated 15 tokens at 8.5 tok/s
+INFO:     127.0.0.1:51879 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258115 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 47 new tokens in 1.053 s (44.6 tok/s, 19.25 GiB active, 20.52 GiB peak)
+Generated 19 tokens at 13.1 tok/s
+INFO:     127.0.0.1:51880 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 43 new tokens in 1.048 s (41.0 tok/s, 19.16 GiB active, 20.52 GiB peak)
+Generated 19 tokens at 9.8 tok/s
+INFO:     127.0.0.1:51881 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258115 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 47 new tokens in 1.049 s (44.8 tok/s, 19.15 GiB active, 20.52 GiB peak)
+Generated 17 tokens at 11.8 tok/s
+INFO:     127.0.0.1:51882 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 43 new tokens in 1.045 s (41.1 tok/s, 19.15 GiB active, 20.52 GiB peak)
+Generated 17 tokens at 8.0 tok/s
+INFO:     127.0.0.1:51883 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258077 reused)
+Archived local history in 1 segments
+Read 34 new tokens in 0.987 s (34.4 tok/s, 19.15 GiB active, 20.52 GiB peak)
+Generated 17 tokens at 8.0 tok/s
+INFO:     127.0.0.1:51884 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258115 tokens, 258049 reused)
+Archived local history in 1 segments
+Read 66 new tokens in 1.386 s (47.6 tok/s, 18.96 GiB active, 20.52 GiB peak)
+Generated 17 tokens at 8.3 tok/s
+INFO:     127.0.0.1:51885 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258111 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 43 new tokens in 1.049 s (41.0 tok/s, 19.25 GiB active, 20.52 GiB peak)
+Generated 16 tokens at 9.0 tok/s
+INFO:     127.0.0.1:51886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258115 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 47 new tokens in 1.052 s (44.7 tok/s, 19.16 GiB active, 20.52 GiB peak)
+Generated 16 tokens at 9.2 tok/s
+INFO:     127.0.0.1:51887 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (258092 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 24 new tokens in 0.711 s (33.8 tok/s, 19.15 GiB active, 20.52 GiB peak)
+Generated 5 tokens at 6.2 tok/s
+INFO:     127.0.0.1:51888 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 288 tokens, effort off
+Reading prompt (258318 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 250 new tokens in 3.777 s (66.2 tok/s, 19.17 GiB active, 20.52 GiB peak)
+Generated 190 tokens at 35.0 tok/s
+INFO:     127.0.0.1:51891 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 112 tokens, effort off
+Reading prompt (258597 tokens, 258508 reused)
+Archived local history in 1 segments
+Read 89 new tokens in 1.521 s (58.5 tok/s, 18.95 GiB active, 20.52 GiB peak)
+Generated 24 tokens at 27.3 tok/s
+INFO:     127.0.0.1:51893 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 208 tokens, effort off
+Reading prompt (258261 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 193 new tokens in 3.247 s (59.4 tok/s, 18.75 GiB active, 20.52 GiB peak)
+Generated 170 tokens at 37.4 tok/s
+INFO:     127.0.0.1:51894 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 384 tokens, effort off
+Reading prompt (258226 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 158 new tokens in 2.473 s (63.9 tok/s, 18.75 GiB active, 20.52 GiB peak)
+Generated 185 tokens at 35.8 tok/s
+INFO:     127.0.0.1:51895 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51897 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51898 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51899 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258137 tokens, 258068 reused)
+Archived local history in 1 segments
+Read 69 new tokens in 1.381 s (50.0 tok/s, 18.74 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 17.9 tok/s
+INFO:     127.0.0.1:51900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258179 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 106 new tokens in 1.997 s (53.1 tok/s, 18.74 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 25.8 tok/s
+INFO:     127.0.0.1:51902 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258137 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 64 new tokens in 1.155 s (55.4 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 17.9 tok/s
+INFO:     127.0.0.1:51904 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258179 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 106 new tokens in 2.009 s (52.8 tok/s, 18.74 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 30.6 tok/s
+INFO:     127.0.0.1:51906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258137 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 64 new tokens in 1.151 s (55.6 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 17.7 tok/s
+INFO:     127.0.0.1:51908 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258179 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 106 new tokens in 2.005 s (52.9 tok/s, 18.74 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 30.2 tok/s
+INFO:     127.0.0.1:51909 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258137 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 64 new tokens in 1.159 s (55.2 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 18.0 tok/s
+INFO:     127.0.0.1:51911 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258179 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 106 new tokens in 2.008 s (52.8 tok/s, 18.74 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 30.5 tok/s
+INFO:     127.0.0.1:51913 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258137 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 64 new tokens in 1.153 s (55.5 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 25.3 tok/s
+INFO:     127.0.0.1:51916 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258179 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 106 new tokens in 2.005 s (52.9 tok/s, 18.74 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 30.6 tok/s
+INFO:     127.0.0.1:51918 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258137 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 64 new tokens in 1.155 s (55.4 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 18.1 tok/s
+INFO:     127.0.0.1:51919 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258179 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 106 new tokens in 2.007 s (52.8 tok/s, 18.74 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 29.9 tok/s
+INFO:     127.0.0.1:51922 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258179 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 106 new tokens in 2.013 s (52.7 tok/s, 18.74 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 30.4 tok/s
+INFO:     127.0.0.1:51923 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258137 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 64 new tokens in 1.153 s (55.5 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 17.9 tok/s
+INFO:     127.0.0.1:51926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258179 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 106 new tokens in 2.009 s (52.8 tok/s, 18.74 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 30.3 tok/s
+INFO:     127.0.0.1:51927 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258137 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 64 new tokens in 1.153 s (55.5 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 18.0 tok/s
+INFO:     127.0.0.1:51930 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258179 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 106 new tokens in 2.009 s (52.8 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 29.9 tok/s
+INFO:     127.0.0.1:51931 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258137 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 64 new tokens in 1.157 s (55.3 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 17.8 tok/s
+INFO:     127.0.0.1:51934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258179 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 106 new tokens in 2.006 s (52.8 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 30.1 tok/s
+INFO:     127.0.0.1:51935 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258137 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 64 new tokens in 1.163 s (55.1 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 18.0 tok/s
+INFO:     127.0.0.1:51936 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258179 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 106 new tokens in 2.009 s (52.8 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 29.9 tok/s
+INFO:     127.0.0.1:51937 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258137 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 64 new tokens in 1.162 s (55.1 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 18.0 tok/s
+INFO:     127.0.0.1:51938 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258179 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 106 new tokens in 2.008 s (52.8 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 30.6 tok/s
+INFO:     127.0.0.1:51939 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 96 tokens, effort off
+Reading prompt (258137 tokens, 258073 reused)
+Archived local history in 1 segments
+Read 64 new tokens in 1.153 s (55.5 tok/s, 18.73 GiB active, 20.52 GiB peak)
+Generated 38 tokens at 17.9 tok/s
+INFO:     127.0.0.1:51940 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51942 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51943 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 208 tokens, effort off
+Reading prompt (258468 tokens, 256421 reused)
+  256933/258468 tokens (6.584 s, 20.52 GiB peak MLX)
+  257445/258468 tokens (13.159 s, 20.52 GiB peak MLX)
+  257957/258468 tokens (19.735 s, 20.52 GiB peak MLX)
+Archived local history in 1 segments
+Read 2047 new tokens in 27.082 s (75.6 tok/s, 18.61 GiB active, 20.52 GiB peak)
+Generated 98 tokens at 28.8 tok/s
+INFO:     127.0.0.1:51950 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51951 - "GET /health HTTP/1.1" 200 OK

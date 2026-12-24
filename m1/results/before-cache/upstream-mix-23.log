@@ -1,0 +1,46 @@
+Glimmer will load on the first chat request.
+INFO:     Started server process [7192]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:51402 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51412 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51413 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Reply budget of 32 tokens, effort off
+Reading prompt (19 tokens, 0 reused)
+Prompt processed in 0.23s at 81.2 tok/s
+Generated 32 tokens at 31.8 tok/s
+INFO:     127.0.0.1:51416 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (2049 tokens, 0 reused)
+Prompt 512/2049 tokens at 166.4 tok/s
+Prompt 1024/2049 tokens at 165.6 tok/s
+Prompt 1536/2049 tokens at 164.7 tok/s
+Prompt 2048/2049 tokens at 163.4 tok/s
+Prompt processed in 12.64s at 162.1 tok/s
+Generated 13 tokens at 29.1 tok/s
+INFO:     127.0.0.1:51417 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (2109 tokens, 2062 reused)
+Prompt processed in 0.37s at 126.0 tok/s
+Generated 128 tokens at 44.2 tok/s
+INFO:     127.0.0.1:51418 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (55 tokens, 0 reused)
+Prompt processed in 0.39s at 139.7 tok/s
+Generated 128 tokens at 37.9 tok/s
+INFO:     127.0.0.1:51419 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (42 tokens, 0 reused)
+Prompt processed in 0.35s at 119.9 tok/s
+Generated 128 tokens at 26.2 tok/s
+INFO:     127.0.0.1:51422 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 961 tokens, effort off
+Reading prompt (929 tokens, 0 reused)
+Prompt 512/929 tokens at 166.6 tok/s
+Prompt processed in 5.70s at 163.1 tok/s
+Generated 869 tokens at 130.2 tok/s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7192]

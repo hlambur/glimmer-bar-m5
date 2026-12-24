@@ -1,5 +1,9 @@
 # glimmer-bar-m5
 
+**[M1 Max · 32 GB · 256K](m1/README.md)**  ·  [Original M1 benchmark](m1/BENCHMARKS.md)
+
+This commit preserves the first M1 build in `m1/`. The instructions below cover the M5 Pro.
+
 **Muse Glimmer 1.5 on a MacBook Pro with an M5 Pro and 64 GB of unified memory.** [Guille (@angeris)](https://github.com/angeris/glimmer-bar) tuned glimmer-bar for his 24 GB M2 Air and suggested pointing a coding agent at the repo. I took him up on it. Codex and I tuned the text server for this Mac, then measured the original and the fork on the **same machine**.
 
 - **[64K · Same code in 55% less time](docs/64k.md)** — Python and JavaScript took **5.045 → 2.275 s** together. All 16 answers matched byte for byte. A separate four-request coding workload went from **27.16 → 9.53 s**.

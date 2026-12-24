@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Start or stop this Glimmer server in the current macOS login session."""
+
+import argparse
+from http.client import HTTPConnection, HTTPException
+import json
+import os
+from pathlib import Path
+import plistlib
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parent
+APP = Path.home() / "Library" / "Application Support" / "Glimmer M1 Max"
+RUNDIR = APP / ".run"
+LABEL = "local.glimmer.m1max"
+DOMAIN = f"gui/{os.getuid()}"
+JOB = f"{DOMAIN}/{LABEL}"
+MANIFEST = RUNDIR / "server.plist"
+LOG = RUNDIR / "server.log"
+URL = "http://127.0.0.1:8000/v1"
+
+
+def config():
+    return dict(
+        Label=LABEL,
+        ProgramArguments=[str(APP / "run-m1")],
+        WorkingDirectory=str(APP),
+        RunAtLoad=True,
+        KeepAlive=False,
+        StandardOutPath=str(LOG),
+        StandardErrorPath=str(LOG),
+        ProcessType="Interactive",
+        Umask=0o077,
+    )
+
+
+def job_state():
+    job = subprocess.run(["/bin/launchctl", "print", JOB], capture_output=True, text=True)
+    if job.returncode:
+        return None
+    for line in job.stdout.splitlines():
+        if line.strip().startswith("state = "):
+            return line.split(" = ", 1)[1].strip()
+    return "registered"
+
+
+def health():
+    conn = HTTPConnection("127.0.0.1", 8000, timeout=2)
+    try:
+        conn.request("GET", "/health")
+        r = conn.getresponse()
+        if r.status == 200:
+            data = json.load(r)
+            if (
+                isinstance(data, dict)
+                and data.get("model") == "glimmer-1.5"
+                and data.get("context_length") == 262144
+            ):
+                return data
+    except (OSError, ValueError, HTTPException):
+        pass
+    finally:
+        conn.close()
+
+
+def progress():
+    """Read only counters while the GPU is too busy to answer a health check."""
+    try:
+        with LOG.open("rb") as stream:
+            stream.seek(max(0, os.fstat(stream.fileno()).st_size - 8192))
+            lines = stream.read().decode(errors="replace").splitlines()
+    except OSError:
+        return
+    for line in reversed(lines):
+        if line.startswith(
+            ("Read ", "Reading prompt", "Stopped", "Generated", "Kept ", "Request cancelled")
+        ):
+            return
+        step = re.fullmatch(r"\s*(\d+)/(\d+) tokens \(([0-9.]+) s, ([0-9.]+) GiB peak MLX\)", line)
+        if step:
+            pos, total, elapsed, peak = step.groups()
+            minutes, seconds = divmod(round(float(elapsed)), 60)
+            return (
+                f"Reading {int(pos):,} of {int(total):,} prompt tokens · "
+                f"{minutes}m {seconds:02d}s elapsed · {peak} GiB peak MLX"
+            )
+
+
+def check():
+    state = job_state()
+    info = health()
+    reading = progress() if state == "running" and (not info or info["busy"]) else None
+    if reading:
+        print(f"Running · {URL} · glimmer-1.5\n{reading}")
+    elif state and info:
+        status = "busy" if info["busy"] else "loaded" if info["loaded"] else "loads on first chat"
+        print(f"Running · {URL} · glimmer-1.5 · 262,144 tokens · {status}")
+    elif state == "not running":
+        print(f"Glimmer exited. Run ./glimmer start to restart. See {LOG}")
+    elif state:
+        print(f"Service {state}, waiting for API (loading or busy). See {LOG}")
+    elif info:
+        print(f"Glimmer available at {URL} from another process.")
+    else:
+        print("Glimmer is stopped.")
+
+
+def install():
+    """Keep launchd's executable and logs outside macOS-protected Documents."""
+    os.umask(0o077)
+    APP.mkdir(mode=0o700, parents=True, exist_ok=True)
+    (APP / "runtime").mkdir(mode=0o700, exist_ok=True)
+    RUNDIR.mkdir(mode=0o700, exist_ok=True)
+    if ROOT != APP:
+        files = [
+            ROOT / name
+            for name in ("launch.py", "run-m1", "glimmer", "profiles.json", "pyproject.toml", "uv.lock")
+        ]
+        files += [path for path in (ROOT / "runtime").iterdir() if path.suffix in {".py", ".metal"}]
+        for src in files:
+            dest = APP / src.relative_to(ROOT)
+            if not dest.is_file() or src.read_bytes() != dest.read_bytes():
+                new = dest.with_name(dest.name + ".new")
+                shutil.copyfile(src, new)
+                new.chmod(0o700 if os.access(src, os.X_OK) else 0o600)
+                new.replace(dest)
+    uv = shutil.which("uv") or "/opt/homebrew/bin/uv"
+    subprocess.run(
+        [uv, "sync", "--offline", "--frozen", "--no-dev", "--python", "3.13", "--quiet"],
+        cwd=APP,
+        check=True,
+    )
+
+
+def unregister():
+    subprocess.run(["/bin/launchctl", "bootout", JOB], check=True)
+    # The HTTP socket can close while the job is still marked SIGTERMed.
+    # A new bootstrap needs the label to be free as well.
+    for _ in range(150):
+        if job_state() is None:
+            return
+        time.sleep(0.2)
+    sys.exit(f"Shutdown requested. macOS is still releasing {LABEL}.")
+
+
+def start():
+    state = job_state()
+    if state == "not running":
+        unregister()
+    elif state:
+        check()
+        return
+    with socket.socket() as test:
+        test.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            test.bind(("127.0.0.1", 8000))
+        except OSError:
+            sys.exit("Port 8000 is in use. The existing process was left running.")
+    install()
+    MANIFEST.write_bytes(plistlib.dumps(config()))
+    LOG.write_text("")
+    subprocess.run(["/bin/launchctl", "bootstrap", DOMAIN, str(MANIFEST)], check=True)
+    for _ in range(100):
+        if health():
+            check()
+            return
+        time.sleep(0.2)
+    if job_state():
+        subprocess.run(["/bin/launchctl", "bootout", JOB], check=False)
+    sys.exit(f"Startup failed. See {LOG}")
+
+
+def stop():
+    if not job_state():
+        print("This project's background server is stopped.")
+        return
+    unregister()
+    for _ in range(75):
+        if not health():
+            print("Stopped.")
+            return
+        time.sleep(0.2)
+    sys.exit("Shutdown requested. An API is still responding on port 8000.")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("action", choices=("start", "stop", "status", "config"))
+    action = ap.parse_args().action
+    if action == "config":
+        sys.stdout.buffer.write(plistlib.dumps(config()))
+    else:
+        {"start": start, "stop": stop, "status": check}[action]()

@@ -1,0 +1,168 @@
+Glimmer will load on the first chat request.
+INFO:     Started server process [3483]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:50298 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50310 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50311 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Loading Glimmer 1.5 and its assistant...
+Reply budget of 32 tokens, effort off
+Reading prompt (19 tokens, 0 reused)
+Generating (prompt took 0.87s)
+round pos=19 rows=8 accepted=5 tree=1 copy=0 propose_ms=309.47 verify_ms=92.64
+round pos=24 rows=8 accepted=8 tree=0 copy=0 propose_ms=191.08 verify_ms=95.88
+round pos=32 rows=8 accepted=1 tree=1 copy=0 propose_ms=16.18 verify_ms=90.13
+round pos=33 rows=8 accepted=3 tree=1 copy=0 propose_ms=17.61 verify_ms=90.60
+round pos=36 rows=8 accepted=2 tree=1 copy=0 propose_ms=17.95 verify_ms=93.89
+round pos=38 rows=8 accepted=3 tree=1 copy=0 propose_ms=17.43 verify_ms=92.64
+round pos=41 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.28 verify_ms=92.97
+round pos=43 rows=8 accepted=2 tree=1 copy=0 propose_ms=17.18 verify_ms=90.31
+round pos=45 rows=8 accepted=5 tree=1 copy=0 propose_ms=16.80 verify_ms=90.95
+Generated 32 tokens at 21.2 tok/s
+INFO:     127.0.0.1:50315 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 64 tokens, effort off
+Reading prompt (2049 tokens, 0 reused)
+  512/2049 tokens (3.100 s, 16.30 GiB peak MLX)
+  1024/2049 tokens (6.204 s, 16.38 GiB peak MLX)
+  1536/2049 tokens (9.315 s, 16.44 GiB peak MLX)
+  2048/2049 tokens (12.480 s, 16.50 GiB peak MLX)
+Generating (prompt took 12.58s)
+round pos=2049 rows=8 accepted=8 tree=0 copy=0 propose_ms=320.12 verify_ms=98.27
+round pos=2057 rows=8 accepted=6 tree=0 copy=0 propose_ms=18.78 verify_ms=97.94
+round pos=2063 rows=8 accepted=3 tree=1 copy=0 propose_ms=19.69 verify_ms=99.51
+Generated 17 tokens at 24.3 tok/s
+INFO:     127.0.0.1:50318 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (2113 tokens, 2066 reused)
+Generating (prompt took 0.38s)
+round pos=2113 rows=8 accepted=5 tree=0 copy=0 propose_ms=29.93 verify_ms=100.56
+round pos=2118 rows=8 accepted=8 tree=0 copy=0 propose_ms=20.25 verify_ms=100.95
+round pos=2126 rows=8 accepted=8 tree=0 copy=0 propose_ms=18.08 verify_ms=97.87
+round pos=2134 rows=8 accepted=7 tree=1 copy=0 propose_ms=18.65 verify_ms=100.86
+round pos=2141 rows=8 accepted=2 tree=0 copy=0 propose_ms=21.09 verify_ms=103.20
+round pos=2143 rows=8 accepted=7 tree=1 copy=0 propose_ms=19.96 verify_ms=101.08
+round pos=2150 rows=8 accepted=6 tree=1 copy=0 propose_ms=20.62 verify_ms=101.46
+round pos=2156 rows=8 accepted=3 tree=1 copy=0 propose_ms=20.43 verify_ms=101.16
+round pos=2159 rows=8 accepted=2 tree=1 copy=0 propose_ms=20.24 verify_ms=102.20
+round pos=2161 rows=8 accepted=8 tree=0 copy=0 propose_ms=20.24 verify_ms=100.56
+round pos=2169 rows=8 accepted=4 tree=1 copy=0 propose_ms=19.20 verify_ms=101.64
+round pos=2173 rows=8 accepted=7 tree=1 copy=0 propose_ms=21.78 verify_ms=100.99
+round pos=2180 rows=8 accepted=2 tree=1 copy=0 propose_ms=19.72 verify_ms=104.24
+round pos=2182 rows=8 accepted=6 tree=0 copy=0 propose_ms=20.01 verify_ms=102.56
+round pos=2188 rows=8 accepted=2 tree=0 copy=0 propose_ms=20.42 verify_ms=100.16
+round pos=2190 rows=8 accepted=5 tree=0 copy=0 propose_ms=19.75 verify_ms=97.16
+round pos=2195 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.19 verify_ms=99.09
+round pos=2197 rows=8 accepted=5 tree=0 copy=0 propose_ms=18.75 verify_ms=99.33
+round pos=2202 rows=8 accepted=5 tree=1 copy=0 propose_ms=18.49 verify_ms=98.66
+round pos=2207 rows=8 accepted=5 tree=1 copy=0 propose_ms=18.66 verify_ms=99.63
+round pos=2212 rows=29 accepted=3 tree=0 copy=1 propose_ms=18.72 verify_ms=352.17
+round pos=2215 rows=26 accepted=8 tree=0 copy=1 propose_ms=19.91 verify_ms=294.75
+round pos=2223 rows=8 accepted=8 tree=0 copy=0 propose_ms=19.26 verify_ms=100.72
+round pos=2231 rows=8 accepted=8 tree=0 copy=0 propose_ms=19.67 verify_ms=100.15
+round pos=2239 rows=2 accepted=2 tree=0 copy=1 propose_ms=19.90 verify_ms=93.24
+Generated 128 tokens at 36.2 tok/s
+INFO:     127.0.0.1:50320 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (55 tokens, 0 reused)
+Generating (prompt took 0.40s)
+round pos=55 rows=8 accepted=8 tree=0 copy=0 propose_ms=21.01 verify_ms=94.12
+round pos=63 rows=8 accepted=6 tree=1 copy=0 propose_ms=18.03 verify_ms=92.04
+round pos=69 rows=8 accepted=5 tree=1 copy=0 propose_ms=18.47 verify_ms=92.23
+round pos=74 rows=8 accepted=3 tree=1 copy=0 propose_ms=18.80 verify_ms=95.18
+round pos=77 rows=8 accepted=1 tree=0 copy=0 propose_ms=18.57 verify_ms=93.49
+round pos=78 rows=8 accepted=7 tree=0 copy=0 propose_ms=18.25 verify_ms=92.56
+round pos=85 rows=8 accepted=1 tree=0 copy=0 propose_ms=18.75 verify_ms=91.51
+round pos=86 rows=8 accepted=8 tree=0 copy=0 propose_ms=17.26 verify_ms=91.67
+round pos=94 rows=8 accepted=8 tree=0 copy=0 propose_ms=16.25 verify_ms=92.42
+round pos=102 rows=8 accepted=8 tree=0 copy=0 propose_ms=17.41 verify_ms=92.50
+round pos=110 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.15 verify_ms=93.51
+round pos=112 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.26 verify_ms=92.72
+round pos=114 rows=8 accepted=7 tree=1 copy=0 propose_ms=20.45 verify_ms=93.78
+round pos=121 rows=8 accepted=1 tree=1 copy=0 propose_ms=20.37 verify_ms=95.08
+round pos=122 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.74 verify_ms=91.17
+round pos=124 rows=8 accepted=1 tree=1 copy=0 propose_ms=17.53 verify_ms=92.11
+round pos=125 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.30 verify_ms=93.39
+round pos=127 rows=8 accepted=1 tree=1 copy=0 propose_ms=18.57 verify_ms=92.17
+round pos=128 rows=8 accepted=8 tree=0 copy=0 propose_ms=18.71 verify_ms=90.30
+round pos=136 rows=8 accepted=2 tree=1 copy=0 propose_ms=17.05 verify_ms=91.95
+round pos=138 rows=8 accepted=3 tree=1 copy=0 propose_ms=18.25 verify_ms=93.81
+round pos=141 rows=8 accepted=6 tree=0 copy=0 propose_ms=18.28 verify_ms=89.69
+round pos=147 rows=8 accepted=1 tree=0 copy=0 propose_ms=18.28 verify_ms=90.19
+round pos=148 rows=8 accepted=7 tree=0 copy=0 propose_ms=18.63 verify_ms=89.99
+round pos=155 rows=8 accepted=1 tree=0 copy=0 propose_ms=19.12 verify_ms=89.58
+round pos=156 rows=8 accepted=8 tree=0 copy=0 propose_ms=19.02 verify_ms=89.78
+round pos=164 rows=8 accepted=4 tree=1 copy=0 propose_ms=18.18 verify_ms=93.40
+round pos=168 rows=8 accepted=2 tree=1 copy=0 propose_ms=19.03 verify_ms=94.19
+round pos=170 rows=8 accepted=6 tree=1 copy=0 propose_ms=19.08 verify_ms=92.47
+round pos=176 rows=8 accepted=8 tree=0 copy=0 propose_ms=19.60 verify_ms=91.34
+Generated 128 tokens at 37.6 tok/s
+INFO:     127.0.0.1:50321 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 128 tokens, effort off
+Reading prompt (42 tokens, 0 reused)
+Generating (prompt took 0.36s)
+round pos=42 rows=8 accepted=3 tree=1 copy=0 propose_ms=21.17 verify_ms=92.85
+round pos=45 rows=8 accepted=3 tree=1 copy=0 propose_ms=18.14 verify_ms=92.19
+round pos=48 rows=8 accepted=2 tree=1 copy=0 propose_ms=17.39 verify_ms=92.59
+round pos=50 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.65 verify_ms=93.45
+round pos=52 rows=8 accepted=2 tree=1 copy=0 propose_ms=17.87 verify_ms=93.38
+round pos=54 rows=8 accepted=4 tree=1 copy=0 propose_ms=18.29 verify_ms=93.50
+round pos=58 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.12 verify_ms=91.49
+round pos=60 rows=8 accepted=3 tree=1 copy=0 propose_ms=18.32 verify_ms=94.03
+round pos=63 rows=8 accepted=3 tree=1 copy=0 propose_ms=18.04 verify_ms=91.36
+round pos=66 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.71 verify_ms=92.58
+round pos=68 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.32 verify_ms=95.54
+round pos=70 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.80 verify_ms=94.29
+round pos=72 rows=8 accepted=5 tree=1 copy=0 propose_ms=18.20 verify_ms=94.99
+round pos=77 rows=8 accepted=3 tree=1 copy=0 propose_ms=18.23 verify_ms=94.52
+round pos=80 rows=8 accepted=2 tree=1 copy=0 propose_ms=19.05 verify_ms=94.57
+round pos=82 rows=8 accepted=2 tree=1 copy=0 propose_ms=17.95 verify_ms=92.20
+round pos=84 rows=8 accepted=4 tree=1 copy=0 propose_ms=18.88 verify_ms=94.74
+round pos=88 rows=8 accepted=2 tree=1 copy=0 propose_ms=17.84 verify_ms=93.57
+round pos=90 rows=8 accepted=1 tree=1 copy=0 propose_ms=18.43 verify_ms=94.20
+round pos=91 rows=8 accepted=3 tree=1 copy=0 propose_ms=18.97 verify_ms=92.49
+round pos=94 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.73 verify_ms=94.70
+round pos=96 rows=8 accepted=3 tree=1 copy=0 propose_ms=18.45 verify_ms=93.04
+round pos=99 rows=8 accepted=3 tree=1 copy=0 propose_ms=18.77 verify_ms=94.92
+round pos=102 rows=8 accepted=2 tree=1 copy=0 propose_ms=19.14 verify_ms=95.24
+round pos=104 rows=8 accepted=3 tree=1 copy=0 propose_ms=17.67 verify_ms=92.97
+round pos=107 rows=8 accepted=5 tree=1 copy=0 propose_ms=19.10 verify_ms=90.55
+round pos=112 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.09 verify_ms=93.34
+round pos=114 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.33 verify_ms=94.46
+round pos=116 rows=8 accepted=1 tree=1 copy=0 propose_ms=17.42 verify_ms=91.49
+round pos=117 rows=8 accepted=4 tree=1 copy=0 propose_ms=19.17 verify_ms=93.17
+round pos=121 rows=8 accepted=1 tree=1 copy=0 propose_ms=18.65 verify_ms=93.63
+round pos=122 rows=8 accepted=4 tree=1 copy=0 propose_ms=17.47 verify_ms=90.56
+round pos=126 rows=8 accepted=4 tree=1 copy=0 propose_ms=17.38 verify_ms=93.28
+round pos=130 rows=8 accepted=6 tree=1 copy=0 propose_ms=17.37 verify_ms=91.26
+round pos=136 rows=8 accepted=3 tree=1 copy=0 propose_ms=18.09 verify_ms=91.82
+round pos=139 rows=8 accepted=3 tree=1 copy=0 propose_ms=18.19 verify_ms=93.86
+round pos=142 rows=8 accepted=1 tree=1 copy=0 propose_ms=19.73 verify_ms=94.92
+round pos=143 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.33 verify_ms=95.50
+round pos=145 rows=8 accepted=3 tree=1 copy=0 propose_ms=21.42 verify_ms=92.91
+round pos=148 rows=8 accepted=3 tree=1 copy=0 propose_ms=21.77 verify_ms=93.28
+round pos=151 rows=8 accepted=5 tree=1 copy=0 propose_ms=19.04 verify_ms=94.63
+round pos=156 rows=8 accepted=4 tree=1 copy=0 propose_ms=17.46 verify_ms=91.68
+round pos=160 rows=8 accepted=6 tree=1 copy=0 propose_ms=17.20 verify_ms=93.68
+round pos=166 rows=8 accepted=2 tree=1 copy=0 propose_ms=17.92 verify_ms=93.41
+round pos=168 rows=8 accepted=2 tree=1 copy=0 propose_ms=18.15 verify_ms=93.39
+Generated 128 tokens at 24.9 tok/s
+INFO:     127.0.0.1:50323 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Reply budget of 960 tokens, effort off
+Reading prompt (921 tokens, 0 reused)
+  512/921 tokens (3.057 s, 16.50 GiB peak MLX)
+Generating (prompt took 5.65s)
+round pos=921 rows=32 accepted=32 tree=0 copy=1 propose_ms=167.57 verify_ms=284.72
+round pos=953 rows=128 accepted=95 tree=0 copy=1 propose_ms=0.02 verify_ms=866.36
+round pos=1048 rows=32 accepted=32 tree=0 copy=1 propose_ms=31.53 verify_ms=284.44
+round pos=1080 rows=128 accepted=128 tree=0 copy=1 propose_ms=0.06 verify_ms=868.41
+round pos=1208 rows=128 accepted=128 tree=0 copy=1 propose_ms=0.04 verify_ms=866.39
+round pos=1336 rows=128 accepted=128 tree=0 copy=1 propose_ms=0.05 verify_ms=873.69
+round pos=1464 rows=128 accepted=128 tree=0 copy=1 propose_ms=0.02 verify_ms=865.64
+round pos=1592 rows=128 accepted=128 tree=0 copy=1 propose_ms=0.03 verify_ms=902.20
+round pos=1720 rows=75 accepted=68 tree=0 copy=1 propose_ms=0.02 verify_ms=622.88
+round pos=1788 rows=8 accepted=1 tree=1 copy=0 propose_ms=93.19 verify_ms=98.76
+Generated 868 tokens at 126.0 tok/s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [3483]
