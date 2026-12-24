@@ -1,0 +1,40 @@
+{
+  "draft": 7,
+  "vision": true,
+  "flags": [
+    "-np",
+    "1",
+    "-b",
+    "2048",
+    "-ub",
+    "512",
+    "-kvu",
+    "--spec-ngram-simple-size-n",
+    "7",
+    "--spec-ngram-simple-size-m",
+    "127"
+  ],
+  "env": {
+    "GLIMMER_ALIGN_CHECKPOINTS": 1,
+    "GLIMMER_TENSOR_TILE": 1,
+    "GLIMMER_UNIFORM_PROMPT": 1,
+    "GLIMMER_UNIFORM_VERIFY": 2,
+    "GLIMMER_MMA_NSG": 8,
+    "GLIMMER_SWA_REUSE": 1,
+    "GLIMMER_SPLIT_K": 128,
+    "GLIMMER_BRANCH_TEMP": 1.5,
+    "GLIMMER_FA_PROMPT": 1,
+    "GLIMMER_DENSE_FULL": 1,
+    "GLIMMER_I8_PROMPT": 7,
+    "GLIMMER_I8_GROUP": 1,
+    "GLIMMER_I8_VERIFY": 7,
+    "GLIMMER_I8_HILO": 1,
+    "GLIMMER_I8_SMALL": 7,
+    "GLIMMER_I8_OUTPUT": 7,
+    "GLIMMER_BRANCH_PREFIX": 1,
+    "GLIMMER_TREE_ROWS": 8,
+    "GLIMMER_SWA_KEEP": 32768,
+    "GLIMMER_COPY_PROMPT": 1
+  },
+  "spec": "ngram-simple,draft-dflash"
+}

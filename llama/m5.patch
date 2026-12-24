@@ -1,0 +1,3742 @@
+diff --git a/ggml/src/ggml-metal/ggml-metal-device.cpp b/ggml/src/ggml-metal/ggml-metal-device.cpp
+--- a/ggml/src/ggml-metal/ggml-metal-device.cpp
++++ b/ggml/src/ggml-metal/ggml-metal-device.cpp
+@@ -7,9 +7,12 @@
+ #include "ggml-impl.h"
+ 
+ #include <cassert>
++#include <cstdlib>
+ #include <memory>
+ #include <string>
+ #include <unordered_map>
++
++bool ggml_metal_glimmer_uniform_q4_k(const ggml_tensor * a);
+ 
+ struct ggml_metal_device_deleter {
+     void operator()(ggml_metal_device_t ctx) {
+@@ -930,17 +933,57 @@
+     } else if (ne01 <= GGML_METAL_MMA_MANY_ROWS) {
+         nsg = GGML_METAL_MMA_NSG_MID_ROWS;
+     }
++    // M5 Pro experiments only. Keep upstream safety limits and specializations.
++    const bool glimmer = type == GGML_TYPE_Q4_K && (ne00 == 6656 || ne00 == 19968 || ne00 == 4096) && ne01 >= 6144;
++    static const int m5_nsg = std::getenv("GLIMMER_MMA_NSG") ? std::atoi(std::getenv("GLIMMER_MMA_NSG")) : 0;
++    // Thirteen groups divide both 26 and 78 Q4_K blocks exactly.
++    if (glimmer && (m5_nsg == 2 || m5_nsg == 4 || m5_nsg == 8 || m5_nsg == 16 ||
++                    (m5_nsg == 13 && ne00 % (13*256) == 0))) {
++        nsg = m5_nsg;
++    }
+     res.nsg = ggml_metal_halve_to_limit(nsg, n_steps);
+ 
+     const int64_t nt_smem   = GGML_METAL_MMA_SMEM_MAX/(int64_t) ggml_metal_mul_mv_mma_smem(res.nsg, 1, res.rt, op->src[0]->type == GGML_TYPE_F8_E4M3);
+     const int64_t nt_rows   = ne01/(GGML_METAL_MIN_THREADGROUPS*GGML_METAL_MMA_TILE);
+     res.nt = ggml_metal_halve_to_limit(GGML_METAL_MMA_NT_MAX, std::min(nt_smem, nt_rows));
++    static const int m5_nt = std::getenv("GLIMMER_MMA_NT") ? std::atoi(std::getenv("GLIMMER_MMA_NT")) : 0;
++    if (glimmer && (m5_nt == 1 || m5_nt == 2)) {
++        res.nt = std::min(res.nt, m5_nt);
++    }
+ 
+     return res;
+ }
+ 
+ // the pipeline for the tiling, with fewer simdgroups when the device cannot run that many threads
+ ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_mul_mv_mma_auto(ggml_metal_library_t lib, const ggml_tensor * op, bool add) {
++    // Keep MMA's argument layout, dispatch and existing fallback for fused ADD.
++    static const int short_nax = std::getenv("GLIMMER_VERIFY_NAX") ? std::atoi(std::getenv("GLIMMER_VERIFY_NAX")) : 0;
++    if (short_nax >= 1 && short_nax <= 3 && !add && op->src[0]->type == GGML_TYPE_Q4_K && op->src[1]->type == GGML_TYPE_F32) {
++        const ggml_tensor * a = op->src[0];
++        const ggml_tensor * b = op->src[1];
++        const int bm  = short_nax == 1 ? 16 : 32;
++        const int bk  = short_nax == 3 ? 64 : 128;
++        const int nsg = short_nax == 2 ? 4 : 2;
++        if ((a->ne[0] == 6656 || a->ne[0] == 19968 || a->ne[0] == 4096) &&
++            op->ne[0] % bm == 0 && op->ne[1] >= 3 && op->ne[1] <= 16 && op->ne[2] == 1 && op->ne[3] == 1 &&
++            ((uintptr_t) a->data % 16 == 0) && a->nb[1] % 16 == 0 && ((uintptr_t) b->data % 16 == 0) &&
++            b->nb[1]/sizeof(float) <= INT32_MAX && ggml_prec_get_src(op, 1) == GGML_PREC_UNDEFINED &&
++            ggml_metal_device_get_props(ggml_metal_library_get_device(lib))->has_tensor) {
++            char name[128];
++            snprintf(name, sizeof(name), "kernel_glimmer_verify_nax_v%d", short_nax);
++            auto p = ggml_metal_library_get_pipeline(lib, name);
++            if (!p.pipeline) {
++                GGML_LOG_INFO("%s: using %s\n", __func__, name);
++                p = ggml_metal_library_compile_pipeline(lib, name, name, nullptr);
++            }
++            p.nr0 = bm;
++            p.nr1 = 16;
++            p.nsg = nsg;
++            p.smem = bm*bk*sizeof(ggml_fp16_t);
++            return p;
++        }
++    }
++
+     ggml_metal_mma_tiling tiling = ggml_metal_op_mul_mat_mma_tiling(op);
+ 
+     auto pipeline = ggml_metal_library_get_pipeline_mul_mv_mma(lib, op, tiling.nsg, tiling.nt, tiling.rt, add);
+@@ -965,9 +1008,27 @@
+     GGML_ASSERT(ne12 <= INT16_MAX && r2 <= INT16_MAX && r3 <= INT16_MAX);
+ 
+     // the specialized kernels unroll over a compile-time row length
+-    const int ne00 = ggml_metal_mul_mv_mma_kind(tsrc0, rt) != GGML_METAL_MMA_KIND_GEN ? op->src[0]->ne[0] : 0;
+-
+-    snprintf(base, 256, "kernel_mul_mv_mma_%s_%s_nt%d_rt%d", ggml_type_name(tsrc0), ggml_type_name(tsrc1), nt, rt);
++    static const int glimmer_variant = std::getenv("GLIMMER_MMA_VARIANT") ? std::atoi(std::getenv("GLIMMER_MMA_VARIANT")) : 0;
++    const bool custom = (glimmer_variant == 1 || glimmer_variant == 2) && tsrc0 == GGML_TYPE_Q4_K && tsrc1 == GGML_TYPE_F32;
++    const char * kernel_type = custom ? (glimmer_variant == 1 ? "glimmer_vec" : "glimmer_half") : ggml_type_name(tsrc0);
++    // Opt in only for aligned Glimmer Q4_K matrices covered by the verifier.
++    static const int verify_pack = std::getenv("GLIMMER_VERIFY_PACK") ? std::atoi(std::getenv("GLIMMER_VERIFY_PACK")) : 0;
++    static const int uniform_mode = std::getenv("GLIMMER_UNIFORM_VERIFY") ? std::atoi(std::getenv("GLIMMER_UNIFORM_VERIFY")) : 0;
++    const ggml_tensor * a = op->src[0];
++    const bool aligned_q4 = tsrc0 == GGML_TYPE_Q4_K && tsrc1 == GGML_TYPE_F32 &&
++        (a->ne[0] == 6656 || a->ne[0] == 19968 || a->ne[0] == 4096) &&
++        ((uintptr_t) a->data % 16 == 0) && a->nb[1] % 16 == 0 && a->nb[2] % 16 == 0 && a->nb[3] % 16 == 0 &&
++        ((uintptr_t) op->src[1]->data % 16 == 0);
++    const bool verify = (verify_pack == 128 || verify_pack == 256) && aligned_q4;
++    const bool uniform_q4 = (uniform_mode == 1 || uniform_mode == 2) && aligned_q4 && ggml_metal_glimmer_uniform_q4_k(a);
++    if (uniform_q4) {
++        kernel_type = uniform_mode == 1 ? "glimmer_uniform256" : "glimmer_uniform128";
++    } else if (verify) {
++        kernel_type = verify_pack == 128 ? "glimmer_verify128" : "glimmer_verify256";
++    }
++    const int ne00 = (uniform_q4 || verify || custom || ggml_metal_mul_mv_mma_kind(tsrc0, rt) != GGML_METAL_MMA_KIND_GEN) ? a->ne[0] : 0;
++
++    snprintf(base, 256, "kernel_mul_mv_mma_%s_%s_nt%d_rt%d", kernel_type, ggml_type_name(tsrc1), nt, rt);
+     snprintf(name, 256, "%s_nsg=%d_ne12=%d_r2=%d_r3=%d_ne00=%d_add=%d", base, nsg, ne12, r2, r3, ne00, add);
+ 
+     ggml_metal_pipeline_with_params res = ggml_metal_library_get_pipeline(lib, name);
+@@ -1028,6 +1089,41 @@
+     const int16_t r3   = (int16_t) (ne13 / op->src[0]->ne[3]);
+ 
+     const bool use_tensor = has_tensor && !prec_f32;
++
++    static const int prompt_tile = std::getenv("GLIMMER_TENSOR_TILE") ? std::atoi(std::getenv("GLIMMER_TENSOR_TILE")) : 0;
++    const int bn = (prompt_tile % 2 == 1 || prompt_tile == 6) ? 128 : 64;
++    const int bk = (prompt_tile == 3 || prompt_tile == 4 || prompt_tile == 9) ? 128 : 64;
++    const int bm = (prompt_tile == 5 || prompt_tile == 9) ? 32 : (prompt_tile == 7 || prompt_tile == 8) ? 128 : 64;
++    const int nsg = (prompt_tile == 5 || prompt_tile == 6 || prompt_tile == 9) ? 2 : 4;
++    const int64_t k = op->src[0]->ne[0];
++    if (prompt_tile >= 1 && prompt_tile <= 9 && use_tensor && !prec_bf16 &&
++        tsrc0 == GGML_TYPE_Q4_K && tsrc1 == GGML_TYPE_F32 && (k == 6656 || k == 19968 || k == 4096) &&
++        op->ne[0] % bm == 0 && op->ne[1] % bn == 0 && op->ne[2] == 1 && op->ne[3] == 1 &&
++        op->src[0]->nb[1] % 4 == 0 && ((uintptr_t)op->src[0]->data) % 4 == 0 &&
++        op->src[1]->nb[0] == sizeof(float) && op->src[1]->nb[1] % 16 == 0 &&
++        ((uintptr_t)op->src[1]->data) % 16 == 0) {
++        static const int glimmer_uniform = std::getenv("GLIMMER_UNIFORM_PROMPT") ? std::atoi(std::getenv("GLIMMER_UNIFORM_PROMPT")) : 0;
++        if (((prompt_tile == 1 && (glimmer_uniform == 1 || glimmer_uniform == 2)) ||
++                (prompt_tile == 8 && glimmer_uniform == 3) || (prompt_tile == 3 && glimmer_uniform == 4)) &&
++                (uintptr_t) op->src[0]->data % 16 == 0 && op->src[0]->nb[1] % 16 == 0 &&
++                ggml_metal_glimmer_uniform_q4_k(op->src[0])) {
++            snprintf(name, sizeof(name), "kernel_glimmer_uniform_prompt_%d", glimmer_uniform);
++        } else if (prompt_tile < 5) {
++            snprintf(name, sizeof(name), "kernel_glimmer_q4_K_%d_%d", bn, bk);
++        } else {
++            snprintf(name, sizeof(name), "kernel_glimmer_q4_K_v%d", prompt_tile);
++        }
++        auto p = ggml_metal_library_get_pipeline(lib, name);
++        if (!p.pipeline) {
++            GGML_LOG_INFO("%s: using %s\n", __func__, name);
++            p = ggml_metal_library_compile_pipeline(lib, name, name, nullptr);
++        }
++        p.nr0 = bm;
++        p.nr1 = bn;
++        p.smem = bm*bk*sizeof(ggml_fp16_t);
++        p.nsg = nsg;
++        return p;
++    }
+ 
+     // src0 in the operand type can wrap device memory directly, which requires aligned rows
+     const bool direct = use_tensor &&
+@@ -1187,6 +1283,20 @@
+             {
+                 nsg = N_SG_Q4_K;
+                 nr0 = N_R0_Q4_K;
++                static const int mode = std::getenv("GLIMMER_UNIFORM_MV") ? std::atoi(std::getenv("GLIMMER_UNIFORM_MV")) : 0;
++                const ggml_tensor * a = op->src[0];
++                const ggml_tensor * b = op->src[1];
++                if ((mode == 1 || mode == 2) && tsrc1 == GGML_TYPE_F32 && (ne11 == 1 || ne11 == 2) &&
++                    (ne00 == 6656 || ne00 == 19968 || ne00 == 4096) && !ggml_is_transposed(a) && !ggml_is_transposed(b) &&
++                    a->nb[0] == ggml_type_size(tsrc0) && b->nb[0] == sizeof(float) &&
++                    ((uintptr_t) a->data % 16 == 0) && a->nb[1] % 16 == 0 && a->nb[2] % 16 == 0 && a->nb[3] % 16 == 0 &&
++                    ((uintptr_t) b->data % 16 == 0) && b->nb[1] % 16 == 0 && b->nb[2] % 16 == 0 && b->nb[3] % 16 == 0 &&
++                    ggml_metal_glimmer_uniform_q4_k(a)) {
++                    nr0 = mode == 1 ? 2 : 4;
++                    nr1 = ne11;
++                    suffix = nr0 == 2 ? (nr1 == 1 ? "_glimmer_u2x1" : "_glimmer_u2x2")
++                                      : (nr1 == 1 ? "_glimmer_u4x1" : "_glimmer_u4x2");
++                }
+             } break;
+         case GGML_TYPE_Q5_K:
+             {
+diff --git a/ggml/src/ggml-metal/ggml-metal-common.cpp b/ggml/src/ggml-metal/ggml-metal-common.cpp
+--- a/ggml/src/ggml-metal/ggml-metal-common.cpp
++++ b/ggml/src/ggml-metal/ggml-metal-common.cpp
+@@ -6,6 +6,7 @@
+ #include "ggml-backend-impl.h"
+ 
+ #include <vector>
++#include <cstdlib>
+ 
+ // must stay in sync with the kernel_fwht_<type>_<N> templates in misc.metal. Widths up to
+ // 512 run on the simdgroup kernel and need no threadgroup memory. The wider ones allocate
+@@ -153,6 +154,10 @@
+ bool ggml_metal_op_mul_mat_use_mma(const struct ggml_tensor * op) {
+     const ggml_tensor * src0 = op->src[0];
+     const ggml_tensor * src1 = op->src[1];
++    static const bool prefer_mm = std::getenv("GLIMMER_USE_MM_9") != nullptr;
++    if (prefer_mm && src0->type == GGML_TYPE_Q4_K && src1->ne[1] > 8) {
++        return false;
++    }
+ 
+     // the batch shape goes into int16 function constants
+     const bool batch_ok = src1->ne[2] <= INT16_MAX && src1->ne[2]/src0->ne[2] <= INT16_MAX && src1->ne[3]/src0->ne[3] <= INT16_MAX;
+diff --git a/ggml/src/ggml-metal/ggml-metal.cpp b/ggml/src/ggml-metal/ggml-metal.cpp
+--- a/ggml/src/ggml-metal/ggml-metal.cpp
++++ b/ggml/src/ggml-metal/ggml-metal.cpp
+@@ -11,6 +11,10 @@
+ 
+ #include <mutex>
+ #include <string>
++#include <cstdlib>
++#include <cstring>
++#include <unordered_map>
++#include <unordered_set>
+ 
+ #define GGML_METAL_NAME "MTL"
+ #define GGML_METAL_MAX_DEVICES 16
+@@ -22,6 +26,87 @@
+ // forward declaration
+ static bool ggml_backend_buffer_is_metal(ggml_backend_buffer_t buffer);
+ 
++// Specialize immutable Glimmer weights only after checking every Q4_K block.
++// Cache by buffer lifetime and address so no new model inherits a verdict.
++namespace {
++struct glimmer_index {
++    std::mutex lock;
++    std::unordered_map<ggml_backend_buffer_t, std::unordered_map<const void *, size_t>> checked;
++    std::unordered_set<ggml_backend_buffer_t> asynchronous;
++};
++glimmer_index & glimmer_weights() {
++    static glimmer_index index;
++    return index;
++}
++bool glimmer_enabled() {
++    static const bool enabled = std::getenv("GLIMMER_UNIFORM_PROMPT") ||
++            std::getenv("GLIMMER_UNIFORM_VERIFY") || std::getenv("GLIMMER_UNIFORM_MV") ||
++            std::getenv("GLIMMER_I8_PROMPT") || std::getenv("GLIMMER_I8_VERIFY") ||
++            std::getenv("GLIMMER_I8_SMALL");
++    return enabled;
++}
++void glimmer_forget(ggml_backend_buffer_t buffer, bool release = false) {
++    if (!glimmer_enabled()) return;
++    auto & index = glimmer_weights();
++    std::lock_guard<std::mutex> hold(index.lock);
++    index.checked.erase(buffer);
++    if (release) index.asynchronous.erase(buffer);
++}
++void glimmer_forget_destinations(ggml_tensor * const * tensors, size_t count) {
++    if (!glimmer_enabled()) return;
++    auto & index = glimmer_weights();
++    std::lock_guard<std::mutex> hold(index.lock);
++    // ggml batches writes by buffer type. Pointers in a single batch can
++    // belong to distinct model allocations or views of those allocations.
++    for (size_t i = 0; i < count; ++i) {
++        const ggml_tensor * t = tensors[i];
++        index.checked.erase(t->view_src ? t->view_src->buffer : t->buffer);
++    }
++}
++void glimmer_will_write_async(const ggml_tensor * t) {
++    if (!glimmer_enabled()) return;
++    const auto buf = t->view_src ? t->view_src->buffer : t->buffer;
++    if (!buf || buf->usage != GGML_BACKEND_BUFFER_USAGE_WEIGHTS ||
++        !ggml_backend_buffer_is_metal(buf) ||
++        !ggml_metal_buffer_is_shared((ggml_metal_buffer_t) buf->context)) return;
++    auto & index = glimmer_weights();
++    std::lock_guard<std::mutex> hold(index.lock);
++    // Never inspect a buffer while a write to it may still be queued.
++    index.checked.erase(buf);
++    index.asynchronous.insert(buf);
++}
++}
++
++bool ggml_metal_glimmer_uniform_q4_k(const ggml_tensor * a) {
++    static const bool test = std::getenv("GLIMMER_UNIFORM_TEST") != nullptr;
++    if (!a || a->type != GGML_TYPE_Q4_K || !a->data || !a->buffer || a->op != GGML_OP_NONE ||
++            a->view_src || !ggml_is_contiguous(a) || a->ne[0] % 256 || ggml_type_size(a->type) != 144 ||
++            !ggml_backend_buffer_is_metal(a->buffer) ||
++            !ggml_metal_buffer_is_shared((ggml_metal_buffer_t) a->buffer->context)) return false;
++    if (!test && ggml_backend_buffer_get_usage(a->buffer) != GGML_BACKEND_BUFFER_USAGE_WEIGHTS) return false;
++    const size_t bytes = ggml_nbytes(a);
++    const uintptr_t base = (uintptr_t) ggml_backend_buffer_get_base(a->buffer);
++    const uintptr_t address = (uintptr_t) a->data;
++    const size_t size = ggml_backend_buffer_get_size(a->buffer);
++    if (bytes == 0 || bytes % 144 || address < base || size < bytes || address-base > size-bytes) return false;
++    auto & index = glimmer_weights();
++    std::lock_guard<std::mutex> hold(index.lock);
++    if (index.asynchronous.count(a->buffer)) return false;
++    auto & seen = index.checked[a->buffer];
++    const auto found = seen.find(a->data);
++    if (!test && found != seen.end() && found->second >= bytes) return true;
++    const auto * src = (const uint8_t *) a->data;
++    for (size_t j = 0; j < bytes; j += 144) {
++        uint32_t h[3];
++        std::memcpy(h, src+j+4, sizeof(h));
++        const uint32_t m = h[1] & 63u;
++        if (h[0] != 0x01010101u || h[1] != 0x01010101u * (m | ((m & 48u) << 2)) ||
++                h[2] != 0x01010101u * (1u | ((m & 15u) << 4))) return false;
++    }
++    if (!test) seen[a->data] = bytes;
++    return true;
++}
++
+ ////////////////////////////////////////////////////////////////////////////////
+ // backend interface
+ ////////////////////////////////////////////////////////////////////////////////
+@@ -33,6 +118,7 @@
+ 
+     GGML_ASSERT(ggml_metal_buffer_is_shared(ctx));
+ 
++    glimmer_forget(buffer, true);
+     ggml_metal_buffer_free(ctx);
+ }
+ 
+@@ -49,6 +135,7 @@
+ 
+     GGML_ASSERT(ggml_metal_buffer_is_shared(ctx));
+ 
++    glimmer_forget(buffer);
+     ggml_metal_buffer_memset_tensor(ctx, tensor, value, offset, size);
+ }
+ 
+@@ -57,6 +144,7 @@
+ 
+     GGML_ASSERT(ggml_metal_buffer_is_shared(ctx));
+ 
++    glimmer_forget(buffer);
+     ggml_metal_buffer_set_tensor(ctx, tensor, data, offset, size);
+ }
+ 
+@@ -73,6 +161,7 @@
+ 
+     GGML_ASSERT(ggml_metal_buffer_is_shared(ctx));
+ 
++    glimmer_forget_destinations(tensors, n_tensors);
+     ggml_metal_buffer_set_tensor_n(ctx, tensors, data, offsets, sizes, n_tensors);
+ }
+ 
+@@ -93,6 +182,7 @@
+         return false;
+     }
+ 
++    glimmer_forget(buffer);
+     return ggml_metal_buffer_cpy_tensor(ctx, src, dst);
+ }
+ 
+@@ -107,6 +197,7 @@
+         }
+     }
+ 
++    glimmer_forget_destinations(dsts, n_tensors);
+     return ggml_metal_buffer_cpy_tensor_n(ctx, srcs, dsts, n_tensors);
+ }
+ 
+@@ -115,6 +206,7 @@
+ 
+     GGML_ASSERT(ggml_metal_buffer_is_shared(ctx));
+ 
++    glimmer_forget(buffer);
+     ggml_metal_buffer_clear(ctx, value);
+ }
+ 
+@@ -288,6 +380,9 @@
+ 
+     // some operations require additional memory for fleeting data:
+     switch (tensor->op) {
++        case GGML_OP_MUL_MAT:
++            res += ggml_metal_op_glimmer_i8_extra(tensor);
++            break;
+         case GGML_OP_MUL_MAT_ID:
+             {
+                 res += ggml_metal_op_mul_mat_id_extra_tpe(tensor);
+@@ -591,6 +686,7 @@
+ static void ggml_backend_metal_set_tensor_async(ggml_backend_t backend, ggml_tensor * tensor, const void * data, size_t offset, size_t size) {
+     ggml_metal_t ctx = (ggml_metal_t)backend->context;
+ 
++    glimmer_will_write_async(tensor);
+     ggml_metal_set_tensor_async(ctx, tensor, data, offset, size);
+ }
+ 
+@@ -618,6 +714,7 @@
+     //ggml_metal_buffer_t buf_ctx_src = (ggml_metal_buffer_t)buf_src->context;
+     //ggml_metal_buffer_t buf_ctx_dst = (ggml_metal_buffer_t)buf_dst->context;
+ 
++    glimmer_will_write_async(dst);
+     return ggml_metal_cpy_tensor_async(ctx_src, ctx_dst, src, dst);
+ }
+ 
+diff --git a/ggml/src/ggml-metal/ggml-metal-ops.cpp b/ggml/src/ggml-metal/ggml-metal-ops.cpp
+--- a/ggml/src/ggml-metal/ggml-metal-ops.cpp
++++ b/ggml/src/ggml-metal/ggml-metal-ops.cpp
+@@ -12,8 +12,12 @@
+ 
+ #include <cassert>
+ #include <algorithm>
++#include <cstddef>
++#include <cstdint>
+ #include <limits>
+ #include <cmath>
++#include <cstdlib>
++#include <string>
+ 
+ // threadgroups needed to fill the GPU
+ // TODO: dedup
+@@ -2842,6 +2846,123 @@
+     ggml_metal_encoder_dispatch_threadgroups(enc, op->ne[1], op->ne[2]*op->ne[3], 1, nth, 1, 1);
+ }
+ 
++// Optional Glimmer Q4_K prompt kernels. The scratch allocation is determined
++// from shapes and flags alone, before a tensor's storage is necessarily bound.
++// No weight is read until the normal per-buffer uniformity guard succeeds.
++bool ggml_metal_glimmer_uniform_q4_k(const ggml_tensor * a);
++
++static bool ggml_metal_glimmer_group_scales() {
++    static const bool grouped = std::getenv("GLIMMER_I8_GROUP") != nullptr;
++    return grouped;
++}
++
++static bool ggml_metal_glimmer_residual(int64_t m) {
++    static const bool enabled = std::getenv("GLIMMER_I8_HILO") != nullptr;
++    static const bool small = std::getenv("GLIMMER_I8_HILO_SMALL") != nullptr;
++    static const bool prompt = std::getenv("GLIMMER_I8_HILO_PROMPT") != nullptr;
++    return m <= 16 ? enabled : m < 128 ? small : prompt;
++}
++
++size_t ggml_metal_op_glimmer_i8_extra(const ggml_tensor * op) {
++    // Shape masks for both models. 1 = gate/up, 2 = down, 4 = Q or attention gate.
++    auto parse = [](const char * key) {
++        const char * s = std::getenv(key);
++        return s && s[0] >= '1' && s[0] <= '7' && !s[1] ? int(s[0]-'0') : 0;
++    };
++    static const int prompt_mask = parse("GLIMMER_I8_PROMPT");
++    static const int verify_mask = parse("GLIMMER_I8_VERIFY");
++    static const int small_mask = parse("GLIMMER_I8_SMALL");
++    // Narrow attention output, vocabulary head and wide attention output.
++    // Keep the last vocabulary projection in the chosen verification precision.
++    static const int output_mask = parse("GLIMMER_I8_OUTPUT");
++    if (!(prompt_mask || verify_mask || small_mask) || op->op != GGML_OP_MUL_MAT || !op->src[0] || !op->src[1]) return 0;
++    const auto * a = op->src[0];
++    const auto * b = op->src[1];
++    if (a->type != GGML_TYPE_Q4_K || b->type != GGML_TYPE_F32 || op->type != GGML_TYPE_F32 ||
++        ggml_prec_get_src(op, 1) != GGML_PREC_UNDEFINED || ggml_prec_get_acc(op) != GGML_PREC_UNDEFINED ||
++        op->view_src || !ggml_is_contiguous(a) || !ggml_is_contiguous(b) || !ggml_is_contiguous(op) ||
++        a->ne[2] != 1 || a->ne[3] != 1 || b->ne[2] != 1 || b->ne[3] != 1 ||
++        op->ne[2] != 1 || op->ne[3] != 1) return 0;
++    const int64_t k = a->ne[0], n = a->ne[1], m = b->ne[1];
++    const bool narrow = m >= 3 && m <= 16;
++    const int mask = narrow ? verify_mask : (m >= 128 ? prompt_mask : m > 16 ? small_mask : 0);
++    if (!mask || b->ne[0] != k || op->ne[0] != n || op->ne[1] != m) return 0;
++    const bool gate = (mask & 1) && k == 6656  && n == 19968;
++    const bool down = (mask & 2) && k == 19968 && n == 6656;
++    const bool query = (mask & 4) && k == 6656 && n == 4096;
++    const bool out = (output_mask & (narrow ? 1 : 4)) && k == 4096 && n == 6656 &&
++                     (m < 128 || ggml_metal_glimmer_group_scales());
++    const bool head = (output_mask & 2) && narrow && k == 6656 && n == 202048;
++    if (!(gate || down || query || out || head) || m > INT32_MAX / std::max(n, k)) return 0;
++    // One FP32 scale per row or per 256-channel group, and a sum per group.
++    const size_t digits = ggml_metal_glimmer_residual(m) ? 2 : 1;
++    const size_t ns = (m < 128 || digits == 2 || ggml_metal_glimmer_group_scales()) ? size_t(k)/256 : 1;
++    return size_t(m)*(digits*size_t(k) + sizeof(float)*(ns + size_t(k)/256));
++}
++
++static bool ggml_metal_glimmer_i8_prompt(ggml_metal_op_t ctx, ggml_tensor * op) {
++    if (!ggml_metal_op_glimmer_i8_extra(op)) return false;
++    const ggml_tensor * a = op->src[0];
++    const ggml_tensor * b = op->src[1];
++    if (!ggml_metal_device_get_props(ctx->dev)->has_tensor ||
++        (uintptr_t(a->data) & 15) || (uintptr_t(b->data) & 15) || (uintptr_t(op->data) & 15) ||
++        !ggml_metal_glimmer_uniform_q4_k(a)) return false;
++
++    const int k = int(a->ne[0]), n = int(a->ne[1]), m = int(b->ne[1]);
++    const bool down = k == 19968, large = m >= 256;
++    const bool narrow = m <= 16;
++    const int wm = narrow ? (down ? 4 : (n==4096 || k==4096 || n==202048 ? 2 : 8)) : (m <= 32 ? 2 : down && large ? 8 : 4);
++    const char * quant = k==4096 ? "kernel_glimmer_i8_rows_4096" :
++                         down ? "kernel_glimmer_i8_rows_19968" : "kernel_glimmer_i8_rows_6656";
++    const char * mm = down ? (large ? "kernel_glimmer_i8_down" : "kernel_glimmer_i8_down_short") :
++                             (large ? "kernel_glimmer_i8_gate_q" : "kernel_glimmer_i8_gate_q_short");
++    if (k==4096) mm = narrow ? "kernel_glimmer_i8_reg_out" :
++                      (m<=32 ? "kernel_glimmer_i8_out_32" : "kernel_glimmer_i8_out");
++    else if (narrow) mm = down ? "kernel_glimmer_i8_reg_down" :
++                       ((n==4096 || n==202048) ? "kernel_glimmer_i8_reg_q" : "kernel_glimmer_i8_reg_gate");
++    else if (m<=32) mm = down ? "kernel_glimmer_i8_down_32" : "kernel_glimmer_i8_gate_q_32";
++    auto load = [ctx](const char * name) {
++        auto pipeline = ggml_metal_library_get_pipeline(ctx->lib, name);
++        if (!pipeline.pipeline) {
++            GGML_LOG_INFO("Glimmer activation experiment using %s\n", name);
++            pipeline = ggml_metal_library_compile_pipeline(ctx->lib, name, name, nullptr);
++        }
++        return pipeline;
++    };
++    const bool grouped = m < 128 || ggml_metal_glimmer_group_scales();
++    const char * suffix = ggml_metal_glimmer_residual(m) ? "_hilo" : (grouped ? "_group" : "");
++    const std::string q_name = std::string(quant) + suffix;
++    const std::string m_name = std::string(mm) + suffix;
++    auto q = load(q_name.c_str());
++    auto p = load(m_name.c_str());
++    if (!q.pipeline || !p.pipeline ||
++        ggml_metal_pipeline_max_theads_per_threadgroup(q) < 26*32 ||
++        ggml_metal_pipeline_max_theads_per_threadgroup(p) < wm*32) return false;
++
++    ggml_metal_kargs_mul_mm args = {};
++    args.ne00 = k;
++    args.ne0 = n;
++    args.ne1 = m;
++    auto out = ggml_metal_get_buffer_id(op);
++    auto scratch = out;
++    scratch.offs += ggml_nbytes(op);
++    const auto enc = ctx->enc;
++    ggml_metal_encoder_set_pipeline(enc, q);
++    ggml_metal_encoder_set_bytes(enc, &args, sizeof(args), 0);
++    ggml_metal_encoder_set_buffer(enc, ggml_metal_get_buffer_id(b), 1);
++    ggml_metal_encoder_set_buffer(enc, scratch, 2);
++    ggml_metal_encoder_dispatch_threadgroups(enc, m, 1, 1, 26*32, 1, 1);
++
++    ggml_metal_op_concurrency_reset(ctx);
++    ggml_metal_encoder_set_pipeline(enc, p);
++    ggml_metal_encoder_set_bytes(enc, &args, sizeof(args), 0);
++    ggml_metal_encoder_set_buffer(enc, ggml_metal_get_buffer_id(a), 1);
++    ggml_metal_encoder_set_buffer(enc, scratch, 2);
++    ggml_metal_encoder_set_buffer(enc, out, 3);
++    ggml_metal_encoder_dispatch_threadgroups(enc, n/(narrow ? 32 : 64), (m+16*wm-1)/(16*wm), 1, 32*wm, 1, 1);
++    return true;
++}
++
+ static int ggml_metal_op_mul_mat_impl(ggml_metal_op_t ctx, int idx) {
+     ggml_tensor * op = ctx->node(idx);
+ 
+@@ -2849,6 +2970,8 @@
+     ggml_metal_encoder_t enc = ctx->enc;
+ 
+     const ggml_metal_device_props * props_dev = ggml_metal_device_get_props(ctx->dev);
++
++    if (ggml_metal_glimmer_i8_prompt(ctx, op)) return 1;
+ 
+     if (ggml_metal_op_mul_mat_use_fwht(op, props_dev->max_theadgroup_memory_size)) {
+         return ggml_metal_op_fwht(ctx, idx);
+@@ -3635,6 +3758,58 @@
+     return res;
+ }
+ 
++// Host counterpart of glimmer_fa_dims in kernels/fa_tensor.metal.
++// All strides are bytes. The scratch holds 128 FP32 numerators per partial
++// followed by a separate array of (max, sum) pairs.
++struct glimmer_fa_dims {
++    uint32_t m, n, parts;
++    float scale;
++    uint64_t qb1, qb2, kb1, kb2, vb1, vb2, mb1;
++};
++static_assert(sizeof(glimmer_fa_dims) == 72 && offsetof(glimmer_fa_dims, qb1) == 16 &&
++              offsetof(glimmer_fa_dims, mb1) == 64, "Glimmer split attention ABI");
++
++// Allocation and execution must use the same environment and tensor criteria.
++// Keep the existing scratch large enough for the regular fallback as well.
++static uint32_t ggml_metal_glimmer_split_parts(const ggml_tensor * op) {
++    static const uint32_t parts = []() -> uint32_t {
++        const char * value = std::getenv("GLIMMER_SPLIT_K");
++        if (!value || !*value) return 0;
++        char * end = nullptr;
++        const long n = std::strtol(value, &end, 10);
++        return *end == '\0' && n >= 32 && n <= 512 ? uint32_t(n) : 0;
++    }();
++    if (!parts || op->op != GGML_OP_FLASH_ATTN_EXT || op->type != GGML_TYPE_F32 ||
++        !ggml_is_contiguous(op) || op->src[4] || op->src[5] || op->src[6] || op->src[7]) return 0;
++    const auto * q = op->src[0];
++    const auto * k = op->src[1];
++    const auto * v = op->src[2];
++    const auto * mask = op->src[3];
++    if (!q || !k || !v || !mask || q->type != GGML_TYPE_F32 || k->type != GGML_TYPE_F16 ||
++        v->type != GGML_TYPE_F16 || mask->type != GGML_TYPE_F16) return 0;
++    const int64_t m = q->ne[1], n = k->ne[1];
++    if (m < 1 || m > 16 || n < 8192 || n%32 != 0 || n > INT32_MAX ||
++        q->ne[0] != 128 || q->ne[2] != 32 || q->ne[3] != 1 ||
++        k->ne[0] != 128 || k->ne[2] != 2 || k->ne[3] != 1 ||
++        v->ne[0] != 128 || v->ne[1] != n || v->ne[2] != 2 || v->ne[3] != 1 ||
++        mask->ne[0] != n || mask->ne[1] < m || mask->ne[2] != 1 || mask->ne[3] != 1 ||
++        op->ne[0] != 128 || op->ne[1] != 32 || op->ne[2] != m || op->ne[3] != 1) return 0;
++    if (q->nb[0] != 4 || k->nb[0] != 2 || v->nb[0] != 2 || mask->nb[0] != 2 ||
++        ((q->nb[1] | q->nb[2]) & 3) ||
++        ((k->nb[1] | k->nb[2] | v->nb[1] | v->nb[2] | mask->nb[1]) & 1)) return 0;
++    // The MSL tile arithmetic uses uint for key positions and element strides.
++    if (uint64_t(n/32)*parts > UINT32_MAX ||
++        std::max(k->nb[1], v->nb[1])/2 > UINT32_MAX/uint64_t(n)) return 0;
++    float params[3];
++    memcpy(params, op->op_params, sizeof(params));
++    if (!std::isfinite(params[0]) || params[1] != 0.0f || params[2] != 0.0f) return 0;
++    const auto prec = ggml_flash_attn_ext_get_prec(op);
++    if (prec != GGML_PREC_UNDEFINED && prec != GGML_PREC_F32) return 0;
++    // The sparse path skips most of the cache on sliding-window layers.
++    if (ggml_metal_op_flash_attn_ext_n_kv_max_sparse(op) != 0) return 0;
++    return parts;
++}
++
+ size_t ggml_metal_op_flash_attn_ext_extra_tmp(const ggml_tensor * op) {
+     assert(op->op == GGML_OP_FLASH_ATTN_EXT);
+ 
+@@ -3658,6 +3833,11 @@
+         // - ne20: the size of the Value head
+         // -  + 2: the S and M values for each intermediate result
+         res += ggml_type_size(GGML_TYPE_F32)*(ne01_max*ne02*ne03*nwg*(ne20 + 2));
++    }
++
++    const auto parts = ggml_metal_glimmer_split_parts(op);
++    if (parts) {
++        res = std::max(res, size_t(ne01)*32*parts*130*sizeof(float));
+     }
+ 
+     return res;
+@@ -3830,6 +4010,47 @@
+ 
+     ggml_metal_buffer_id bid_tmp = bid_blk;
+     bid_tmp.offs += ggml_metal_op_flash_attn_ext_extra_blk(op);
++
++    const uint32_t parts = props_dev->has_tensor ? ggml_metal_glimmer_split_parts(op) : 0;
++    if (parts && ((bid_dst.offs | bid_tmp.offs) & 15) == 0 && (bid_src0.offs & 3) == 0 &&
++        ((bid_src1.offs | bid_src2.offs | bid_src3.offs) & 1) == 0) {
++        auto load = [lib](const char * name) {
++            auto p = ggml_metal_library_get_pipeline(lib, name);
++            if (!p.pipeline) p = ggml_metal_library_compile_pipeline(lib, name, name, nullptr);
++            return p;
++        };
++        const auto split = load("kernel_glimmer_split");
++        const auto merge = load("kernel_glimmer_merge");
++        if (split.pipeline && merge.pipeline &&
++            ggml_metal_pipeline_max_theads_per_threadgroup(split) >= 32 &&
++            ggml_metal_pipeline_max_theads_per_threadgroup(merge) >= 32) {
++            glimmer_fa_dims args = {
++                uint32_t(ne01), uint32_t(ne11), parts, scale,
++                nb01, nb02, nb11, nb12, nb21, nb22, nb31,
++            };
++            ggml_metal_encoder_set_pipeline(enc, split);
++            ggml_metal_encoder_set_bytes(enc, &args, sizeof(args), 0);
++            ggml_metal_encoder_set_buffer(enc, bid_src0, 1);
++            ggml_metal_encoder_set_buffer(enc, bid_src1, 2);
++            ggml_metal_encoder_set_buffer(enc, bid_src2, 3);
++            ggml_metal_encoder_set_buffer(enc, bid_src3, 4);
++            ggml_metal_encoder_set_buffer(enc, bid_tmp, 5);
++            ggml_metal_encoder_dispatch_threadgroups(enc, int(parts), ne01, 2, 32, 1, 1);
++
++            ggml_metal_op_concurrency_reset(ctx);
++            ggml_metal_encoder_set_pipeline(enc, merge);
++            ggml_metal_encoder_set_bytes(enc, &args, sizeof(args), 0);
++            ggml_metal_encoder_set_buffer(enc, bid_tmp, 1);
++            ggml_metal_encoder_set_buffer(enc, bid_dst, 2);
++            ggml_metal_encoder_dispatch_threadgroups(enc, 32*ne01, 1, 1, 32, 1, 1);
++            static const bool announced = [parts, ne01, ne11] {
++                GGML_LOG_INFO("Glimmer split attention active (parts=%u, M=%d, N=%d)\n", parts, ne01, ne11);
++                return true;
++            }();
++            GGML_UNUSED(announced);
++            return 1;
++        }
++    }
+ 
+     ggml_metal_buffer_id bid_kv_f16 = bid_tmp;
+     bid_kv_f16.offs += ggml_metal_op_flash_attn_ext_extra_tmp(op);
+@@ -4094,6 +4315,36 @@
+             /*.n_head_log2   =*/ n_head_log2,
+             /*.logit_softcap =*/ logit_softcap,
+         };
++
++        static const bool glimmer_prefill = std::getenv("GLIMMER_FA_PROMPT") != nullptr;
++        if (glimmer_prefill && ne00 == 128 && ne10 == 128 && ne20 == 128 &&
++                ne02 == 32 && ne12 == 2 && ne22 == 2 && ne03 == 1 && ne13 == 1 && ne23 == 1 &&
++                ne01 >= 64 && ne01 % 32 == 0 && ne11 % 64 == 0 && ne11 >= 8192 &&
++                nqptg == 32 && ncpsg == 64 && ne30 == ne11 && ne31 >= ne01 &&
++                ne32 == 1 && ne33 == 1 && has_mask && !has_sinks && !has_bias && !has_scap &&
++                !has_rows && op->src[1]->type == GGML_TYPE_F16 && op->type == GGML_TYPE_F32 &&
++                ggml_is_contiguous(op) && nb00 == 4 && nb10 == 2 && nb20 == 2 && nb30 == 2 &&
++                nb01%4 == 0 && nb02%4 == 0 && (nb11|nb12|nb21|nb22|nb31)%2 == 0 &&
++                std::max(nb11,nb21)/2 <= UINT32_MAX/uint64_t(ne11)) {
++            const char * kernel = "kernel_glimmer_fa_prompt";
++            auto fast = ggml_metal_library_get_pipeline(lib, kernel);
++            if (!fast.pipeline) {
++                fast = ggml_metal_library_compile_pipeline(lib, kernel, kernel, nullptr);
++                if (fast.pipeline) GGML_LOG_INFO("Glimmer prompt attention active (M=%d, N=%d)\n", ne01, ne11);
++            }
++            if (fast.pipeline && ggml_metal_pipeline_max_theads_per_threadgroup(fast) >= 64) {
++                ggml_metal_encoder_set_pipeline(enc, fast);
++                ggml_metal_encoder_set_bytes(enc, &args, sizeof(args), 0);
++                ggml_metal_encoder_set_buffer(enc, bid_src0, 1);
++                ggml_metal_encoder_set_buffer(enc, bid_src1, 2);
++                ggml_metal_encoder_set_buffer(enc, bid_src2, 3);
++                ggml_metal_encoder_set_buffer(enc, bid_src3, 4);
++                ggml_metal_encoder_set_buffer(enc, bid_blk, 5);
++                ggml_metal_encoder_set_buffer(enc, bid_dst, 6);
++                ggml_metal_encoder_dispatch_threadgroups(enc, ne01/32, 32, 1, 32, 2, 1);
++                return 1;
++            }
++        }
+ 
+         // shared memory layout: queries (16-bit), scores (float), probabilities (16-bit), row scale (float), rescale flag (int)
+         const size_t smem = GGML_PAD(nqptg*ne00*sizeof(ggml_fp16_t) + nqptg*ncpsg*(sizeof(float) + sizeof(ggml_fp16_t)) + nqptg*sizeof(float) + sizeof(int32_t), 16);
+diff --git a/ggml/src/ggml-metal/ggml-metal-ops.h b/ggml/src/ggml-metal/ggml-metal-ops.h
+--- a/ggml/src/ggml-metal/ggml-metal-ops.h
++++ b/ggml/src/ggml-metal/ggml-metal-ops.h
+@@ -30,6 +30,9 @@
+ //
+ // available ops:
+ //
++
++// Temporary quantized activations for opt-in, uniform Q4_K prompt projections.
++size_t ggml_metal_op_glimmer_i8_extra(const struct ggml_tensor * op);
+ 
+ // tokens per expert
+ size_t ggml_metal_op_mul_mat_id_extra_tpe(const struct ggml_tensor * op);
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -461,7 +461,19 @@
+     llama_build_and_test(test-backend-tensor.cpp LINK ggml)
+ endif()
+ 
++if(TARGET ggml-metal AND NOT GGML_BACKEND_DL)
++    add_executable(test-glimmer-split EXCLUDE_FROM_ALL test-glimmer-split.cpp)
++    target_compile_features(test-glimmer-split PRIVATE cxx_std_17)
++    target_link_libraries(test-glimmer-split PRIVATE ggml ggml-metal)
++endif()
++
+ llama_build(test-export-graph-ops.cpp)
++
++if(TARGET ggml-metal AND NOT GGML_BACKEND_DL)
++    add_executable(test-glimmer-i8 EXCLUDE_FROM_ALL test-glimmer-i8.cpp)
++    target_compile_features(test-glimmer-i8 PRIVATE cxx_std_17)
++    target_link_libraries(test-glimmer-i8 PRIVATE ggml ggml-metal)
++endif()
+ if (TARGET gguf-model-data)
+     target_link_libraries(test-export-graph-ops PRIVATE gguf-model-data)
+     target_compile_definitions(test-export-graph-ops PRIVATE LLAMA_HF_FETCH)
+diff --git a/tests/test-glimmer-i8.cpp b/tests/test-glimmer-i8.cpp
+new file mode 100644
+--- /dev/null
++++ b/tests/test-glimmer-i8.cpp
+@@ -0,0 +1,182 @@
++// Explicit target only. The ordinary CPU Q4_K backend rounds activations in
++// smaller groups, so compare directly to GGUF bytes and a row-rounded FP64 sum.
++#include "ggml.h"
++#include "ggml-alloc.h"
++#include "ggml-backend.h"
++#include "ggml-metal.h"
++
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <random>
++#include <vector>
++
++bool ggml_metal_glimmer_uniform_q4_k(const ggml_tensor *);
++
++static void check_invalidation(ggml_backend_t backend) {
++    // Exercise the cached production path without other specialization flags.
++    ggml_context * contexts[3];
++    ggml_tensor * tensors[3];
++    ggml_backend_buffer_t buffers[3];
++    uint32_t data[36] = {};
++    data[1] = 0x01010101u;
++    data[3] = 0x01010101u;
++    for (int i=0; i<3; ++i) {
++        contexts[i] = ggml_init({1u << 16, nullptr, true});
++        tensors[i] = ggml_new_tensor_2d(contexts[i], GGML_TYPE_Q4_K, 256, 1);
++        buffers[i] = ggml_backend_alloc_ctx_tensors(contexts[i], backend);
++        ggml_backend_buffer_set_usage(buffers[i], GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
++        ggml_backend_tensor_set(tensors[i], data, 0, sizeof(data));
++        GGML_ASSERT(ggml_metal_glimmer_uniform_q4_k(tensors[i]));
++    }
++    uint8_t bad[] = {2, 3};
++    const size_t offsets[] = {4, 4}, sizes[] = {1, 1}, positions[] = {0, 1};
++    ggml_backend_tensor_set_n(tensors, bad, offsets, sizes, positions, 2);
++    for (int i=0; i<2; ++i) {
++        GGML_ASSERT(!ggml_metal_glimmer_uniform_q4_k(tensors[i]));
++        ggml_backend_tensor_set(tensors[i], data, 0, sizeof(data));
++        GGML_ASSERT(ggml_metal_glimmer_uniform_q4_k(tensors[i]));
++    }
++    ggml_backend_tensor_set(tensors[2], bad, 4, 1);
++    const ggml_tensor * src[] = {tensors[2], tensors[2]};
++    ggml_backend_tensor_copy_n(src, tensors, 2);
++    ggml_backend_synchronize(backend);
++    for (int i=0; i<3; ++i) {
++        GGML_ASSERT(!ggml_metal_glimmer_uniform_q4_k(tensors[i]));
++        ggml_backend_buffer_free(buffers[i]);
++        ggml_free(contexts[i]);
++    }
++    std::puts("Glimmer invalidation across multiple weight buffers passed");
++}
++
++static bool check(ggml_backend_t backend, int k, int n, int m, bool force_fp32 = false) {
++    ggml_context * weights = ggml_init({2u << 20, nullptr, true});
++    ggml_context * work = ggml_init({2u << 20, nullptr, true});
++    GGML_ASSERT(weights && work);
++    auto * a = ggml_new_tensor_2d(weights, GGML_TYPE_Q4_K, k, n);
++    auto * b = ggml_new_tensor_2d(work, GGML_TYPE_F32, k, m);
++    auto * c = ggml_mul_mat(work, a, b);
++    if (force_fp32) GGML_ASSERT(ggml_prec_set_src(c, GGML_PREC_F32, 1));
++    auto * graph = ggml_new_graph_custom(work, 32, false);
++    ggml_build_forward_expand(graph, c);
++    auto * wb = ggml_backend_alloc_ctx_tensors(weights, backend);
++    auto * tmp = ggml_backend_alloc_ctx_tensors(work, backend);
++    GGML_ASSERT(wb && tmp);
++    ggml_backend_buffer_set_usage(wb, GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
++
++    std::mt19937 rng(3121);
++    const size_t groups = size_t(k)/256;
++    std::vector<uint32_t> raw(ggml_nbytes(a)/4);
++    for (size_t g=0; g<size_t(n)*groups; ++g) {
++        uint32_t * p = raw.data()+36*g;
++        const uint32_t mn = g%64;
++        const float d = float(16 + rng()%16)/8192.0f;
++        const float dm = mn ? 8*d/mn : 0.0f;
++        p[0] = uint32_t(ggml_fp32_to_fp16(d)) | (uint32_t(ggml_fp32_to_fp16(dm)) << 16);
++        p[1] = 0x01010101u;
++        p[2] = (mn | ((mn & 48u) << 2))*0x01010101u;
++        p[3] = (1u | ((mn & 15u) << 4))*0x01010101u;
++        for (int j=4; j<36; ++j) p[j] = uint32_t(rng());
++    }
++    std::vector<float> x(size_t(m)*k), y(size_t(m)*n);
++    // Non-integral activations with exact row maxima avoid rounding ties.
++    for (int row=1; row<m; ++row) {
++        const float scale = std::ldexp(1.0f,-(5+row%5));
++        x[size_t(row)*k] = 127*scale;
++        for (int j=1; j<k; ++j)
++            x[size_t(row)*k+j] = (int(rng()%249)-124+0.375f)*scale;
++        if (m<=16 || std::getenv("GLIMMER_I8_HILO_PROMPT") || std::getenv("GLIMMER_I8_HILO_SMALL")) {
++            // Distinct group scales and signed residuals detect stride and
++            // second-digit errors. Include exact zero groups and a zero row.
++            for (int j=0; j<k; j+=256) {
++                const int group = j/256;
++                const float s = (row+group)%17==0 ? 0.f : std::ldexp(scale, 2-((group+row)%5));
++                x[size_t(row)*k+j] = 127*s;
++                for (int i=1; i<256; ++i) {
++                    const float residual = (int((i+group)%4)*2-3)*0.125f + ((i&8) ? 1.f/512 : -1.f/512);
++                    x[size_t(row)*k+j+i] = (int(rng()%249)-124+residual)*s;
++                }
++            }
++        }
++    }
++    ggml_backend_tensor_set(a, raw.data(), 0, ggml_nbytes(a));
++    ggml_backend_tensor_set(b, x.data(), 0, ggml_nbytes(b));
++    GGML_ASSERT(ggml_backend_graph_compute(backend,graph)==GGML_STATUS_SUCCESS);
++    ggml_backend_tensor_get(c, y.data(), 0, ggml_nbytes(c));
++    GGML_ASSERT(std::all_of(y.begin(), y.end(), [](float v) { return std::isfinite(v); }));
++    double err=0, norm=0;
++    for (int row : {0,1,7,8,15,16,31,32,63,64,127,m-1}) {
++        if (row>=m) continue;
++        const float * v = x.data()+size_t(row)*k;
++        float peak = 0;
++        for (int j=0; j<k; ++j) peak = std::max(peak,std::abs(v[j]));
++        const double row_scale = ggml_fp16_to_fp32(ggml_fp32_to_fp16(std::max(peak/127.f,0x1p-24f)));
++        for (int col : {0,1,7,8,15,16,31,32,63,64,n/2,n-1}) {
++            double ref=0;
++            for (size_t g=0; g<groups; ++g) {
++                double scale = row_scale;
++                const bool residual = std::getenv(m<=16 ? "GLIMMER_I8_HILO" :
++                    m<128 ? "GLIMMER_I8_HILO_SMALL" : "GLIMMER_I8_HILO_PROMPT") != nullptr;
++                if (residual || m<128 || std::getenv("GLIMMER_I8_GROUP")) {
++                    float high = 0.f;
++                    for (int j=0; j<256; ++j) high = std::max(high, std::abs(v[256*g+j]));
++                    scale = ggml_fp16_to_fp32(ggml_fp32_to_fp16(std::max(high/127.f,0x1p-24f)));
++                    if (residual) scale = std::max(high/127.f,0x1p-24f);
++                }
++                const uint32_t * p = raw.data()+36*(size_t(col)*groups+g);
++                const double d = ggml_fp16_to_fp32(ggml_fp16_t(p[0]&65535));
++                const double dm = ggml_fp16_to_fp32(ggml_fp16_t(p[0]>>16));
++                const auto * bytes = reinterpret_cast<const uint8_t *>(p+4);
++                for (int j=0; j<256; ++j) {
++                    const int q = (bytes[(j/64)*32+j%32]>>(4*((j/32)&1)))&15;
++                    const double f = v[256*g+j];
++                    const double mult = residual ? 128.0 : 1.0;
++                    const double z = force_fp32 ? f : scale*std::nearbyint(mult*f/scale)/mult;
++                    ref += z*(d*q-dm*(p[2]&63u));
++                }
++            }
++            const double delta = y[size_t(row)*n+col]-ref;
++            err += delta*delta;
++            norm += ref*ref;
++        }
++    }
++    const double rel = std::sqrt(err/norm);
++    std::printf("Glimmer M=%d K=%d N=%d %s sampled relative L2 %.8g\n",
++                m,k,n,force_fp32 ? "explicit FP32" :
++                (std::getenv(m<=16 ? "GLIMMER_I8_HILO" : m<128 ? "GLIMMER_I8_HILO_SMALL" : "GLIMMER_I8_HILO_PROMPT")
++                    ? "INT8 pair" : "INT8"),rel);
++    ggml_backend_buffer_free(tmp);
++    ggml_backend_buffer_free(wb);
++    ggml_free(work);
++    ggml_free(weights);
++    return std::isfinite(rel) && rel < (force_fp32 ? 0.002 : 0.000003);
++}
++
++int main(int argc, char **) {
++    if (argc == 1) {
++        setenv("GLIMMER_I8_PROMPT","7",1);
++        setenv("GLIMMER_I8_SMALL","7",1);
++        setenv("GLIMMER_I8_OUTPUT","7",1);
++    }
++    setenv("GLIMMER_I8_VERIFY","7",1);
++    ggml_backend_t backend = ggml_backend_metal_init();
++    GGML_ASSERT(backend);
++    if (argc > 1) {
++        check_invalidation(backend);
++        ggml_backend_free(backend);
++        return 0;
++    }
++    bool ok = true;
++    for (int m : {3,8,11,16,17,32,47,64,127,128,257}) {
++        ok &= check(backend,6656,19968,m);
++        ok &= check(backend,19968,6656,m);
++        ok &= check(backend,6656,4096,m);
++        if (m < 128 || std::getenv("GLIMMER_I8_GROUP")) ok &= check(backend,4096,6656,m);
++    }
++    ok &= check(backend,6656,202048,8);
++    ok &= check(backend,6656,4096,128,true);
++    ggml_backend_free(backend);
++    return ok ? 0 : 1;
++}
+diff --git a/tests/test-glimmer-split.cpp b/tests/test-glimmer-split.cpp
+new file mode 100644
+--- /dev/null
++++ b/tests/test-glimmer-split.cpp
+@@ -0,0 +1,261 @@
++// Run explicitly on an Apple M5 with the matching split and merge shaders.
++// GLIMMER_SPLIT_K defaults to 192 in this test process only. Use 512 to
++// exercise more partitions than K32 tiles. Add --long for a 258K case.
++#include "ggml.h"
++#include "ggml-alloc.h"
++#include "ggml-backend.h"
++#include "ggml-metal.h"
++
++#include <algorithm>
++#include <chrono>
++#include <array>
++#include <atomic>
++#include <cmath>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <limits>
++#include <random>
++#include <vector>
++
++static std::atomic<bool> observed_split(false);
++static std::atomic<bool> observed_prompt(false);
++static ggml_log_callback previous_log = nullptr;
++static void * previous_user = nullptr;
++
++static void log_callback(enum ggml_log_level level, const char * text, void *) {
++    if (std::strstr(text, "Glimmer split attention active")) observed_split.store(true);
++    if (std::strstr(text, "Glimmer prompt attention active")) observed_prompt.store(true);
++    if (previous_log) previous_log(level,text,previous_user);
++}
++
++// Independent physical layout for each operand. The cache normally has heads
++// adjacent and ggml_permute exchanges the two outer axes. Exercise nonzero
++// storage offsets, padding and the opposite layout for V as well.
++template<typename T>
++struct strided_matrix {
++    ggml_tensor * base;
++    ggml_tensor * view;
++    size_t skip;
++    std::vector<T> values;
++
++    strided_matrix(ggml_context * ctx, ggml_type type, int rows, int heads,
++                   bool permute, int padding, int extra) {
++        const int inner = permute ? heads : rows;
++        const int outer = permute ? rows : heads;
++        skip = padding ? 16/sizeof(T) : 0;
++        base = ggml_new_tensor_3d(ctx,type,128+padding,inner+extra,outer);
++        auto * v = ggml_view_4d(ctx,base,128,inner,outer,1,
++                base->nb[1],base->nb[2],base->nb[3],skip*sizeof(T));
++        view = permute ? ggml_permute(ctx,v,0,2,1,3) : v;
++        GGML_ASSERT(view->ne[1]==rows && view->ne[2]==heads && view->nb[0]==sizeof(T));
++        values.resize(ggml_nbytes(base)/sizeof(T));
++        std::memset(values.data(),0xff,ggml_nbytes(base)); // Poison unused storage.
++    }
++
++    T * row(int pos, int head) {
++        const size_t offset = skip+(size_t(pos)*view->nb[1]+size_t(head)*view->nb[2])/sizeof(T);
++        GGML_ASSERT(offset+128<=values.size());
++        return values.data()+offset;
++    }
++
++    void upload() {
++        ggml_backend_tensor_set(base,values.data(),0,ggml_nbytes(base));
++    }
++};
++
++enum class Mask { causal, holes, additive };
++
++static bool run(ggml_backend_t backend, int parts, int m, int n, Mask kind, bool padded, bool perf = false) {
++    const bool long_case = n>65536;
++    const float scale = kind==Mask::additive ? 0.05125f : 1.0f/std::sqrt(128.0f);
++    std::mt19937 rng(5341u + uint32_t(m+n));
++    auto sample = [&]() { return (int(rng()&65535u)-32768)/32768.0f; };
++    auto * ctx = ggml_init({2u<<20,nullptr,true});
++    GGML_ASSERT(ctx);
++    strided_matrix<float> q(ctx,GGML_TYPE_F32,m,32,true,padded ? 12 : 0,padded ? 1 : 0);
++    strided_matrix<ggml_fp16_t> k(ctx,GGML_TYPE_F16,n,2,true,padded ? 16 : 0,padded ? 1 : 0);
++    strided_matrix<ggml_fp16_t> v(ctx,GGML_TYPE_F16,n,2,!padded,padded ? 24 : 0,padded ? 3 : 0);
++    const int mask_rows = padded ? std::max(32,m+8) : m;
++    auto * mask = ggml_new_tensor_2d(ctx,GGML_TYPE_F16,n,mask_rows);
++    const float neg_inf = -std::numeric_limits<float>::infinity();
++    std::vector<ggml_fp16_t> bias(size_t(n)*mask_rows,ggml_fp32_to_fp16(neg_inf));
++    const float amplitude = kind==Mask::holes ? 4.0f : 1.875f;
++    for (int row=0; row<m; ++row) {
++        for (int head=0; head<32; ++head) {
++            float * dst = q.row(row,head);
++            for (int j=0; j<128; ++j) dst[j] = amplitude*sample();
++        }
++        const int upper = n-m+row-(kind==Mask::causal ? 0 : 79);
++        for (int pos=0; pos<=upper; ++pos) {
++            if (kind==Mask::holes) {
++                // Exactly one visible value on row zero. Other rows leave
++                // the first, interior and final split ranges fully masked.
++                if (row==0 ? pos!=n/2+37 : (pos<n/4 || pos>7*n/8 || (pos/512+row)%4==0))
++                    continue;
++            }
++            const float value = kind==Mask::additive ? 0.25f*((pos*7+row*11)%13-6) : 0.0f;
++            bias[size_t(row)*n+pos] = ggml_fp32_to_fp16(value);
++        }
++    }
++    for (int pos=0; pos<n; ++pos) {
++        for (int h=0; h<2; ++h) {
++            auto * key = k.row(pos,h);
++            auto * val = v.row(pos,h);
++            for (int j=0; j<128; ++j) {
++                key[j] = ggml_fp32_to_fp16(amplitude*sample());
++                val[j] = ggml_fp32_to_fp16(sample());
++            }
++        }
++    }
++    auto * out = ggml_flash_attn_ext(ctx,q.view,k.view,v.view,mask,scale,0,0);
++    GGML_ASSERT(ggml_prec_set_acc(out,GGML_PREC_F32));
++    auto * graph = ggml_new_graph_custom(ctx,64,false);
++    ggml_build_forward_expand(graph,out);
++    auto * buf = ggml_backend_alloc_ctx_tensors(ctx,backend);
++    GGML_ASSERT(buf);
++
++    // A nonzero ALiBi setting must keep the ordinary allocation. Compare to
++    // that unchanged path to catch both an ineligible test and undersizing.
++    auto control = *out;
++    const float max_bias = 1.0f;
++    std::memcpy(control.op_params+1,&max_bias,sizeof(max_bias));
++    auto buft = ggml_backend_buffer_get_type(buf);
++    const size_t size = ggml_backend_buft_get_alloc_size(buft,out);
++    const size_t regular = ggml_backend_buft_get_alloc_size(buft,&control);
++    const size_t extra = size_t(m)*32*std::max(0,parts-32)*130*sizeof(float);
++    GGML_ASSERT(size==regular+extra);
++
++    q.upload();
++    k.upload();
++    v.upload();
++    ggml_backend_tensor_set(mask,bias.data(),0,ggml_nbytes(mask));
++    GGML_ASSERT(ggml_backend_graph_compute(backend,graph)==GGML_STATUS_SUCCESS);
++    if (perf) {
++        using clock = std::chrono::steady_clock;
++        std::vector<double> times;
++        for (int r=0;r<13;++r) {
++            const auto start = clock::now();
++            GGML_ASSERT(ggml_backend_graph_compute(backend,graph)==GGML_STATUS_SUCCESS);
++            times.push_back(std::chrono::duration<double,std::milli>(clock::now()-start).count());
++        }
++        std::sort(times.begin(),times.end());
++        std::printf("Timing M=%d N=%d parts=%d median=%.5f min=%.5f max=%.5f ms\n",
++                    m,n,parts,times[times.size()/2],times.front(),times.back());
++        std::fflush(stdout);
++        ggml_backend_buffer_free(buf);
++        ggml_free(ctx);
++        return true;
++    }
++    std::vector<float> result(size_t(m)*32*128);
++    ggml_backend_tensor_get(out,result.data(),0,ggml_nbytes(out));
++    ggml_backend_buffer_free(buf);
++
++    bool finite = std::all_of(result.begin(),result.end(),[](float f) { return std::isfinite(f); });
++    double err=0, norm=0, max_abs=0, max_row_rel=0;
++    int checked = 0;
++    std::vector<double> logits(n);
++    std::vector<float> keys(size_t(n)*128), values(size_t(n)*128);
++    for (int h=0; h<2; ++h) {
++        for (int pos=0; pos<n; ++pos) {
++            ggml_fp16_to_fp32_row(k.row(pos,h),keys.data()+size_t(pos)*128,128);
++            ggml_fp16_to_fp32_row(v.row(pos,h),values.data()+size_t(pos)*128,128);
++        }
++        for (int row=0; row<m; ++row) {
++            if (long_case && row!=0 && row!=m/2 && row!=m-1) continue;
++            if (m>=64 && row!=0 && row!=15 && row!=16 && row!=31 && row!=32 &&
++                    row!=m/2 && row!=m-1) continue;
++            for (int local=0; local<16; ++local) {
++                if (long_case && local!=0 && local!=15) continue;
++                const int head = 16*h+local;
++                const float * query = q.row(row,head);
++                double peak = neg_inf;
++                for (int pos=0; pos<n; ++pos) {
++                    const double b = ggml_fp16_to_fp32(bias[size_t(row)*n+pos]);
++                    logits[pos] = b;
++                    if (!std::isfinite(b)) continue;
++                    const float * key = keys.data()+size_t(pos)*128;
++                    double dot = 0;
++                    for (int j=0; j<128; ++j) dot += double(query[j])*key[j];
++                    logits[pos] = scale*dot+b;
++                    peak = std::max(peak,logits[pos]);
++                }
++                GGML_ASSERT(std::isfinite(peak));
++                std::array<double,128> target = {};
++                double total = 0;
++                for (int pos=0; pos<n; ++pos) {
++                    if (!std::isfinite(logits[pos])) continue;
++                    const double p = std::exp(logits[pos]-peak);
++                    total += p;
++                    const float * val = values.data()+size_t(pos)*128;
++                    for (int j=0; j<128; ++j) target[j] += p*val[j];
++                }
++                double row_err=0, row_norm=0;
++                for (int j=0; j<128; ++j) {
++                    const double ref = target[j]/total;
++                    const double diff = result[(row*32+head)*128+j]-ref;
++                    row_err += diff*diff;
++                    row_norm += ref*ref;
++                    max_abs = std::max(max_abs,std::abs(diff));
++                }
++                max_row_rel = std::max(max_row_rel,std::sqrt(row_err/row_norm));
++                norm += row_norm;
++                err += row_err;
++                ++checked;
++            }
++        }
++    }
++    ggml_free(ctx);
++    const double rel = std::sqrt(err/norm);
++    std::printf("M=%d N=%d parts=%d mask=%s padded=%d checked=%d FP64 rel=%.6g worst_row=%.6g max_abs=%.6g\n",
++                m,n,parts,kind==Mask::causal ? "causal" : kind==Mask::holes ? "holes" : "additive",
++                int(padded),checked,rel,max_row_rel,max_abs);
++    return finite && rel<0.004 && max_row_rel<0.012 && max_abs<0.02;
++}
++
++int main(int argc,char ** argv) {
++    const bool long_case = argc==2 && std::strcmp(argv[1],"--long")==0;
++    const bool perf = argc==2 && std::strcmp(argv[1],"--time")==0;
++    const bool prompt = argc==2 && std::strcmp(argv[1],"--prompt")==0;
++    const bool prompt_perf = argc==2 && std::strcmp(argv[1],"--time-prompt")==0;
++    if (argc!=1 && !long_case && !perf && !prompt && !prompt_perf) return 2;
++    if (!std::getenv("GLIMMER_SPLIT_K")) setenv("GLIMMER_SPLIT_K","192",1);
++    char * end = nullptr;
++    const long value = std::strtol(std::getenv("GLIMMER_SPLIT_K"),&end,10);
++    if (*end || (value<32 && !(perf && value==0)) || value>512) return 2;
++    const int parts = int(value);
++    ggml_log_get(&previous_log,&previous_user);
++    ggml_log_set(log_callback,nullptr);
++    auto backend = ggml_backend_metal_init();
++    GGML_ASSERT(backend);
++    if (prompt || prompt_perf) {
++        bool ok = true;
++        if (prompt_perf) {
++            for (int n : {8192,32768,131072,258048}) ok &= run(backend,0,512,n,Mask::causal,false,true);
++        } else {
++            ok &= run(backend,0,64,8192,Mask::causal,false);
++            ok &= run(backend,0,128,8256,Mask::additive,true);
++            ok &= run(backend,0,512,16384,Mask::holes,true);
++            ok &= run(backend,0,512,258048,Mask::causal,false);
++        }
++        ggml_backend_free(backend);
++        ggml_log_set(previous_log,previous_user);
++        return ok && observed_prompt.load()==bool(std::getenv("GLIMMER_FA_PROMPT")) ? 0 : 1;
++    }
++    if (perf) {
++        for (int n : {8192,32768,131072,258048}) run(backend,parts,8,n,Mask::causal,false,true);
++        ggml_backend_free(backend);
++        ggml_log_set(previous_log,previous_user);
++        return observed_split.load()==(parts>0) ? 0 : 1;
++    }
++    bool ok = run(backend,parts,1,8192,Mask::causal,false);
++    ok &= run(backend,parts,8,8224,Mask::causal,true);
++    ok &= run(backend,parts,13,16416,Mask::holes,true);
++    ok &= run(backend,parts,16,8192,Mask::additive,false);
++    if (long_case) ok &= run(backend,parts,8,258048,Mask::causal,false);
++    ggml_backend_free(backend);
++    ggml_log_set(previous_log,previous_user);
++    if (!observed_split.load()) std::fprintf(stderr,"Split dispatch was not observed.\n");
++    return ok && observed_split.load() ? 0 : 1;
++}
+diff --git a/ggml/src/ggml-metal/kernels/mul_mv_mma.metal b/ggml/src/ggml-metal/kernels/mul_mv_mma.metal
+--- a/ggml/src/ggml-metal/kernels/mul_mv_mma.metal
++++ b/ggml/src/ggml-metal/kernels/mul_mv_mma.metal
+@@ -651,7 +651,8 @@
+ 
+ // few-row mat-mat for any type with a 16-weight dequantizer: a lane dequantizes 16 consecutive weights of a 64-weight chunk once for all src1 rows.
+ // MMA step s at MMA-k index j reads chunk weight 16*(j/2) + 8*(j%2) + s.
+-template<short NT, short RT, typename block_q, short nl, void (*dequantize_func)(device const block_q *, short, thread float4x4 &)>
++template<short NT, short RT, typename block_q, short nl, void (*dequantize_func)(device const block_q *, short, thread float4x4 &),
++         typename operand_t = simdgroup_float8x8, bool specialize_k = false>
+ kernel void kernel_mul_mv_mma_gen(
+         constant ggml_metal_kargs_mul_mv_ext & args,
+         device const char * src0,
+@@ -686,10 +687,10 @@
+         }
+     }
+ 
+-    const int nch = args.ne00/64;
++    const int nch = (specialize_k ? FC_mul_mv_mma_ne00 : args.ne00)/64;
+ 
+     for (int g = sgitg; g < nch; g += NSG) {
+-        simdgroup_float8x8 mb[RT][8];
++        operand_t mb[RT][8];
+         FOR_UNROLL (short rt = 0; rt < RT; ++rt) {
+             const float4 a0 = y[rt][0][16*g + 0];
+             const float4 a1 = y[rt][0][16*g + 1];
+@@ -710,7 +711,7 @@
+             dequantize_func(x[t] + ci/nl, ci%nl, w);
+ 
+             FOR_UNROLL (short s = 0; s < 8; ++s) {
+-                simdgroup_float8x8 ma;
++                operand_t ma;
+                 ma.thread_elements()[0] = w[s/4    ][s%4];
+                 ma.thread_elements()[1] = w[s/4 + 2][s%4];
+ 
+@@ -751,6 +752,268 @@
+ MUL_MV_MMA_GEN("q5_0", block_q5_0, 2,     dequantize_q5_0)
+ MUL_MV_MMA_GEN("q5_1", block_q5_1, 2,     dequantize_q5_1)
+ MUL_MV_MMA_GEN("q4_K", block_q4_K, QK_NL, dequantize_q4_K)
++
++// Glimmer trials reuse the stored Q4_K codes, FP32 accumulation and reduction.
++// Compare vectorized dequantization, static K and reduced operand precision.
++inline void glimmer_q4_k_vec(device const block_q4_K * xb, short il, thread float4x4 & reg) {
++    const short pair = il/4;
++    const short high = (il/2)&1;
++    const uchar2 sc = get_scale_min_k4_just2(pair*2, high, xb->scales);
++    const float dl = float(high ? xb->d/16.h : xb->d)*sc[0];
++    const float ml = float(xb->dmin)*sc[1];
++    device const packed_uchar4 * q = (device const packed_uchar4 *)(xb->qs + pair*32 + 16*(il&1));
++    const uchar4 mask = uchar4(high ? 0xf0 : 0x0f);
++    FOR_UNROLL (short i=0; i<4; ++i) {
++        reg[i] = float4(uchar4(q[i]) & mask)*dl - ml;
++    }
++}
++#define GLIMMER_MMA_ENTRY(label, input_t, nt, rt) \
++template [[host_name("kernel_mul_mv_mma_" label "_f32_nt" #nt "_rt" #rt)]] kernel mul_mv_mma_t kernel_mul_mv_mma_gen<nt, rt, block_q4_K, QK_NL, glimmer_q4_k_vec, input_t, true>;
++#define GLIMMER_MMA_SET(label, input_t) \
++GLIMMER_MMA_ENTRY(label,input_t,1,1) GLIMMER_MMA_ENTRY(label,input_t,2,1) GLIMMER_MMA_ENTRY(label,input_t,4,1) \
++GLIMMER_MMA_ENTRY(label,input_t,1,2) GLIMMER_MMA_ENTRY(label,input_t,2,2) GLIMMER_MMA_ENTRY(label,input_t,4,2)
++GLIMMER_MMA_SET("glimmer_vec",simdgroup_float8x8)
++GLIMMER_MMA_SET("glimmer_half",simdgroup_half8x8)
++
++// Glimmer Q4_K verification, K split across 128- or 256-weight groups.
++// Each lane reads a distinct 16-byte vector and expands both nibbles. Unlike
++// kernel_mul_mv_mma_gen, four lanes cover 64 packed bytes per row per pass.
++// A lane at even K-column j holds bytes 8*j .. 8*j + 15 of this 128-weight
++// group. Step (h, v, s) at K-column j consumes coefficient
++//   64*(j/4) + 32*h + 8*(j%4) + 4*v + s.
++// The matching B fragment uses the same formula with j = tile.fm.
++template<short KG, short NT, short RT>
++kernel void kernel_glimmer_verify_q4_K(
++        constant ggml_metal_kargs_mul_mv_ext & args,
++        device const char * src0,
++        device const char * src1,
++        device       char * dst,
++        device const char * src2,
++        threadgroup  char * shmem [[threadgroup(0)]],
++        uint3  tgpig[[threadgroup_position_in_grid]],
++        ushort tiisg[[thread_index_in_simdgroup]],
++        ushort sgitg[[simdgroup_index_in_threadgroup]]) {
++    constexpr short passes = KG/128;
++    const mul_mv_mma_tile tile = mul_mv_mma_tile_init<NT, RT>(args, tgpig, tiisg);
++    const short shift = 16*(tile.fn/4);
++
++    device const block_q4_K * x[NT];
++    FOR_UNROLL (short t = 0; t < NT; ++t) {
++        x[t] = (device const block_q4_K *) mul_mv_mma_src0_row(tile, args, src0, t);
++    }
++    device const float4 * y[RT][2];
++    FOR_UNROLL (short rt = 0; rt < RT; ++rt) {
++        FOR_UNROLL (short e = 0; e < 2; ++e) {
++            y[rt][e] = (device const float4 *) mul_mv_mma_src1_row(tile, args, src1, rt, e)
++                     + 16*(tile.fm/4) + 2*(tile.fm%4);
++        }
++    }
++
++    simdgroup_float8x8 mc[RT][NT];
++    FOR_UNROLL (short rt = 0; rt < RT; ++rt) {
++        FOR_UNROLL (short t = 0; t < NT; ++t) {
++            mc[rt][t] = make_filled_simdgroup_matrix<float, 8>(0.0f);
++        }
++    }
++
++    for (int g = sgitg; g < FC_mul_mv_mma_ne00/KG; g += FC_mul_mv_mma_nsg) {
++        const int ib = g/(QK_K/KG);
++        uint4 header[NT];
++        FOR_UNROLL (short t = 0; t < NT; ++t) {
++            header[t] = *((device const uint4 *) (x[t] + ib));
++        }
++
++        FOR_UNROLL (short i = 0; i < passes; ++i) {
++            const int ip = g*passes + i;
++            const int p  = ip & 1;
++            float2 d[NT], m[NT];
++            uint4 q[NT];
++            FOR_UNROLL (short t = 0; t < NT; ++t) {
++                q[t] = ((device const uint4 *) x[t][ib].qs)[4*p + tile.fn/2];
++                // The little-endian header packs d and dmin followed by three
++                // words of 6-bit scales/mins. Decode two sub-blocks at once.
++                const half2 dm = as_type<half2>(header[t].x);
++                uint sc = header[t].y >> shift;
++                uint mn = header[t].z >> shift;
++                if (p != 0) {
++                    const uint sm = header[t].w >> shift;
++                    sc = ((sc >> 2) & 0x3030u) | ( sm       & 0x0f0fu);
++                    mn = ((mn >> 2) & 0x3030u) | ((sm >> 4) & 0x0f0fu);
++                }
++                // Keep dequantize_q4_K's half division before FP32 scaling.
++                d[t] = float2(float(dm.x), float(dm.x/16.h))*float2(sc & 63u, (sc >> 8) & 63u);
++                m[t] = float(dm.y)*float2(mn & 63u, (mn >> 8) & 63u);
++            }
++
++            FOR_UNROLL (short h = 0; h < 2; ++h) {
++                const uchar mask = h == 0 ? 0x0f : 0xf0;
++                FOR_UNROLL (short v = 0; v < 2; ++v) {
++                    simdgroup_float8x8 mb[RT][4];
++                    FOR_UNROLL (short rt = 0; rt < RT; ++rt) {
++                        const float4 b0 = y[rt][0][32*ip + 8*h + v];
++                        const float4 b1 = y[rt][1][32*ip + 8*h + v];
++                        FOR_UNROLL (short s = 0; s < 4; ++s) {
++                            mb[rt][s].thread_elements()[0] = b0[s];
++                            mb[rt][s].thread_elements()[1] = b1[s];
++                        }
++                    }
++                    FOR_UNROLL (short t = 0; t < NT; ++t) {
++                        const float4 a0 = float4(as_type<uchar4>(q[t][v    ]) & mask)*d[t][h] - m[t][h];
++                        const float4 a1 = float4(as_type<uchar4>(q[t][v + 2]) & mask)*d[t][h] - m[t][h];
++                        FOR_UNROLL (short s = 0; s < 4; ++s) {
++                            simdgroup_float8x8 ma;
++                            ma.thread_elements()[0] = a0[s];
++                            ma.thread_elements()[1] = a1[s];
++                            FOR_UNROLL (short rt = 0; rt < RT; ++rt) {
++                                simdgroup_multiply_accumulate(mc[rt][t], ma, mb[rt][s], mc[rt][t]);
++                            }
++                        }
++                    }
++                }
++            }
++        }
++    }
++
++    float acc[RT][NT][2];
++    FOR_UNROLL (short rt = 0; rt < RT; ++rt) {
++        FOR_UNROLL (short t = 0; t < NT; ++t) {
++            acc[rt][t][0] = mc[rt][t].thread_elements()[0];
++            acc[rt][t][1] = mc[rt][t].thread_elements()[1];
++        }
++    }
++    mul_mv_mma_store<NT, RT>(acc, args, src2, dst, shmem, tile, tiisg, sgitg);
++}
++
++#define GLIMMER_VERIFY_ENTRY(kg, nt, rt) \
++template [[host_name("kernel_mul_mv_mma_glimmer_verify" #kg "_f32_nt" #nt "_rt" #rt)]] kernel mul_mv_mma_t kernel_glimmer_verify_q4_K<kg, nt, rt>;
++#define GLIMMER_VERIFY_SET(kg) \
++GLIMMER_VERIFY_ENTRY(kg, 1, 1) GLIMMER_VERIFY_ENTRY(kg, 2, 1) GLIMMER_VERIFY_ENTRY(kg, 4, 1) \
++GLIMMER_VERIFY_ENTRY(kg, 1, 2) GLIMMER_VERIFY_ENTRY(kg, 2, 2) GLIMMER_VERIFY_ENTRY(kg, 4, 2)
++GLIMMER_VERIFY_SET(128)
++GLIMMER_VERIFY_SET(256)
++#undef GLIMMER_VERIFY_SET
++#undef GLIMMER_VERIFY_ENTRY
++
++// The host verified every Q4_K header. All eight 32-value sub-blocks use
++// scale 1 and the same 6-bit minimum. For a 128- or 256-value K interval,
++// dot(W,B) = d*dot(q-8,B) + (8*d - dmin*minimum)*sum(B).
++// Each integer in [-8,7] is exact in half. Activations and sums stay FP32.
++// The row mapping matches kernel_glimmer_verify_q4_K, so the packed load
++// covers 128 coefficients with one uint4 per lane.
++template<short KG, short NT, short RT>
++kernel void kernel_glimmer_uniform_q4_K(
++        constant ggml_metal_kargs_mul_mv_ext & args,
++        device const char * src0,
++        device const char * src1,
++        device       char * dst,
++        device const char * src2,
++        threadgroup  char * shmem [[threadgroup(0)]],
++        uint3  tgpig[[threadgroup_position_in_grid]],
++        ushort tiisg[[thread_index_in_simdgroup]],
++        ushort sgitg[[simdgroup_index_in_threadgroup]]) {
++    constexpr short passes = KG/128;
++    const mul_mv_mma_tile tile = mul_mv_mma_tile_init<NT, RT>(args, tgpig, tiisg);
++
++    device const block_q4_K * x[NT];
++    FOR_UNROLL (short t = 0; t < NT; ++t) {
++        x[t] = (device const block_q4_K *) mul_mv_mma_src0_row(tile, args, src0, t);
++    }
++    device const float4 * y[RT][2];
++    FOR_UNROLL (short rt = 0; rt < RT; ++rt) {
++        FOR_UNROLL (short e = 0; e < 2; ++e) {
++            y[rt][e] = (device const float4 *) mul_mv_mma_src1_row(tile, args, src1, rt, e)
++                     + 16*(tile.fm/4) + 2*(tile.fm%4);
++        }
++    }
++
++    float acc[RT][NT][2] = {};
++    for (int g = sgitg; g < FC_mul_mv_mma_ne00/KG; g += FC_mul_mv_mma_nsg) {
++        const int ib = g/(QK_K/KG);
++        float d[NT], bias[NT];
++        FOR_UNROLL (short t = 0; t < NT; ++t) {
++            device const block_q4_K * b = x[t] + ib;
++            d[t]    = float(b->d);
++            bias[t] = 8.0f*d[t] - float(b->dmin)*float(b->scales[4] & 63);
++        }
++
++        float4 sy[RT][2] = {};
++        simdgroup_float8x8 mp[RT][NT];
++        FOR_UNROLL (short rt = 0; rt < RT; ++rt) {
++            FOR_UNROLL (short t = 0; t < NT; ++t) {
++                mp[rt][t] = make_filled_simdgroup_matrix<float, 8>(0.0f);
++            }
++        }
++
++        FOR_UNROLL (short i = 0; i < passes; ++i) {
++            const int ip = g*passes + i;
++            uint4 q[NT];
++            FOR_UNROLL (short t = 0; t < NT; ++t) {
++                q[t] = ((device const uint4 *) x[t][ib].qs)[4*(ip & 1) + tile.fn/2];
++            }
++            FOR_UNROLL (short h = 0; h < 2; ++h) {
++                FOR_UNROLL (short v = 0; v < 2; ++v) {
++                    simdgroup_float8x8 mb[RT][4];
++                    FOR_UNROLL (short rt = 0; rt < RT; ++rt) {
++                        const float4 b0 = y[rt][0][32*ip + 8*h + v];
++                        const float4 b1 = y[rt][1][32*ip + 8*h + v];
++                        sy[rt][0] += b0;
++                        sy[rt][1] += b1;
++                        FOR_UNROLL (short s = 0; s < 4; ++s) {
++                            mb[rt][s].thread_elements()[0] = b0[s];
++                            mb[rt][s].thread_elements()[1] = b1[s];
++                        }
++                    }
++                    FOR_UNROLL (short t = 0; t < NT; ++t) {
++                        // Two 4-byte words, eight coefficients. Put each nibble
++                        // into the mantissa of 1024.0h, then center at 8.
++                        const ushort4 w = as_type<ushort4>(uint2(q[t][v], q[t][v + 2]));
++                        const ushort4 mask = ushort4(15);
++                        const ushort4 base = ushort4(mma_f16_1024_bits);
++                        const half4 even = as_type<half4>(((w >> (4*h    )) & mask) | base) - 1032.0h;
++                        const half4 odd  = as_type<half4>(((w >> (4*h + 8)) & mask) | base) - 1032.0h;
++                        FOR_UNROLL (short s = 0; s < 4; ++s) {
++                            const half4 z = (s & 1) ? odd : even;
++                            simdgroup_half8x8 ma;
++                            ma.thread_elements()[0] = z[s/2    ];
++                            ma.thread_elements()[1] = z[s/2 + 2];
++                            FOR_UNROLL (short rt = 0; rt < RT; ++rt) {
++                                simdgroup_multiply_accumulate(mp[rt][t], ma, mb[rt][s], mp[rt][t]);
++                            }
++                        }
++                    }
++                }
++            }
++        }
++
++        // The B fragment's eight K rows differ only in lane bits 1, 2, 4.
++        // This sum is shared by all NT output tiles and both matrix halves.
++        FOR_UNROLL (short rt = 0; rt < RT; ++rt) {
++            FOR_UNROLL (short e = 0; e < 2; ++e) {
++                const float4 a = sy[rt][e];
++                float u = (a.x + a.y) + (a.z + a.w);
++                u += simd_shuffle_xor(u, 2);
++                u += simd_shuffle_xor(u, 4);
++                u += simd_shuffle_xor(u, 16);
++                FOR_UNROLL (short t = 0; t < NT; ++t) {
++                    const float dotq = mp[rt][t].thread_elements()[e];
++                    acc[rt][t][e] = fma(d[t], dotq, fma(bias[t], u, acc[rt][t][e]));
++                }
++            }
++        }
++    }
++    mul_mv_mma_store<NT, RT>(acc, args, src2, dst, shmem, tile, tiisg, sgitg);
++}
++
++#define GLIMMER_UNIFORM_ENTRY(kg, nt, rt) \
++template [[host_name("kernel_mul_mv_mma_glimmer_uniform" #kg "_f32_nt" #nt "_rt" #rt)]] kernel mul_mv_mma_t kernel_glimmer_uniform_q4_K<kg, nt, rt>;
++#define GLIMMER_UNIFORM_SET(kg) \
++GLIMMER_UNIFORM_ENTRY(kg, 1, 1) GLIMMER_UNIFORM_ENTRY(kg, 2, 1) GLIMMER_UNIFORM_ENTRY(kg, 4, 1) \
++GLIMMER_UNIFORM_ENTRY(kg, 1, 2) GLIMMER_UNIFORM_ENTRY(kg, 2, 2) GLIMMER_UNIFORM_ENTRY(kg, 4, 2)
++GLIMMER_UNIFORM_SET(256)
++GLIMMER_UNIFORM_SET(128)
++#undef GLIMMER_UNIFORM_SET
++#undef GLIMMER_UNIFORM_ENTRY
++
+ MUL_MV_MMA_GEN("q6_K", block_q6_K, QK_NL, dequantize_q6_K)
+ 
+ #if defined(GGML_METAL_HAS_BF16)
+diff --git a/ggml/src/ggml-metal/kernels/mul_mm_tensor.metal b/ggml/src/ggml-metal/kernels/mul_mm_tensor.metal
+--- a/ggml/src/ggml-metal/kernels/mul_mm_tensor.metal
++++ b/ggml/src/ggml-metal/kernels/mul_mm_tensor.metal
+@@ -479,6 +479,550 @@
+ //
+ 
+ typedef decltype(kernel_mul_mm_tensor<half, half, float4x4, 1, dequantize_f32, float, float>) mul_mm_tensor_t;
++
++// One 16-row cooperative tensor for the entire speculative batch. This kernel
++// uses the MMA argument layout and grid. The host routes fused ADD elsewhere.
++// There are exactly two threads per 64-weight strip in each specialization.
++template<int BM, int BK, int NSG>
++kernel void kernel_glimmer_verify_nax(
++        constant ggml_metal_kargs_mul_mv_ext & args,
++        device const char * srcA,
++        device const char * srcB,
++        device       char * dst,
++        device const char * src2,
++        threadgroup  char * shmem [[threadgroup(0)]],
++        uint3 tile [[threadgroup_position_in_grid]],
++        ushort tid [[thread_index_in_threadgroup]]) {
++    (void) src2;
++    static_assert(BM*(BK/64) == 16*NSG, "one half-strip per thread");
++    const int ra = tile.x*BM;
++    const int row = (tid/2)%BM;
++    const int strip = (tid/2)/BM;
++    const int side = tid & 1;
++
++    threadgroup half * a = (threadgroup half *) shmem;
++    threadgroup half4 * aq = (threadgroup half4 *) (a + row*BK + 64*strip + 16*side);
++    device const block_q4_K * x = (device const block_q4_K *) (srcA + args.nb01*(ra + row));
++    device float * b = (device float *) srcB;
++    const int stride = args.nb11/sizeof(float);
++    auto tA = tensor(a, dextents<int32_t, 2>(BK, BM));
++    // Preserve the actual N extent for ragged rows, as in kernel_mul_mm_tensor.
++    auto tB = tensor(b, dextents<int32_t, 2>(args.ne00, args.ne1), array<int, 2>({1, stride}));
++    mpp::tensor_ops::matmul2d<
++        mpp::tensor_ops::matmul2d_descriptor(
++            16, BM, BK, false, true, true,
++            mpp::tensor_ops::matmul2d_descriptor::mode::multiply_accumulate),
++        execution_simdgroups<NSG>> mm;
++    auto acc = mm.template get_destination_cooperative_tensor<decltype(tB), decltype(tA), float>();
++    FOR_UNROLL (short i = 0; i < acc.get_capacity(); ++i) {
++        if (acc.is_valid_element(i)) {
++            acc[i] = 0.0f;
++        }
++    }
++
++    for (int k = 0; k < args.ne00; k += BK) {
++        const int pair = (k/64 + strip)%4;
++        device const block_q4_K * block = x + k/256;
++        const uint4 q = ((device const uint4 *) block->qs)[2*pair + side];
++        const uchar2 lo = get_scale_min_k4_just2(2*pair, 0, block->scales);
++        const uchar2 hi = get_scale_min_k4_just2(2*pair, 1, block->scales);
++        const float dl = float(block->d)*lo.x, dh = float(block->d/16.h)*hi.x;
++        const float ml = float(block->dmin)*lo.y, mh = float(block->dmin)*hi.y;
++        FOR_UNROLL (int j = 0; j < 4; ++j) {
++            const uchar4 z = as_type<uchar4>(q[j]);
++            aq[j]   = half4(float4(z & uchar(15))*dl - ml);
++            aq[j+8] = half4(float4(z & uchar(240))*dh - mh);
++        }
++        threadgroup_barrier(mem_flags::mem_threadgroup);
++        auto tBv = tensor(b + k, dextents<int32_t, 2>(BK, args.ne1), array<int, 2>({1, stride}));
++        mm.run(tBv, tA, acc);
++        threadgroup_barrier(mem_flags::mem_threadgroup);
++    }
++
++    auto tD = tensor((device float *) dst + ra, dextents<int32_t, 2>(BM, args.ne1), array<int, 2>({1, int(args.ne0)}));
++    acc.store(tD);
++}
++typedef decltype(kernel_glimmer_verify_nax<16, 128, 2>) glimmer_verify_nax_t;
++template [[host_name("kernel_glimmer_verify_nax_v1")]] kernel glimmer_verify_nax_t kernel_glimmer_verify_nax<16, 128, 2>;
++template [[host_name("kernel_glimmer_verify_nax_v2")]] kernel glimmer_verify_nax_t kernel_glimmer_verify_nax<32, 128, 4>;
++template [[host_name("kernel_glimmer_verify_nax_v3")]] kernel glimmer_verify_nax_t kernel_glimmer_verify_nax<32,  64, 2>;
++
++// M5 uniform Q4_K experiment. Keep the original 144-byte superblocks.
++// The host opts in only for Glimmer's contiguous, single-matrix projections.
++// Temporary codes use four-byte strips from alternating halves of each K32.
++template<int K, bool GROUPED = false, bool RESIDUAL = false>
++kernel void kernel_glimmer_i8_rows(
++        constant ggml_metal_kargs_mul_mm & args,
++        device const float * X,
++        device int8_t * Q,
++        uint3 tile [[threadgroup_position_in_grid]],
++        uint local_id [[thread_index_in_threadgroup]],
++        uint simd_lane [[thread_index_in_simdgroup]]) {
++    constexpr uint G = K/256;
++    constexpr uint T = 26;
++    device float * Scale = (device float *) (Q + args.ne1*K*(RESIDUAL ? 2 : 1));
++    device float * Sums = Scale + args.ne1*(GROUPED ? G : 1);
++    const uint row = tile.x;
++    const uint tid = local_id;
++    const uint lane = simd_lane;
++    const uint sg = tid/32;
++    constexpr uint B = (G+T-1)/T;
++    threadgroup float peaks[T];
++    float peak = 0;
++    float a[B][8];
++    #pragma unroll
++    for (uint b=0; b<B; ++b) if (b*T+sg<G) {
++        const uint g = row*G + b*T + sg;
++        #pragma unroll
++        for (uint j=0; j<8; ++j) {
++            const float v = X[g*256+j*32+lane];
++            peak = max(peak,abs(v));
++            a[b][j] = v;
++        }
++    }
++    float s = 1.f;
++    if constexpr (!GROUPED) {
++        peak = simd_max(peak);
++        if (lane==0) peaks[sg] = peak;
++        threadgroup_barrier(mem_flags::mem_threadgroup);
++        s = float(half(max(simd_max(peaks[lane%T])/127.f,0x1p-24f)));
++        if (tid==0) Scale[row] = s;
++    }
++    const uint slot = (lane & 3) + 2*(lane & 12) + 4*(lane>>4);
++    #pragma unroll
++    for (uint b=0; b<B; ++b) if (b*T+sg<G) {
++        const uint g = row*G + b*T + sg;
++        float total = 0;
++        if constexpr (GROUPED) {
++            float high = 0;
++            FOR_UNROLL (short j=0; j<8; ++j) high = max(high,abs(a[b][j]));
++            s = RESIDUAL ? max(simd_max(high)/127.f,0x1p-24f) : float(half(max(simd_max(high)/127.f,0x1p-24f)));
++            if (lane==0) Scale[g] = s;
++        }
++        #pragma unroll
++        for (uint j=0; j<8; ++j) {
++            const float v = clamp(rint(a[b][j]/s),-127.f,127.f);
++            Q[g*256+j*32+slot] = int8_t(v);
++            if constexpr (RESIDUAL) {
++                const float lo = clamp(rint((a[b][j]/s-v)*128.f), -127.f, 127.f);
++                Q[args.ne1*K+g*256+j*32+slot] = int8_t(lo);
++                total += v + lo*(1.f/128.f);
++            } else {
++                total += v;
++            }
++        }
++        total = simd_sum(total);
++        if (lane==0) Sums[g] = total;
++    }
++}
++typedef decltype(kernel_glimmer_i8_rows<6656>) glimmer_i8_rows_t;
++template [[host_name("kernel_glimmer_i8_rows_4096_group")]] kernel glimmer_i8_rows_t kernel_glimmer_i8_rows<4096,true>;
++template [[host_name("kernel_glimmer_i8_rows_4096_hilo")]] kernel glimmer_i8_rows_t kernel_glimmer_i8_rows<4096,true,true>;
++template [[host_name("kernel_glimmer_i8_rows_6656")]]  kernel glimmer_i8_rows_t kernel_glimmer_i8_rows<6656>;
++template [[host_name("kernel_glimmer_i8_rows_19968")]] kernel glimmer_i8_rows_t kernel_glimmer_i8_rows<19968>;
++template [[host_name("kernel_glimmer_i8_rows_6656_group")]] kernel glimmer_i8_rows_t kernel_glimmer_i8_rows<6656,true>;
++template [[host_name("kernel_glimmer_i8_rows_19968_group")]] kernel glimmer_i8_rows_t kernel_glimmer_i8_rows<19968,true>;
++
++template [[host_name("kernel_glimmer_i8_rows_6656_hilo")]] kernel glimmer_i8_rows_t kernel_glimmer_i8_rows<6656,true,true>;
++template [[host_name("kernel_glimmer_i8_rows_19968_hilo")]] kernel glimmer_i8_rows_t kernel_glimmer_i8_rows<19968,true,true>;
++
++// Each SIMD group owns sixteen prompt rows and 64 output channels. The
++// integer dot products are exact within a 256-channel block. The affine
++// correction uses the original FP16 header and the verified minimum code.
++#define GLIMMER_I8_UNROLL _Pragma("clang loop unroll(full)")
++template<int K, int WM, int STEPS, bool PREFETCH, bool GROUPED=false, bool RESIDUAL=false>
++kernel void kernel_glimmer_i8_prompt(
++        constant ggml_metal_kargs_mul_mm & args,
++        device const uint8_t * Raw,
++        device const int8_t * Q,
++        device float * Y,
++        uint3 tile_id [[threadgroup_position_in_grid]],
++        uint local_id [[thread_index_in_threadgroup]],
++        uint simd_id [[simdgroup_index_in_threadgroup]],
++        uint simd_lane [[thread_index_in_simdgroup]]) {
++    constexpr int BN = 64, WK = 1;
++    const int N = args.ne0;
++    const device float * Scale = (const device float *) (Q + args.ne1*K*(RESIDUAL ? 2 : 1));
++    constexpr int G = K/256;
++    const device float * Sums = Scale + args.ne1*(GROUPED ? G : 1);
++    constexpr int E = BN/2;
++    const int m = args.ne1;
++    const int tid = local_id;
++    const int sg = simd_id;
++    const int tile = tile_id.x;
++    const int n0 = tile*BN;
++    const int m0 = (tile_id.y*WM + sg/WK)*16;
++    const int split = sg%WK;
++    // A complete block is one header and eight payload vectors.
++    const auto raw = reinterpret_cast<const device uint4*>(Raw) + n0*G*9;
++    float acc[E] = {};
++
++    const int lane = simd_lane;
++    const int fm = ((lane>>2)&4) | ((lane>>1)&3);
++    const int fn = (((lane>>2)&2) | (lane&1))*4;
++
++    constexpr auto desc = mpp::tensor_ops::matmul2d_descriptor(
++        16, BN, 32, false, true, false,
++        mpp::tensor_ops::matmul2d_descriptor::mode::multiply_accumulate);
++    mpp::tensor_ops::matmul2d<desc, metal::execution_simdgroup> op;
++    auto a = op.template get_left_input_cooperative_tensor<int8_t,int8_t,int>();
++
++    // Alternate two buffers. Every reuse follows the next buffer's barrier.
++    constexpr int LD = 32*STEPS + 16;
++    threadgroup int8_t ws[2*BN*LD] __attribute__((aligned(16)));
++    using rhs_ext = extents<int, 32, BN>;
++    using rhs_t = tensor<threadgroup int8_t, rhs_ext, tensor_inline>;
++
++    auto C = op.template get_destination_cooperative_tensor<
++        metal::remove_addrspace_t<decltype(a)>,rhs_t,int>();
++    auto R = op.template get_destination_cooperative_tensor<
++        metal::remove_addrspace_t<decltype(a)>,rhs_t,int>();
++    constexpr int READS=(BN*STEPS+32*WM-1)/(32*WM);
++    threadgroup float2 params[2*BN];
++
++    uint4 pending[READS];
++    GLIMMER_I8_UNROLL
++    for (int z=0; z<READS; ++z) {
++        const int t = tid + z*WM*32;
++        if (PREFETCH && t<BN*STEPS)
++            pending[z] = raw[(t/STEPS)*G*9+1+t%STEPS];
++    }
++
++    for (int g=split; g<G; g+=WK) {
++        GLIMMER_I8_UNROLL
++        for (int i=0; i<E; ++i) {
++            C[i]=0;
++            if constexpr (RESIDUAL) R[i]=0;
++        }
++
++        GLIMMER_I8_UNROLL
++        for (int j=0; j<(BN+32*WM-1)/(32*WM); ++j) {
++            const int col = tid+j*32*WM;
++            if (col>=BN) continue;
++            const uint4 h = raw[(col*G+g)*9];
++            const half2 d = as_type<half2>(h.x);
++            params[(g&1)*BN+col] = float2(float(d.x), -float(d.y)*float(h.z&63u));
++        }
++
++        for (int step=0; step<8; step+=STEPS) {
++
++            threadgroup int8_t* buf = ws + ((step/STEPS)&1)*BN*LD;
++            GLIMMER_I8_UNROLL
++            for (int z=0; z<READS; ++z) {
++                const int t = tid+z*WM*32;
++                if (t>=BN*STEPS) continue;
++                const int row = t/STEPS, section = t%STEPS;
++                const uint4 words = PREFETCH ? pending[z] : raw[(row*G+g)*9+1+step+section];
++                // Each 16-byte read contains a half of two K32 slices.
++                threadgroup uint4* dst = reinterpret_cast<threadgroup uint4*>(
++                    buf+row*LD+(section/2)*64+(section&1)*16);
++                dst[0] = words & 0x0f0f0f0fu;
++                dst[2] = (words>>4) & 0x0f0f0f0fu;
++            }
++            threadgroup_barrier(mem_flags::mem_threadgroup);
++
++                // On a group transition skip the next block's header vector.
++                const int next = step+STEPS;
++                GLIMMER_I8_UNROLL
++                for (int z=0; z<READS; ++z) {
++                    const int t = tid+z*WM*32;
++                    if (PREFETCH && t<BN*STEPS && (next<8 || g+1<G))
++                        pending[z] = raw[((t/STEPS)*G+g)*9+1+next+(next==8)+t%STEPS];
++                }
++
++            GLIMMER_I8_UNROLL
++            for (int s=0; s<STEPS; ++s) {
++                rhs_t b(buf+32*s,rhs_ext(),array<int,2>{1,LD});
++
++                // The residual digit shares the unpacked Q4_K tile.
++                GLIMMER_I8_UNROLL
++                for (int digit=0; digit<(RESIDUAL ? 2 : 1); ++digit) {
++                    GLIMMER_I8_UNROLL
++                    for (int r=0; r<2; ++r) {
++                        const int row = min(m0+fm+8*r,m-1)+digit*m;
++                        const auto src = reinterpret_cast<const device uint2*>(
++                            Q + row*K + g*256 + (step+s)*32 + 2*fn);
++                        const uint2 pair = *src;
++                        char4 lo_a = as_type<char4>(pair.x);
++                        char4 hi_a = as_type<char4>(pair.y);
++                        GLIMMER_I8_UNROLL
++                        for (int j=0; j<4; ++j) {
++                            a[4*r+j] = lo_a[j];
++                            a[8+4*r+j] = hi_a[j];
++                        }
++                    }
++                    if (digit == 0) op.run(a,b,C);
++                    else op.run(a,b,R);
++                }
++
++            }
++        }
++
++        float sums[2], shifts[2];
++        GLIMMER_I8_UNROLL
++        for (int r=0; r<2; ++r) {
++            int off = min(m0+fm+8*r,m-1)*G+g;
++            sums[r] = Sums[off];
++            shifts[r] = GROUPED ? Scale[off] : 1.f;
++        }
++        GLIMMER_I8_UNROLL
++        for (int f=0; f<BN/16; ++f) {
++            GLIMMER_I8_UNROLL
++            for (int i=0; i<4; ++i) {
++                const int col = f*16+fn+i;
++                const float2 p = params[(g&1)*BN+col];
++                GLIMMER_I8_UNROLL
++                for (int r=0; r<2; ++r) {
++                    const int e=8*f+4*r+i;
++                    float dot = float(C[e]);
++                    if constexpr (RESIDUAL) dot += float(R[e])*(1.f/128.f);
++                    const float partial = fma(dot,p.x,p.y*sums[r]);
++                    acc[e] += partial * shifts[r];
++                }
++            }
++        }
++
++    }
++
++    {
++        GLIMMER_I8_UNROLL
++        for (int r=0; r<2; ++r) {
++            const int row = m0+fm+8*r;
++            if (row<m) {
++                const float xs = GROUPED ? 1.f : Scale[row];
++                GLIMMER_I8_UNROLL
++                for (int f=0; f<BN/16; ++f) {
++                    float4 y;
++                    GLIMMER_I8_UNROLL
++                    for (int i=0; i<4; ++i)
++                        y[i] = acc[8*f+4*r+i]*xs;
++                    *reinterpret_cast<device float4*>(Y+row*N+n0+16*f+fn) = y;
++                }
++            }
++        }
++    }
++}
++#undef GLIMMER_I8_UNROLL
++typedef decltype(kernel_glimmer_i8_prompt<6656, 4, 2, true>) glimmer_i8_mm_t;
++template [[host_name("kernel_glimmer_i8_out_group")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<4096, 4, 2, true, true>;
++template [[host_name("kernel_glimmer_i8_out_hilo")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<4096, 4, 2, true, true, true>;
++template [[host_name("kernel_glimmer_i8_out_32_group")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<4096, 2, 2, true, true>;
++template [[host_name("kernel_glimmer_i8_out_32_hilo")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<4096, 2, 2, true, true, true>;
++template [[host_name("kernel_glimmer_i8_gate_q")]]      kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<6656, 4, 2, false>;
++template [[host_name("kernel_glimmer_i8_gate_q_short")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<6656, 4, 2, true>;
++template [[host_name("kernel_glimmer_i8_down")]]        kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<19968, 8, 4, true>;
++template [[host_name("kernel_glimmer_i8_down_short")]]  kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<19968, 4, 2, true>;
++template [[host_name("kernel_glimmer_i8_gate_q_group")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<6656, 4, 2, false, true>;
++template [[host_name("kernel_glimmer_i8_gate_q_short_group")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<6656, 4, 2, true, true>;
++template [[host_name("kernel_glimmer_i8_down_group")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<19968, 8, 4, true, true>;
++template [[host_name("kernel_glimmer_i8_down_short_group")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<19968, 4, 2, true, true>;
++template [[host_name("kernel_glimmer_i8_gate_q_32_group")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<6656, 2, 2, true, true>;
++template [[host_name("kernel_glimmer_i8_down_32_group")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<19968, 2, 2, true, true>;
++template [[host_name("kernel_glimmer_i8_gate_q_hilo")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<6656, 4, 2, false, true, true>;
++template [[host_name("kernel_glimmer_i8_gate_q_short_hilo")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<6656, 4, 2, true, true, true>;
++template [[host_name("kernel_glimmer_i8_down_hilo")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<19968, 8, 4, true, true, true>;
++template [[host_name("kernel_glimmer_i8_down_short_hilo")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<19968, 4, 2, true, true, true>;
++template [[host_name("kernel_glimmer_i8_gate_q_32_hilo")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<6656, 2, 2, true, true, true>;
++template [[host_name("kernel_glimmer_i8_down_32_hilo")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_prompt<19968, 2, 2, true, true, true>;
++
++// Narrow verification. Each group of WK SIMD groups computes up to 16
++// positions and 32 output channels. Split across original Q4_K superblocks.
++// The optional second activation digit reuses the same weight registers.
++template<int K, int WK, bool RESIDUAL>
++kernel void kernel_glimmer_i8_register(
++        constant ggml_metal_kargs_mul_mm & args,
++        device const uint8_t * Raw,
++        device const int8_t * Q,
++        device float * Y,
++        uint3 tile_id [[threadgroup_position_in_grid]],
++        uint local_id [[thread_index_in_threadgroup]],
++        uint simd_id [[simdgroup_index_in_threadgroup]],
++        uint simd_lane [[thread_index_in_simdgroup]]) {
++    constexpr int G = K/256;
++    constexpr int E = 16;
++    const int m = args.ne1, N = args.ne0;
++    const int n0 = tile_id.x*32;
++    const device float * Scale = (const device float *) (Q + m*K*(RESIDUAL ? 2 : 1));
++    const device float * Sums = Scale + m*G;
++    const auto raw = reinterpret_cast<const device uint4*>(Raw) + n0*G*9;
++    const auto words = reinterpret_cast<const device uint*>(raw);
++    const int lane = simd_lane, split = simd_id;
++    const int fm = ((lane>>2)&4) | ((lane>>1)&3);
++    const int fn = (((lane>>2)&2) | (lane&1))*4;
++    constexpr auto desc = mpp::tensor_ops::matmul2d_descriptor(
++        16, 32, 32, false, true, false,
++        mpp::tensor_ops::matmul2d_descriptor::mode::multiply_accumulate);
++    mpp::tensor_ops::matmul2d<desc, metal::execution_simdgroup> op;
++    auto a = op.template get_left_input_cooperative_tensor<int8_t,int8_t,int>();
++    auto b = op.template get_right_input_cooperative_tensor<int8_t,int8_t,int>();
++    auto C = op.template get_destination_cooperative_tensor<
++        metal::remove_addrspace_t<decltype(a)>,metal::remove_addrspace_t<decltype(b)>,int>();
++    auto R = op.template get_destination_cooperative_tensor<
++        metal::remove_addrspace_t<decltype(a)>,metal::remove_addrspace_t<decltype(b)>,int>();
++    float acc[E] = {};
++    for (int g=split; g<G; g+=WK) {
++        FOR_UNROLL (int i=0; i<E; ++i) {
++            C[i] = 0;
++            if constexpr (RESIDUAL) R[i] = 0;
++        }
++        for (int step=0; step<8; step+=2) {
++            uint4 lower, upper;
++            FOR_UNROLL (int j=0; j<4; ++j) {
++                const int idx = ((fm+8*j)*G+g)*36 + 4 + step*4 + fn/4;
++                lower[j] = words[idx];
++                upper[j] = words[idx+4];
++            }
++            FOR_UNROLL (int h=0; h<2; ++h) {
++                FOR_UNROLL (int j=0; j<4; ++j) {
++                    const char4 l = as_type<char4>((lower[j]>>(4*h))&0x0f0f0f0fu);
++                    const char4 u = as_type<char4>((upper[j]>>(4*h))&0x0f0f0f0fu);
++                    FOR_UNROLL (int i=0; i<4; ++i) {
++                        b[4*j+i] = l[i];
++                        b[16+4*j+i] = u[i];
++                    }
++                }
++                FOR_UNROLL (int digit=0; digit<(RESIDUAL ? 2 : 1); ++digit) {
++                    FOR_UNROLL (int r=0; r<2; ++r) {
++                        const int row = min(fm+8*r,m-1) + digit*m;
++                        const auto src = reinterpret_cast<const device uint2*>(
++                            Q + row*K + g*256 + (step+h)*32 + 2*fn);
++                        const uint2 pair = *src;
++                        const char4 l = as_type<char4>(pair.x);
++                        const char4 u = as_type<char4>(pair.y);
++                        FOR_UNROLL (int j=0; j<4; ++j) {
++                            a[4*r+j] = l[j];
++                            a[8+4*r+j] = u[j];
++                        }
++                    }
++                    if (digit==0) op.run(a,b,C);
++                    else op.run(a,b,R);
++                }
++            }
++        }
++        float sums[2], shifts[2];
++        FOR_UNROLL (int r=0; r<2; ++r) {
++            const int off = min(fm+8*r,m-1)*G+g;
++            sums[r] = Sums[off];
++            shifts[r] = Scale[off];
++        }
++        FOR_UNROLL (int f=0; f<2; ++f) {
++            FOR_UNROLL (int i=0; i<4; ++i) {
++                const int col = f*16+fn+i;
++                const uint4 h = raw[(col*G+g)*9];
++                const half2 d = as_type<half2>(h.x);
++                const float2 p = float2(float(d.x),-float(d.y)*float(h.z&63u));
++                FOR_UNROLL (int r=0; r<2; ++r) {
++                    const int e=8*f+4*r+i;
++                    float dot = float(C[e]);
++                    if constexpr (RESIDUAL) dot += float(R[e])*(1.f/128.f);
++                    acc[e] += fma(dot,p.x,p.y*sums[r])*shifts[r];
++                }
++            }
++        }
++    }
++    threadgroup float partial[(WK-1)*E*32];
++    if (split != 0) {
++        FOR_UNROLL (int e=0; e<E; ++e) partial[((split-1)*E+e)*32+lane] = acc[e];
++    }
++    threadgroup_barrier(mem_flags::mem_threadgroup);
++    if (split != 0) return;
++    for (int j=0; j<WK-1; ++j) {
++        FOR_UNROLL (int e=0; e<E; ++e) acc[e] += partial[(j*E+e)*32+lane];
++    }
++    FOR_UNROLL (int r=0; r<2; ++r) {
++        const int row = fm+8*r;
++        if (row<m) {
++            FOR_UNROLL (int f=0; f<2; ++f) {
++                float4 y;
++                FOR_UNROLL (int i=0; i<4; ++i) y[i] = acc[8*f+4*r+i];
++                *reinterpret_cast<device float4*>(Y+row*N+n0+16*f+fn) = y;
++            }
++        }
++    }
++    (void) local_id;
++}
++template [[host_name("kernel_glimmer_i8_reg_gate_group")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_register<6656, 8, false>;
++template [[host_name("kernel_glimmer_i8_reg_out_group")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_register<4096, 2, false>;
++template [[host_name("kernel_glimmer_i8_reg_out_hilo")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_register<4096, 2, true>;
++template [[host_name("kernel_glimmer_i8_reg_down_group")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_register<19968, 4, false>;
++template [[host_name("kernel_glimmer_i8_reg_q_group")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_register<6656,  2, false>;
++template [[host_name("kernel_glimmer_i8_reg_gate_hilo")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_register<6656, 8, true>;
++template [[host_name("kernel_glimmer_i8_reg_down_hilo")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_register<19968, 4, true>;
++template [[host_name("kernel_glimmer_i8_reg_q_hilo")]] kernel glimmer_i8_mm_t kernel_glimmer_i8_register<6656,  2, true>;
++
++// Glimmer's Q4_K prompt layers have complete 64-row and 256-channel groups.
++// Each lane expands both 16-value halves of one packed strip in a single load.
++// The host restricts this path to single, complete tiles with aligned pointers.
++template<int BN, int BK, int BM = 64, int NSG = 4, int UU = 0>
++kernel void kernel_glimmer_q4_K(
++        constant ggml_metal_kargs_mul_mm & args,
++        device const char * srcA,
++        device const char * srcB,
++        device char * dst,
++        threadgroup char * shmem [[threadgroup(0)]],
++        uint3 tile [[threadgroup_position_in_grid]],
++        ushort tid [[thread_index_in_threadgroup]],
++        ushort sg [[simdgroup_index_in_threadgroup]]) {
++    (void) sg;
++    constexpr int STRIPS = BK/64;
++    const int ra = tile.y * BM, rb = tile.x * BN;
++    const int stride = args.nb11/sizeof(float);
++    threadgroup half * a = (threadgroup half *) shmem;
++    auto tA = tensor(a, dextents<int32_t, 2>(BK, BM));
++    device float * b = (device float *) srcB + (uint64_t) rb*stride;
++    auto tB = tensor(b, dextents<int32_t, 2>(args.ne00, BN), array<int, 2>({1, stride}));
++    mpp::tensor_ops::matmul2d<
++        mpp::tensor_ops::matmul2d_descriptor(
++            BN, BM, BK, false, true, true,
++            mpp::tensor_ops::matmul2d_descriptor::mode::multiply_accumulate),
++        execution_simdgroups<NSG>> mm;
++    auto acc = mm.template get_destination_cooperative_tensor<decltype(tB), decltype(tA), float>();
++    for (int k = 0; k < args.ne00; k += BK) {
++        FOR_UNROLL (int i = 0; i < BM*STRIPS/(16*NSG); ++i) {
++            const int block_row = (tid / 2) + i*(16*NSG);
++            const int row = block_row % BM, halfstrip = (tid & 1)*16;
++            const int s = block_row / BM;
++            const int section = ((k/64) + s) % 4;
++            device const block_q4_K * block = (device const block_q4_K *)
++                (srcA + args.nb01*(ra + row)) + (k/256);
++            // Uniform metadata is certified over the full tensor by the host.
++            // Reuse the scale for all eight groups without changing FP16 bits.
++            const uchar2 lo = UU ? uchar2(1,block->scales[4] & 63) : get_scale_min_k4_just2(2*section, 0, block->scales);
++            const uchar2 hi = UU ? lo : get_scale_min_k4_just2(2*section, 1, block->scales);
++            const float dl = float(block->d)*lo.x, dh = float(block->d/16.h)*hi.x;
++            const float ml = float(block->dmin)*lo.y, mh = float(block->dmin)*hi.y;
++            device const uchar4 * src = (device const uchar4 *)(block->qs + section*32 + halfstrip);
++            threadgroup half4 * out = (threadgroup half4 *)(a + row*BK + s*64 + halfstrip);
++            uint4 words;
++            if constexpr (UU == 2) words = *((device const uint4 *)src);
++            FOR_UNROLL (int j = 0; j < 4; ++j) {
++                const uchar4 z = UU == 2 ? as_type<uchar4>(words[j]) : src[j];
++                out[j]   = half4(float4(z & uchar(15))*dl - ml);
++                out[j+8] = half4(float4(z & uchar(240))*dh - mh);
++            }
++        }
++        threadgroup_barrier(mem_flags::mem_threadgroup);
++        auto b_tile = tensor(b + k, dextents<int32_t, 2>(BK, BN), array<int, 2>({1, stride}));
++        mm.run(b_tile, tA, acc);
++        threadgroup_barrier(mem_flags::mem_threadgroup);
++    }
++    device float * out = (device float *)dst + (uint64_t) rb*args.ne0 + ra;
++    auto tD = tensor(out, dextents<int32_t, 2>(BM, BN), array<int, 2>({1, int(args.ne0)}));
++    acc.store(tD);
++}
++template [[host_name("kernel_glimmer_q4_K_128_64")]] kernel mul_mm_tensor_t kernel_glimmer_q4_K<128,64>;
++template [[host_name("kernel_glimmer_q4_K_64_64")]] kernel mul_mm_tensor_t kernel_glimmer_q4_K<64,64>;
++template [[host_name("kernel_glimmer_q4_K_128_128")]] kernel mul_mm_tensor_t kernel_glimmer_q4_K<128,128>;
++template [[host_name("kernel_glimmer_q4_K_64_128")]] kernel mul_mm_tensor_t kernel_glimmer_q4_K<64,128>;
++template [[host_name("kernel_glimmer_q4_K_v5")]] kernel mul_mm_tensor_t kernel_glimmer_q4_K<128,64,32,2>;
++template [[host_name("kernel_glimmer_q4_K_v6")]] kernel mul_mm_tensor_t kernel_glimmer_q4_K<128,64,64,2>;
++template [[host_name("kernel_glimmer_q4_K_v7")]] kernel mul_mm_tensor_t kernel_glimmer_q4_K<128,64,128,4>;
++template [[host_name("kernel_glimmer_q4_K_v8")]] kernel mul_mm_tensor_t kernel_glimmer_q4_K<64,64,128,4>;
++template [[host_name("kernel_glimmer_q4_K_v9")]] kernel mul_mm_tensor_t kernel_glimmer_q4_K<128,128,32,2>;
++template [[host_name("kernel_glimmer_uniform_prompt_1")]] kernel mul_mm_tensor_t kernel_glimmer_q4_K<128,64,64,4,1>;
++template [[host_name("kernel_glimmer_uniform_prompt_2")]] kernel mul_mm_tensor_t kernel_glimmer_q4_K<128,64,64,4,2>;
++template [[host_name("kernel_glimmer_uniform_prompt_3")]] kernel mul_mm_tensor_t kernel_glimmer_q4_K<64,64,128,4,2>;
++template [[host_name("kernel_glimmer_uniform_prompt_4")]] kernel mul_mm_tensor_t kernel_glimmer_q4_K<128,128,64,4,2>;
+ 
+ template [[host_name("kernel_mul_mm_tensor_f32_f32")]] kernel mul_mm_tensor_t kernel_mul_mm_tensor<half, half, float4x4, 1, dequantize_f32, float, float>;
+ template [[host_name("kernel_mul_mm_tensor_f16_f32")]] kernel mul_mm_tensor_t kernel_mul_mm_tensor<half, half, half4x4,  1, dequantize_f16, half,  float>;
+diff --git a/ggml/src/ggml-metal/kernels/mul_mv.metal b/ggml/src/ggml-metal/kernels/mul_mv.metal
+--- a/ggml/src/ggml-metal/kernels/mul_mv.metal
++++ b/ggml/src/ggml-metal/kernels/mul_mv.metal
+@@ -1747,6 +1747,95 @@
+ 
+     kernel_mul_mv_q4_K_f32_impl<N_R0_Q4_K, constant ggml_metal_kargs_mul_mv &>(args, src0, src1, dst, nullptr, tgpig, tiisg, sgitg);
+ }
++
++// Host-verified uniform Q4_K, one or two activation columns. Eight lanes
++// read the 128 packed bytes of a block in contiguous uint4 vectors. Each
++// vector holds 16 low and 16 high nibbles. Apply the affine transform to
++// the partial dot product and reuse the weights for the second column.
++template<short NR, short NC>
++kernel void kernel_glimmer_uniform_mv_q4_K(
++        constant ggml_metal_kargs_mul_mv & args,
++        device const char * src0,
++        device const char * src1,
++        device       char * dst,
++        uint3  tgpig[[threadgroup_position_in_grid]],
++        ushort tiisg[[thread_index_in_simdgroup]],
++        ushort sgitg[[simdgroup_index_in_threadgroup]]) {
++    const int row0 = (tgpig.x*FC_mul_mv_nsg + sgitg)*NR;
++    const int col0 = tgpig.y*NC;
++    if (row0 >= args.ne01) {
++        return;
++    }
++    const int im = tgpig.z;
++    const int i12 = im%FC_mul_mv_ne12;
++    const int i13 = im/FC_mul_mv_ne12;
++    const uint64_t off0 = (i12/FC_mul_mv_r2)*args.nb02 + (i13/FC_mul_mv_r3)*args.nb03;
++    const uint64_t off1 = i12*args.nb12 + i13*args.nb13;
++    const short strip = tiisg%8;
++
++    device const block_q4_K * x[NR];
++    FOR_UNROLL (short r = 0; r < NR; ++r) {
++        const int row = min(row0 + r, args.ne01 - 1);
++        x[r] = (device const block_q4_K *) (src0 + off0 + row*args.nb01);
++    }
++    device const float4 * y[NC];
++    FOR_UNROLL (short c = 0; c < NC; ++c) {
++        y[c] = (device const float4 *) (src1 + off1 + (col0 + c)*args.nb11)
++             + 16*(strip/2) + 4*(strip%2);
++    }
++
++    float acc[NR][NC] = {};
++    for (int ib = tiisg/8; ib < args.ne00/QK_K; ib += 4) {
++        uint4 q[NR];
++        float d[NR], m[NR];
++        FOR_UNROLL (short r = 0; r < NR; ++r) {
++            device const block_q4_K * b = x[r] + ib;
++            q[r] = ((device const uint4 *) b->qs)[strip];
++            d[r] = float(b->d);
++            m[r] = float(b->dmin)*float(b->scales[4] & 63);
++        }
++        float4 sy[NC] = {};
++        float4 qy[NR][NC] = {};
++        FOR_UNROLL (short j = 0; j < 4; ++j) {
++            float4 lo[NC], hi[NC];
++            FOR_UNROLL (short c = 0; c < NC; ++c) {
++                lo[c] = y[c][64*ib + j];
++                hi[c] = y[c][64*ib + j + 8];
++                sy[c] += lo[c] + hi[c];
++            }
++            FOR_UNROLL (short r = 0; r < NR; ++r) {
++                const uchar4 z = as_type<uchar4>(q[r][j]);
++                const float4 qlo = float4(z & uchar(15));
++                const float4 qhi = float4(z >> 4);
++                FOR_UNROLL (short c = 0; c < NC; ++c) {
++                    qy[r][c] = fma(qhi, hi[c], fma(qlo, lo[c], qy[r][c]));
++                }
++            }
++        }
++        FOR_UNROLL (short c = 0; c < NC; ++c) {
++            const float ysum = dot(sy[c], float4(1.0f));
++            FOR_UNROLL (short r = 0; r < NR; ++r) {
++                const float qsum = dot(qy[r][c], float4(1.0f));
++                acc[r][c] = fma(d[r], qsum, fma(-m[r], ysum, acc[r][c]));
++            }
++        }
++    }
++
++    device float * out = (device float *) dst + (uint64_t) im*args.ne0*args.ne1;
++    FOR_UNROLL (short c = 0; c < NC; ++c) {
++        FOR_UNROLL (short r = 0; r < NR; ++r) {
++            const float sum = simd_sum(acc[r][c]);
++            if (tiisg == 0 && row0 + r < args.ne0) {
++                out[(uint64_t) (col0 + c)*args.ne0 + row0 + r] = sum;
++            }
++        }
++    }
++}
++typedef decltype(kernel_glimmer_uniform_mv_q4_K<2, 1>) glimmer_uniform_mv_t;
++template [[host_name("kernel_mul_mv_q4_K_f32_glimmer_u2x1")]] kernel glimmer_uniform_mv_t kernel_glimmer_uniform_mv_q4_K<2, 1>;
++template [[host_name("kernel_mul_mv_q4_K_f32_glimmer_u2x2")]] kernel glimmer_uniform_mv_t kernel_glimmer_uniform_mv_q4_K<2, 2>;
++template [[host_name("kernel_mul_mv_q4_K_f32_glimmer_u4x1")]] kernel glimmer_uniform_mv_t kernel_glimmer_uniform_mv_q4_K<4, 1>;
++template [[host_name("kernel_mul_mv_q4_K_f32_glimmer_u4x2")]] kernel glimmer_uniform_mv_t kernel_glimmer_uniform_mv_q4_K<4, 2>;
+ 
+ template<int nr0, short RG, typename args_t>
+ void kernel_mul_mv_q5_K_f32_rg_impl(
+diff --git a/ggml/src/ggml-metal/kernels/fa_tensor.metal b/ggml/src/ggml-metal/kernels/fa_tensor.metal
+--- a/ggml/src/ggml-metal/kernels/fa_tensor.metal
++++ b/ggml/src/ggml-metal/kernels/fa_tensor.metal
+@@ -296,4 +296,294 @@
+ template [[host_name("kernel_flash_attn_ext_tensor_bf16_dk512_dv512")]] kernel flash_attn_ext_tensor_t kernel_flash_attn_ext_tensor<bfloat, 512, 512, OP_FLASH_ATTN_EXT_TENSOR_NQPSG_LARGE>;
+ template [[host_name("kernel_flash_attn_ext_tensor_bf16_dk576_dv512")]] kernel flash_attn_ext_tensor_t kernel_flash_attn_ext_tensor<bfloat, 576, 512, OP_FLASH_ATTN_EXT_TENSOR_NQPSG_LARGE>;
+ 
++
++// Glimmer 1.5 verifier attention on Apple M5. A SIMD group holds the 16 query
++// heads sharing one KV head at a single position. Load each 32-row KV tile
++// once per group. Cross-group traffic is independent of history length.
++// Register coordinates follow the FP16 NAX layout in MLX 0.33 (MIT).
++struct glimmer_fa_dims {
++    uint m, n, parts;
++    float scale;
++    ulong qb1, qb2, kb1, kb2, vb1, vb2, mb1;
++};
++
++typedef metal::vec<half, 8> glimmer_fa_h;
++typedef metal::vec<float, 8> glimmer_fa_f;
++
++template <bool transpose>
++inline void glimmer_fa_mma(
++        thread glimmer_fa_f & lo, thread glimmer_fa_f & hi,
++        thread const glimmer_fa_h & left,
++        thread const glimmer_fa_h & right0, thread const glimmer_fa_h & right1) {
++    constexpr auto desc = mpp::tensor_ops::matmul2d_descriptor(
++        16, 32, 16, false, transpose, true, mpp::tensor_ops::matmul2d_descriptor::mode::multiply_accumulate);
++    mpp::tensor_ops::matmul2d<desc, metal::execution_simdgroup> mm;
++    auto a = mm.template get_left_input_cooperative_tensor<half, half, float>();
++    auto b = mm.template get_right_input_cooperative_tensor<half, half, float>();
++    auto ab = mm.template get_destination_cooperative_tensor<
++        metal::remove_addrspace_t<decltype(a)>, metal::remove_addrspace_t<decltype(b)>, float>();
++    FOR_UNROLL (short i = 0; i < 8; ++i) {
++        a[i] = left[i];
++        b[i] = right0[i];
++        b[8+i] = right1[i];
++        ab[i] = lo[i];
++        ab[8+i] = hi[i];
++    }
++    mm.run(a,b,ab);
++    FOR_UNROLL (short i = 0; i < 8; ++i) {
++        lo[i] = ab[i];
++        hi[i] = ab[i+8];
++    }
++}
++
++inline glimmer_fa_h glimmer_fa_load(device const half * base, const uint stride) {
++    glimmer_fa_h data;
++    FOR_UNROLL (short j = 0; j < 4; ++j) {
++        data[j] = base[j];
++        data[j+4] = base[8*stride+j];
++    }
++    return data;
++}
++
++kernel void kernel_glimmer_split(
++        constant glimmer_fa_dims & a [[buffer(0)]],
++        device const float * q       [[buffer(1)]],
++        device const half * k        [[buffer(2)]],
++        device const half * v        [[buffer(3)]],
++        device const half * mask     [[buffer(4)]],
++        device float * tmp           [[buffer(5)]],
++        uint3 tile                   [[threadgroup_position_in_grid]],
++        uint lane                    [[thread_index_in_simdgroup]]) {
++    // Adjacent groups read the same KV stripe for different query positions.
++    const uint linear = tile.x + a.parts*tile.y;
++    const uint part = linear/a.m, position = linear%a.m, head = tile.z;
++    const uint x = ((lane & 1) << 2) | (lane & 8);
++    const uint y = ((lane >> 1) & 3) | ((lane >> 2) & 4);
++    const uint ntiles = a.n >> 5;
++    const uint t0 = ntiles * part / a.parts;
++    const uint t1 = ntiles * (part+1) / a.parts;
++    const uint ks = uint(a.kb1 >> 1);
++    const uint vs = uint(a.vb1 >> 1);
++    q += (position*a.qb1 + (head*16+y)*a.qb2)/4 + x;
++    k += head*a.kb2/2 + y*ks + x;
++    v += head*a.vb2/2 + y*vs + x;
++    mask += position*a.mb1/2 + x;
++    glimmer_fa_h query[8];
++    glimmer_fa_f numer[8];
++    FOR_UNROLL (short d = 0; d < 8; ++d) {
++        FOR_UNROLL (short j = 0; j < 4; ++j) {
++            query[d][j] = half(q[16*d+j]);
++            query[d][j+4] = half(q[2*a.qb2+16*d+j]);
++        }
++        FOR_UNROLL (short j = 0; j < 8; ++j) numer[d][j] = 0.0f;
++    }
++    constexpr float log2e = 1.44269504089f;
++    float2 peak(-1.0e20f), total(0);
++    for (uint t = t0; t < t1; ++t) {
++        const uint base = 32*t;
++        glimmer_fa_f dots[2];
++        FOR_UNROLL (short j = 0; j < 8; ++j) {
++            dots[0][j] = 0.0f;
++            dots[1][j] = 0.0f;
++        }
++        FOR_UNROLL (short d = 0; d < 8; ++d) {
++            device const half * ptr = k + base*ks + d*16;
++            glimmer_fa_mma<true>(dots[0], dots[1], query[d],
++                        glimmer_fa_load(ptr,ks), glimmer_fa_load(ptr+16*ks,ks));
++        }
++        // The one shared additive mask also handles padding, partial windows,
++        // verification forks and fully masked slices. An empty partial has
++        // zero numerator and mass and stays neutral in the final reduction.
++        float2 high = peak;
++        FOR_UNROLL (short c = 0; c < 2; ++c) {
++            FOR_UNROLL (short j = 0; j < 4; ++j) {
++                half bias = mask[base+16*c+j];
++                FOR_UNROLL (short r = 0; r < 2; ++r) {
++                    float s = fma(dots[c][4*r+j], a.scale, float(bias))*log2e;
++                    s = as_type<ushort>(bias) == 0xfc00 ? -1.e30f : s;
++                    dots[c][4*r+j] = s;
++                    high[r] = max(high[r],s);
++                }
++            }
++        }
++        high = max(high, simd_shuffle_xor(high,ushort(1)));
++        high = max(high, simd_shuffle_xor(high,ushort(8)));
++        float2 factor = metal::fast::exp2(peak-high);
++        peak = high;
++        total *= factor;
++        glimmer_fa_h prob[2];
++        float2 delta(0);
++        FOR_UNROLL (short c = 0; c < 2; ++c) {
++            FOR_UNROLL (short j = 0; j < 8; ++j) {
++                float p = metal::fast::exp2(dots[c][j]-peak[j/4]);
++                // Compensate during merge for this constant power-of-two
++                // factor. More small probabilities survive the half cast.
++                prob[c][j] = half(p*1024.0f);
++                delta[j/4] += p;
++            }
++        }
++        total += delta;
++        FOR_UNROLL (short d = 0; d < 8; ++d) {
++            FOR_UNROLL (short j = 0; j < 8; ++j) numer[d][j] *= factor[j/4];
++        }
++        simdgroup_barrier(mem_flags::mem_none);
++        FOR_UNROLL (short d = 0; d < 8; d += 2) {
++            FOR_UNROLL (short c = 0; c < 2; ++c) {
++                device const half * ptr = v + (base+c*16)*vs + d*16;
++                glimmer_fa_mma<false>(numer[d],numer[d+1],prob[c],
++                        glimmer_fa_load(ptr,vs),glimmer_fa_load(ptr+16,vs));
++            }
++        }
++    }
++    total += simd_shuffle_xor(total,ushort(1));
++    total += simd_shuffle_xor(total,ushort(8));
++    const uint offset = a.m*32*a.parts*128;
++    FOR_UNROLL (short r = 0; r < 2; ++r) {
++        const uint row = position*32 + head*16 + y + 8*r;
++        const uint pos = row*a.parts+part;
++        if (x == 0) {
++            tmp[offset+2*pos] = peak[r];
++            tmp[offset+2*pos+1] = total[r];
++        }
++        FOR_UNROLL (short d = 0; d < 8; ++d) {
++            FOR_UNROLL (short j = 0; j < 4; ++j) tmp[pos*128+16*d+x+j] = numer[d][4*r+j];
++        }
++    }
++}
++
++kernel void kernel_glimmer_merge(
++        constant glimmer_fa_dims & a [[buffer(0)]],
++        device const float * tmp     [[buffer(1)]],
++        device float * dst           [[buffer(2)]],
++        uint row                     [[threadgroup_position_in_grid]],
++        uint lane                    [[thread_index_in_simdgroup]]) {
++    const uint start = row*a.parts;
++    const device float * pm = tmp + a.m*32*a.parts*128 + start*2;
++    float peak = -1.e20f;
++    for (uint p = lane; p < a.parts; p += 32) peak = max(peak,pm[2*p]);
++    peak = simd_max(peak);
++    float sum = 0;
++    for (uint p = lane; p < a.parts; p += 32) {
++        sum = fma(pm[2*p+1],metal::fast::exp2(pm[2*p]-peak),sum);
++    }
++    sum = simd_sum(sum);
++    float4 acc(0);
++    const device float4 * t4 = (const device float4 *) tmp + 32*start + lane;
++    for (uint p = 0; p < a.parts; ++p) {
++        acc += t4[p*32] * metal::fast::exp2(pm[p*2]-peak);
++    }
++    device float4 * out = (device float4 *) dst;
++    out[row*32+lane] = sum > 0 ? acc*(0.0009765625f/sum) : float4(0);
++}
++
++
++// One pair of SIMD groups per 32 positions in one query head. Reuse the
++// backend's exact 32 x 64 mask summary. A zero skips a whole block, a two
++// means all keys are visible. Split out the occasional nontrivial mask.
++kernel void kernel_glimmer_fa_prompt(
++        constant ggml_metal_kargs_flash_attn_ext & a [[buffer(0)]],
++        device const float * q    [[buffer(1)]],
++        device const half * k     [[buffer(2)]],
++        device const half * v     [[buffer(3)]],
++        device const half * mask  [[buffer(4)]],
++        device const char * flags [[buffer(5)]],
++        device float * dst        [[buffer(6)]],
++        uint3 tile                [[threadgroup_position_in_grid]],
++        uint sg                   [[simdgroup_index_in_threadgroup]],
++        uint lane                 [[thread_index_in_simdgroup]]) {
++    const uint start = 32*tile.x + 16*sg;
++    const uint head = tile.y;
++    const uint x = ((lane & 1) << 2) | (lane & 8);
++    const uint y = ((lane >> 1) & 3) | ((lane >> 2) & 4);
++    const uint ks = uint(a.nb11 >> 1);
++    const uint vs = uint(a.nb21 >> 1);
++    const uint ntiles = uint(a.ne11 >> 5);
++    q += ((start+y)*a.nb01 + head*a.nb02)/4 + x;
++    k += (head/16)*a.nb12/2 + y*ks + x;
++    v += (head/16)*a.nb22/2 + y*vs + x;
++    mask += (start+y)*a.nb31/2 + x;
++    flags += tile.x*(ntiles/2);
++    glimmer_fa_h query[8];
++    glimmer_fa_f numer[8];
++    FOR_UNROLL (short d = 0; d < 8; ++d) {
++        FOR_UNROLL (short j = 0; j < 4; ++j) {
++            query[d][j] = half(q[16*d+j]*a.scale);
++            query[d][j+4] = half(q[2*a.nb01+16*d+j]*a.scale);
++        }
++        FOR_UNROLL (short j = 0; j < 8; ++j) numer[d][j] = 0.0f;
++    }
++    constexpr float log2e = 1.44269504089f;
++    float2 peak(-1.0e20f), total(0);
++    for (uint t = 0; t < ntiles; ++t) {
++        const char kind = flags[t >> 1];
++        if (kind == 0) continue;
++        const uint base = 32*t;
++        glimmer_fa_f dots[2];
++        FOR_UNROLL (short j = 0; j < 8; ++j) {
++            dots[0][j] = 0.0f;
++            dots[1][j] = 0.0f;
++        }
++        FOR_UNROLL (short d = 0; d < 8; ++d) {
++            device const half * ptr = k + base*ks + d*16;
++            glimmer_fa_mma<true>(dots[0], dots[1], query[d],
++                        glimmer_fa_load(ptr,ks), glimmer_fa_load(ptr+16*ks,ks));
++        }
++        if (kind != 2) {
++            FOR_UNROLL (short c = 0; c < 2; ++c) {
++                FOR_UNROLL (short r = 0; r < 2; ++r) {
++                    FOR_UNROLL (short j = 0; j < 4; ++j) {
++                        const half bias = mask[r*4*a.nb31+base+16*c+j];
++                        dots[c][4*r+j] = as_type<ushort>(bias) == 0xfc00 ?
++                            -1.e30f : dots[c][4*r+j]+float(bias);
++                    }
++                }
++            }
++        }
++        float2 high = peak;
++        FOR_UNROLL (short c = 0; c < 2; ++c) {
++            FOR_UNROLL (short j = 0; j < 8; ++j) high[j/4] = max(high[j/4],dots[c][j]);
++        }
++        // All probability magnitudes fit in half. Rescale only on a change
++        // in the row maximum. Hold per-lane masses until the final tile.
++        if (simd_any(metal::any(high > peak))) {
++            high = max(high, simd_shuffle_xor(high,ushort(1)));
++            high = max(high, simd_shuffle_xor(high,ushort(8)));
++            float2 factor = metal::fast::exp2((peak-high)*log2e);
++            peak = high;
++            total *= factor;
++            FOR_UNROLL (short d = 0; d < 8; ++d) {
++                FOR_UNROLL (short j = 0; j < 8; ++j) numer[d][j] *= factor[j/4];
++            }
++        }
++        glimmer_fa_h prob[2];
++        float2 delta(0);
++        const float2 shift = 10.0f - peak*log2e;
++        FOR_UNROLL (short c = 0; c < 2; ++c) {
++            FOR_UNROLL (short j = 0; j < 8; ++j) {
++                float p = metal::fast::exp2(fma(dots[c][j],log2e,shift[j/4]));
++                prob[c][j] = half(p);
++                delta[j/4] += p;
++            }
++        }
++        total += delta;
++        simdgroup_barrier(mem_flags::mem_none);
++        FOR_UNROLL (short d = 0; d < 8; d += 2) {
++            FOR_UNROLL (short c = 0; c < 2; ++c) {
++                device const half * ptr = v + (base+c*16)*vs + d*16;
++                glimmer_fa_mma<false>(numer[d],numer[d+1],prob[c],
++                        glimmer_fa_load(ptr,vs),glimmer_fa_load(ptr+16,vs));
++            }
++        }
++    }
++    total += simd_shuffle_xor(total,ushort(1));
++    total += simd_shuffle_xor(total,ushort(8));
++    FOR_UNROLL (short r = 0; r < 2; ++r) {
++        const uint pos = (start+y+8*r)*32+head;
++        const float inv = total[r] > 0 ? 1.f/total[r] : 0.f;
++        FOR_UNROLL (short d = 0; d < 8; ++d) {
++            FOR_UNROLL (short j = 0; j < 4; ++j) dst[pos*128+16*d+x+j] = numer[d][4*r+j]*inv;
++        }
++    }
++}
++
+ #endif // GGML_METAL_HAS_TENSOR
+diff --git a/tests/test-backend-ops/gemm.cpp b/tests/test-backend-ops/gemm.cpp
+--- a/tests/test-backend-ops/gemm.cpp
++++ b/tests/test-backend-ops/gemm.cpp
+@@ -1,6 +1,7 @@
+ #include "common.h"
+ 
+ #include <algorithm>
++#include <cstdlib>
+ #include <cstring>
+ #include <random>
+ #include <utility>
+@@ -238,6 +239,77 @@
+         return ggml_op_name(GGML_OP_MUL_MAT);
+     }
+ };
++
++// Opt-in only. Synthetic Q4_K tensors in an immutable weights buffer exercise
++// the same per-tensor eligibility check used for the model. Mode 1 has all
++// 64 uniform minima, mode 2 has scattered outliers, and mode 3 corrupts only
++// the final block to catch shortcuts that sample the head of the tensor.
++static int glimmer_uniform_seed() {
++    static const int mode = std::getenv("GLIMMER_UNIFORM_SEED") ? std::atoi(std::getenv("GLIMMER_UNIFORM_SEED")) : 0;
++    return mode >= 1 && mode <= 3 ? mode : 0;
++}
++
++struct test_glimmer_uniform_q4_k : public test_mul_mat {
++    test_glimmer_uniform_q4_k(int m, int n, int k)
++        : test_mul_mat(GGML_TYPE_Q4_K, GGML_TYPE_F32, m, n, k, {1,1}, {1,1}, {0,1,2,3}, 0, 1, false, 0, 0, 0, true) {}
++
++    std::string vars() override {
++        return test_mul_mat::vars() + ",glimmer_seed=" + std::to_string(glimmer_uniform_seed());
++    }
++
++    void initialize_tensors(ggml_context * ctx) override {
++        const int mode = glimmer_uniform_seed();
++        for (ggml_tensor * t = ggml_get_first_tensor(ctx); t; t = ggml_get_next_tensor(ctx, t)) {
++            if (std::strcmp(t->name, "a") == 0) {
++                GGML_ASSERT(t->type == GGML_TYPE_Q4_K && ggml_is_contiguous(t));
++                GGML_ASSERT(ggml_blck_size(t->type) == 256 && ggml_type_size(t->type) == 144);
++                const size_t nb = ggml_nbytes(t)/144;
++                std::vector<uint32_t> data(nb*36);
++                std::mt19937 rng(20261223);
++                for (size_t ib = 0; ib < nb; ++ib) {
++                    uint32_t * block = data.data() + ib*36;
++                    // Include the observed fb/b1, 55/51 and 01/11 layouts.
++                    const uint32_t mn = ib%4 == 0 ? 59u : ib%4 == 1 ? 21u : ib%4 == 2 ? 1u : uint32_t((ib/4)%64);
++                    const float d = float(3 + rng()%13)/2048.f;
++                    const float dmin = mn ? (d*float(6 + rng()%5))/mn : 0.f;
++                    block[0] = ib%4 == 0 ? 0x0b8a16bau : uint32_t(ggml_fp32_to_fp16(d)) |
++                                                            (uint32_t(ggml_fp32_to_fp16(dmin)) << 16);
++                    block[1] = 0x01010101u;
++                    block[2] = (mn | ((mn & 48u) << 2))*0x01010101u;
++                    block[3] = (1u | ((mn & 15u) << 4))*0x01010101u;
++                    for (int j = 4; j < 36; ++j) {
++                        block[j] = rng();
++                    }
++                    if (mode == 2 && ib%97 == 13) {
++                        block[1] = uint32_t(rng()) | 2u;
++                        block[2] = rng();
++                        block[3] = rng();
++                    } else if (mode == 3 && ib + 1 == nb) {
++                        block[3] ^= 0x80000000u;
++                    }
++                }
++                ggml_backend_tensor_set(t, data.data(), 0, ggml_nbytes(t));
++            } else if (std::strcmp(t->name, "b") == 0) {
++                GGML_ASSERT(t->type == GGML_TYPE_F32 && ggml_is_contiguous(t));
++                std::vector<float> data(ggml_nelements(t));
++                std::mt19937 rng(20261224);
++                for (float & v : data) {
++                    v = (int(rng() & 65535u) - 32768)/32768.f;
++                }
++                ggml_backend_tensor_set(t, data.data(), 0, ggml_nbytes(t));
++            } else {
++                init_tensor_uniform(t);
++            }
++        }
++    }
++};
++
++static test_case * glimmer_q4_case(int m, int n, int k) {
++    if (glimmer_uniform_seed()) {
++        return new test_glimmer_uniform_q4_k(m, n, k);
++    }
++    return new test_mul_mat(GGML_TYPE_Q4_K, GGML_TYPE_F32, m, n, k, {1,1}, {1,1});
++}
+ 
+ // MUL_MAT with the result type set by ggml_set_compute_type, then changed by ggml_set_type if set_type is given
+ struct test_mul_mat_compute_type : public test_mul_mat {
+@@ -950,6 +1022,19 @@
+ #endif
+ 
+ void add_eval_cases_gemm(std::vector<std::unique_ptr<test_case>> & test_cases) {
++    // Glimmer's real matrix shapes, including ragged speculative rounds.
++    for (int n : {1, 2, 3, 6, 7, 8, 9, 12, 16, 64, 128, 256, 512}) {
++        if (n < 3 && !glimmer_uniform_seed()) {
++            continue;
++        }
++        test_cases.emplace_back(glimmer_q4_case(6656, n, 19968));
++        test_cases.emplace_back(glimmer_q4_case(19968, n, 6656));
++        test_cases.emplace_back(glimmer_q4_case(4096, n, 6656));
++        test_cases.emplace_back(glimmer_q4_case(256, n, 6656));
++        if (glimmer_uniform_seed() && n <= 16) {
++            test_cases.emplace_back(glimmer_q4_case(6656, n, 4096));
++        }
++    }
+     // tiny inner dimension, e.g. NemoChonk hyper-connection read [3,1], mix [3,3], write [1,3]
+     for (ggml_type type_a : {GGML_TYPE_F32, GGML_TYPE_F16, GGML_TYPE_BF16}) {
+         for (int64_t k : {1, 2, 3, 5, 8}) {
+@@ -2040,6 +2125,14 @@
+ #endif
+ 
+ void add_perf_cases_gemm(std::vector<std::unique_ptr<test_case>> & test_cases) {
++    for (int n : {1, 2, 8, 16, 128, 512, 1024}) {
++        if ((n < 3 || n == 16) && !glimmer_uniform_seed()) {
++            continue;
++        }
++        test_cases.emplace_back(glimmer_q4_case(6656, n, 19968));
++        test_cases.emplace_back(glimmer_q4_case(19968, n, 6656));
++        test_cases.emplace_back(glimmer_q4_case(4096, n, 6656));
++    }
+     // NemoChonk hyper-connection shapes: n = n_embd (3072) x n_tokens (1 = decode, 512 = one prefill ubatch)
+     for (int64_t n : {3072, 3072*512}) {
+         test_cases.emplace_back(new test_mul_mat(GGML_TYPE_F32,  GGML_TYPE_F32, 1, n, 3, {1, 1}, {1, 1})); // read
+diff --git a/tests/test-backend-ops/attention.cpp b/tests/test-backend-ops/attention.cpp
+--- a/tests/test-backend-ops/attention.cpp
++++ b/tests/test-backend-ops/attention.cpp
+@@ -1264,6 +1264,12 @@
+ #endif
+ 
+ void add_eval_cases_attention(std::vector<std::unique_ptr<test_case>> & test_cases) {
++    // Glimmer's two FP16 KV heads, each shared by 16 query heads.
++    for (int kv : {2048, 2304, 3072, 32768, 131072}) {
++        for (int nb : {5, 7, 8}) {
++            test_cases.emplace_back(new test_flash_attn_ext(128, 128, 2, {16, 1}, kv, nb));
++        }
++    }
+     std::default_random_engine rng(0);
+ 
+     for (ggml_type type : {GGML_TYPE_F16, GGML_TYPE_F32}) {
+diff --git a/ggml/src/ggml-metal/ggml-metal-tuning.cpp b/ggml/src/ggml-metal/ggml-metal-tuning.cpp
+--- a/ggml/src/ggml-metal/ggml-metal-tuning.cpp
++++ b/ggml/src/ggml-metal/ggml-metal-tuning.cpp
+@@ -1,6 +1,7 @@
+ #include "ggml-metal-tuning.h"
+ 
+ #include <cstddef>
++#include <cstdlib>
+ #include <cstring>
+ #include <iterator>
+ 
+@@ -1151,6 +1152,20 @@
+ 
+     const int ne01_b = fa_vec_ne01_bucket(ne01);
+ 
++    // The M5 Pro's two KV heads with 16 query heads apiece are a
++    // different occupancy regime from the family-wide defaults.
++    static const int m5_short = std::getenv("GLIMMER_FA_SHORT") ? std::atoi(std::getenv("GLIMMER_FA_SHORT")) : 0;
++    static const bool m5_long = std::getenv("GLIMMER_FA_LONG") != nullptr;
++    if (m5_long && gpu_family == 10 && dtype == GGML_TYPE_F16 && dk == 128 && dv == 128 &&
++            ne11_b == 3 && ne01 >= 5 && ne01 <= 8) {
++        return { 2, 2 };
++    }
++    if (gpu_family == 10 && dtype == GGML_TYPE_F16 && dk == 128 && dv == 128 &&
++            ne11_b == 1 && ne01 >= 5 && ne01 <= 8) {
++        if (m5_short == 2) { return { 2, 2 }; }
++        if (m5_short == 4) { return { 2, 4 }; }
++    }
++
+     fa_vec_key_t k{};
+     k.family = (int8_t) gpu_family;
+     k.dtype  = (int8_t) dtype;
+diff --git a/common/speculative.cpp b/common/speculative.cpp
+--- a/common/speculative.cpp
++++ b/common/speculative.cpp
+@@ -15,6 +15,7 @@
+ #include <cassert>
+ #include <cmath>
+ #include <cstring>
++#include <cstdlib>
+ #include <fstream>
+ #include <iomanip>
+ #include <map>
+@@ -1085,10 +1086,15 @@
+         const int32_t n_swa_dft = llama_model_n_swa(model_dft);
+ 
+         {
+-            const bool is_swa_bounded = n_swa_dft > 1 && llama_model_meta_val_str(model_dft, "dflash.hyper_connection.count", nullptr, 0) >= 0;
++            const bool glimmer_window = std::getenv("GLIMMER_LIMIT_DRAFT_HISTORY") != nullptr &&
++                    type == COMMON_SPECULATIVE_TYPE_DRAFT_DFLASH2 && n_swa_dft == 2048 &&
++                    llama_model_n_layer(model_dft) == 5 &&
++                    llama_model_n_layer(model_dft) == llama_model_n_layer_swa(model_dft);
++            const bool is_swa_bounded = n_swa_dft > 1 && (glimmer_window || llama_model_meta_val_str(model_dft, "dflash.hyper_connection.count", nullptr, 0) >= 0);
+             if (is_swa_bounded) {
+                 GGML_ASSERT(llama_model_n_layer(model_dft) == llama_model_n_layer_swa(model_dft));
+                 swa_bound = n_swa_dft - 1 + (int32_t) llama_n_rs_seq(ctx_tgt);
++                if (glimmer_window) { LOG_INF("Glimmer DFlash2 injection bound = %d\n", swa_bound); }
+             }
+         }
+ 
+@@ -1777,6 +1783,49 @@
+             // greedy keeps temperature 1, sampling uses the target's
+             const float temp = sample ? dp.temp : 1.0f;
+ 
++            // Optional greedy-request proposal. Choose a chain by expected
++            // accepted length instead of optimizing just the next draft token.
++            // For a predecessor p, V(i,p) = max_j P(j|i,p)*(1+V(i+1,j)).
++            // This leaves the target, its sampler and all acceptance rules alone.
++            static const float lookahead = std::getenv("GLIMMER_LOOKAHEAD_TEMP")
++                ? std::atof(std::getenv("GLIMMER_LOOKAHEAD_TEMP")) : 0.f;
++            if (!sample && dp.temp == 0.f && params.p_min == 0.f && lookahead > 0.f &&
++                    selector_top_k == 16 && n_block_tokens <= 16 && n_block_tokens > 1) {
++                int next[16][16];
++                float value[16] = {};
++                for (int i = n_block_tokens - 1; i >= 1; --i) {
++                    const float * scores = lattice + (size_t) (beg + i)*n_embd_dec + 16;
++                    float current[16];
++                    for (int p = 0; p < 16; ++p) {
++                        const float * s = scores + p*16;
++                        const float top = *std::max_element(s, s + 16);
++                        float best = -1.f, sum = 0.f;
++                        int choice = 0;
++                        for (int j = 0; j < 16; ++j) {
++                            const float prob = std::exp((s[j] - top)/lookahead);
++                            sum += prob;
++                            const float expected = prob * (1.f + value[j]);
++                            if (expected > best) {
++                                choice = j;
++                                best = expected;
++                            }
++                        }
++                        next[i][p] = choice;
++                        current[p] = best/sum;
++                    }
++                    std::copy(current, current + 16, value);
++                }
++                int p = 0;
++                for (int i = 1; i < n_block_tokens; ++i) {
++                    p = next[i][p];
++                    result.push_back((llama_token) lattice[(size_t) (beg + i)*n_embd_dec + p]);
++                }
++                if (result.size() < (size_t) params.n_min) {
++                    result.clear();
++                }
++                continue;
++            }
++
+             if (sample && dflash2_seed[seq_id] != dp.seed) {
+                 dflash2_seed[seq_id] = dp.seed;
+                 // the default seed means random; mixed so it differs from the target's, as in spec_retune
+@@ -2517,21 +2566,51 @@
+ 
+     // shared across all sequences
+     common_ngram_simple_config config;
++    const bool from_prompt = std::getenv("GLIMMER_COPY_PROMPT") != nullptr;
++    std::vector<size_t> boundaries;
+ 
+     common_speculative_impl_ngram_simple(
+             const common_params_speculative & params, uint32_t n_seq,
+             common_ngram_simple_config config)
+         : common_speculative_impl(COMMON_SPECULATIVE_TYPE_NGRAM_SIMPLE, n_seq, params.ngram_simple.size_m)
+         , params(params.ngram_simple)
+-        , config(config)
++        , config(config), boundaries(n_seq)
+     {
+         SPC_TRC("%s", "adding speculative implementation 'ngram-simple'\n");
+         SPC_TRC("- size_n=%d, size_m=%d, min_hits=%d\n",
+                 this->params.size_n, this->params.size_m, this->params.min_hits);
+     }
+ 
+-    void begin(llama_seq_id /*seq_id*/, const llama_tokens & /*prompt*/) override {
+-        // noop
++    void begin(llama_seq_id seq_id, const llama_tokens & prompt) override {
++        boundaries[seq_id] = prompt.size();
++    }
++
++    // Use only the current prompt as a source for file edits. Repeated
++    // boilerplate in the new answer can otherwise trigger expensive guesses.
++    // Prefer the longest matching suffix among recent equal n-grams.
++    llama_tokens continuation(size_t end, const llama_tokens & tokens, llama_token anchor) const {
++        const size_t n = config.size_ngram;
++        if (!end || n < 2 || end <= n || tokens.size() < end ||
++                tokens.size()-end+1 < n || config.size_mgram < 12) return {};
++        const size_t history = std::min<size_t>(64, tokens.size()-end+1);
++        size_t longest = 0, start = 0;
++        int visited = 0;
++        for (size_t i=end-1; i>=n; --i) {
++            if (tokens[i-1] != anchor) continue;
++            size_t same = 1;
++            while (same < history && same < i && tokens[i-1-same] == tokens[tokens.size()-same]) ++same;
++            if (same < n) continue;
++            if (same > longest) {
++                longest = same;
++                start = i;
++            }
++            if (same == history || ++visited == 8) break;
++        }
++        if (!start || end-start < 12) return {};
++        // Start with one 32-row tile. Widen only on strong evidence that
++        // the source is being copied. All proposals pass target verification.
++        const size_t count = std::min<size_t>(config.size_mgram, longest >= 32 ? 127 : 31);
++        return llama_tokens(tokens.begin()+start, tokens.begin()+std::min(end, start+count));
+     }
+ 
+     bool process(const common_batch & /*batch*/) override {
+@@ -2548,7 +2627,8 @@
+                 continue;
+             }
+ 
+-            *dp.result = common_ngram_simple_draft(config, *dp.prompt, dp.id_last);
++            *dp.result = from_prompt ? continuation(boundaries[seq_id], *dp.prompt, dp.id_last) :
++                                       common_ngram_simple_draft(config, *dp.prompt, dp.id_last);
+         }
+     }
+ 
+@@ -3595,6 +3675,13 @@
+     return spec->dparams[seq_id];
+ }
+ 
++common_speculative_type common_speculative_last_type(const common_speculative * spec, llama_seq_id seq_id) {
++    if (!spec || seq_id < 0 || size_t(seq_id) >= spec->impl_last.size() || !spec->impl_last[seq_id]) {
++        return COMMON_SPECULATIVE_TYPE_NONE;
++    }
++    return spec->impl_last[seq_id]->type;
++}
++
+ void common_speculative_begin(common_speculative * spec, llama_seq_id seq_id, const llama_tokens & prompt) {
+     if (spec == nullptr) {
+         return;
+diff --git a/common/speculative.h b/common/speculative.h
+--- a/common/speculative.h
++++ b/common/speculative.h
+@@ -83,6 +83,9 @@
+ 
+ common_speculative_draft_params & common_speculative_get_draft_params(common_speculative * spec, llama_seq_id seq_id);
+ 
++// Which proposal produced the last nonempty draft for this sequence?
++common_speculative_type common_speculative_last_type(const common_speculative * spec, llama_seq_id seq_id);
++
+ // optionally call once at the beginning of a new generation
+ void common_speculative_begin(common_speculative * spec, llama_seq_id seq_id, const llama_tokens & prompt);
+ 
+diff --git a/tools/tuning/fa-vec.cpp b/tools/tuning/fa-vec.cpp
+--- a/tools/tuning/fa-vec.cpp
++++ b/tools/tuning/fa-vec.cpp
+@@ -16,8 +16,8 @@
+ 
+ // GQA spec-decode shape: enough query heads to keep the GPU busy so the Q>1 K/V-reuse
+ // benefit is visible. nh KV heads, nr2 query heads each, nr3 batches.
+-static const int FA_NH  = 4;
+-static const int FA_NR2 = 8;
++static const int FA_NH  = 2;
++static const int FA_NR2 = 16;
+ static const int FA_NR3 = 1;
+ 
+ struct fa_shape {
+@@ -270,7 +270,7 @@
+     // nsg is a pipeline specialization constant (1 up to ne11=2048, 2 up to 4096, 4 above), so ne11
+     // bucket 1 takes two samples to cover both of its regimes. Bucket 0 is not sampled at all: the
+     // runtime leaves short KV at baseline, so no measurement there can reach the table.
+-    const int ne11_rep[] = { 2048, 3072, 8192, 32768 };
++    const int ne11_rep[] = { 2048, 3072, 8192, 32768, 131072 };
+     const int ne01_rep[] = { 1, 2, 3, 4, 5, 6, 7, 8, 16 };  // point buckets (1-4) + tail mod-4 cycle + anchor
+ 
+     struct dtype_t {
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -17,6 +17,7 @@
+ #include "common.h"
+ #include "fit.h"
+ #include "llama.h"
++#include "llama-glimmer.h"
+ #include "../../src/llama-ext.h" // staging API: llama_get_embeddings_pool_span
+ #include "log.h"
+ #include "sampling.h"
+@@ -26,6 +27,8 @@
+ #include "base64.hpp"
+ 
+ #include <algorithm>
++#include <cmath>
++#include <cstdlib>
+ #include <cstddef>
+ #include <cinttypes>
+ #include <deque>
+@@ -1174,6 +1177,9 @@
+ 
+     llama_context * ctx_tgt = nullptr;
+ 
++    // A single public slot and optional temporary sequence IDs in its unified target KV cache.
++    float glimmer_branch_temp = 0.0f;
++    int glimmer_tree_rows = 0;
+     server_batch batch;
+ 
+     llama_model   * model_dft = nullptr;
+@@ -1428,7 +1434,42 @@
+             params_base.load_progress_callback_user_data = &load_progress_text;
+         }
+ 
++        // Only the target needs temporary sequence IDs. Keep the server and
++        // neural draft single-slot with the full unified context.
++        const char * branch_env = std::getenv("GLIMMER_BRANCH_TEMP");
++        glimmer_branch_temp = branch_env ? std::atof(branch_env) : 0.0f;
++        const auto & types = params_base.speculative.types;
++        if (!(glimmer_branch_temp > 0.0f && glimmer_branch_temp <= 10.0f &&
++                has_draft && params_base.n_parallel == 1 && params_base.kv_unified &&
++                !params_base.sampling.backend_sampling && !params_base.speculative.has_synth() &&
++                params_base.speculative.draft.n_max == 7 && params_base.speculative.draft.n_min <= 1 &&
++                params_base.speculative.draft.p_min == 0.0f &&
++                output_limits.total >= 8 &&
++                std::all_of(types.begin(), types.end(), [](common_speculative_type t) {
++                    return t == COMMON_SPECULATIVE_TYPE_NONE || t == COMMON_SPECULATIVE_TYPE_DRAFT_DFLASH ||
++                           t == COMMON_SPECULATIVE_TYPE_DRAFT_DFLASH2 || t == COMMON_SPECULATIVE_TYPE_NGRAM_SIMPLE;
++                }))) {
++            glimmer_branch_temp = 0.0f;
++        }
++        glimmer_tree_rows = 0;
++        if (glimmer_branch_temp > 0.0f) {
++            const char * tree_env = std::getenv("GLIMMER_TREE_ROWS");
++            if (tree_env && (std::string(tree_env) == "8" || std::string(tree_env) == "16")) {
++                const int requested = std::atoi(tree_env);
++                if (params_base.n_batch >= requested && params_base.n_ubatch >= requested) {
++                    glimmer_tree_rows = requested;
++                }
++            }
++            params_base.n_parallel = glimmer_tree_rows ? glimmer_tree::max_leaves : 2;
++            // Every physical node needs its own target logit row, even though
++            // every leaf sees at most the ordinary eight rows including the anchor.
++            params_base.n_outputs_max = std::max(params_base.n_outputs_max, glimmer_tree_rows);
++        }
+         llama_init = common_init_from_params(params_base);
++        if (glimmer_branch_temp > 0.0f) {
++            params_base.n_parallel = 1;
++            params_base.n_outputs_max = output_limits.total;
++        }
+ 
+         model_tgt = llama_init->model();
+         ctx_tgt   = llama_init->context();
+@@ -1635,6 +1676,30 @@
+ 
+         if (ctx_dft) {
+             ctx_dft_seq_rm_type = common_context_can_seq_rm(ctx_dft);
++        }
++
++        if (glimmer_branch_temp > 0.0f &&
++                (!spec || !ctx_dft || !model_dft ||
++                 llama_n_seq_max(ctx_tgt) != (glimmer_tree_rows ? glimmer_tree::max_leaves : 2u) ||
++                 llama_n_ubatch(ctx_tgt) < (uint32_t) glimmer_tree_rows ||
++                 llama_n_batch(ctx_tgt) < (uint32_t) glimmer_tree_rows ||
++                 llama_n_seq_max(ctx_dft) != 1 || llama_n_ubatch(ctx_tgt) < 8 || llama_n_ubatch(ctx_dft) < 8 ||
++                 llama_n_ctx_seq(ctx_tgt) != llama_n_ctx(ctx_tgt) ||
++                 ctx_tgt_seq_rm_type != COMMON_CONTEXT_SEQ_RM_TYPE_PART ||
++                 ctx_dft_seq_rm_type != COMMON_CONTEXT_SEQ_RM_TYPE_PART ||
++                 llama_model_n_layer(model_tgt) != 52 || llama_model_n_embd(model_tgt) != 6656 ||
++                 llama_model_dflash_variant(model_dft) != LLAMA_DFLASH_VARIANT_DFLASH2 ||
++                 llama_model_dflash_selector_top_k(model_dft) != 16 ||
++                 llama_model_n_embd_nextn(model_dft) != 6656 || !llama_supports_embd_row(ctx_dft))) {
++            SRV_INF("%s", "Glimmer branch support unavailable, retaining temporary target sequence allocation for this session\n");
++            glimmer_tree_rows = 0;
++            glimmer_branch_temp = 0.0f;
++        }
++        if (glimmer_tree_rows) {
++            SRV_INF("Glimmer tree verifier up to %d rows / %d leaves\n", glimmer_tree_rows, (int) glimmer_tree::max_leaves);
++        }
++        if (branch_env) {
++            SRV_INF("Glimmer branch temperature = %.3f (zero disables branches)\n", glimmer_branch_temp);
+         }
+ 
+         if (spec) {
+@@ -3955,7 +4020,9 @@
+ 
+             try {
+                 scoped_timer t(t_post_decode, n_post_decode);
+-                post_decode(n_tokens, off);
++                // A tree may append verifier-only rows to the rendered view.
++                // The outer loop advances by logical server tokens, not those rows.
++                post_decode(batch.view.size(), off);
+             } catch (const std::exception & e) {
+                 SRV_ERR("post_decode() failed: %s\n", e.what());
+                 abort_all_slots("post_decode() failed: " + std::string(e.what()));
+@@ -4840,7 +4907,13 @@
+                         //  - 4
+                         // ref: https://github.com/ggml-org/llama.cpp/pull/20288
+                         if (do_checkpoint) {
+-                            static const int checkpoint_offsets[] = {4 + n_ubatch, 4};
++                            // Split at a full Metal tile while keeping at least the same
++                            // rollback margin. Tiny prompts fit within one such tile.
++                            static const bool align_tiles = getenv("GLIMMER_ALIGN_CHECKPOINTS") != nullptr;
++                            const int tail = align_tiles
++                                ? 4 + std::max(0, int(slot.task->n_tokens()) - 4) % 128
++                                : 4;
++                            const int checkpoint_offsets[] = {tail + n_ubatch, tail};
+ 
+                             bool should_break = false;
+                             for (int offset : checkpoint_offsets) {
+@@ -5057,6 +5130,507 @@
+         return true;
+     }
+ 
++    // Optional DFlash2 tree. All nodes are verified in one target decode.
++    // The neural drafter still produces exactly seven steps. Four leaf IDs
++    // are enough for several distinct forks without four public server slots.
++    struct glimmer_prefix_guard {
++        llama_memory_t mem = nullptr;
++        static bool enabled() {
++            static const bool on = std::getenv("GLIMMER_BRANCH_PREFIX") != nullptr;
++            return on;
++        }
++        void attach(llama_memory_t target, llama_pos end, int leaves) {
++            if (enabled() && llama_glimmer_prefix(target, end, leaves)) {
++                mem = target;
++                if (std::getenv("GLIMMER_BRANCH_TRACE")) {
++                    SRV_INF("%s verifier prefix=%d leaves=%d\n",
++                            std::getenv("GLIMMER_BRANCH_AUDIT") ? "tagged" : "shared", end, leaves);
++                }
++                return;
++            }
++            for (int s = 1; s < leaves; ++s) {
++                llama_memory_seq_cp(target, 0, s, -1, -1);
++            }
++        }
++        void release() {
++            if (mem) {
++                GGML_ASSERT(llama_glimmer_prefix(mem, 0, 0));
++                mem = nullptr;
++            }
++        }
++        ~glimmer_prefix_guard() { release(); }
++    };
++
++    struct glimmer_tree {
++        enum : int { steps = 7, k = 16, stride = 6656, max_leaves = 4, max_rows = 16 };
++        struct node {
++            llama_token id;
++            int parent;
++            int depth;
++            int first; // half-open interval of leaf sequence IDs below this node
++            int end;
++        };
++        node nodes[max_rows];
++        int count = 0;
++        int leaves = 0;
++        llama_memory_t scratch = nullptr;
++        float gain = 0.0f;
++        glimmer_prefix_guard prefix;
++
++        void clear_tags() {
++            prefix.release();
++            if (scratch) {
++                for (int s = 1; s < leaves; ++s) {
++                    GGML_ASSERT(llama_memory_seq_rm(scratch, s, -1, -1));
++                }
++                scratch = nullptr;
++            }
++        }
++
++        ~glimmer_tree() { clear_tags(); }
++
++        // DP state = (next step, predecessor column, physical nodes, leaves).
++        // A child j contributes P(j | predecessor) * (1 + its subtree value).
++        // The value therefore estimates accepted tokens, with no independence
++        // assumption between successive draft choices. It only ranks proposals.
++        struct plan {
++            float value = -1.0f;
++            // Up to four records: 4-bit column, 4-bit node count, 4-bit leaves.
++            uint64_t picks = 0;
++        };
++        struct state {
++            plan best[max_leaves + 1][max_rows];
++        };
++
++        void expand(const state * table, const float * lattice, int parent, int p, int n, int l) {
++            const int d = nodes[parent].depth;
++            const float * ids = lattice + (d + 1)*stride;
++            const float * scores = ids + k + p*k;
++            uint64_t picks = table[d*k + p].best[l][n].picks;
++            // Favor assigning sequence 0 to the most probable local route.
++            int choices[max_leaves], m = 0;
++            while (picks) {
++                const int code = int(picks & 4095);
++                picks >>= 12;
++                int at = m++;
++                while (at && scores[choices[at-1] & 15] < scores[code & 15]) {
++                    choices[at] = choices[at-1];
++                    --at;
++                }
++                choices[at] = code;
++            }
++            for (int i = 0; i < m; ++i) {
++                const int code = choices[i];
++                const int j = code & 15;
++                const int size = (code >> 4) & 15;
++                const int child = count++;
++                nodes[child] = { (llama_token) ids[j], parent, d+1, leaves, 0 };
++                if (size == 1) {
++                    ++leaves;
++                } else {
++                    expand(table, lattice, child, j, size-1, code >> 8);
++                }
++                nodes[child].end = leaves;
++            }
++        }
++
++        bool build(const float * lattice, const llama_tokens & draft, const llama_vocab * vocab,
++                   float temp, int rows, llama_token anchor) {
++            const int budget = rows-1;
++            const int n_vocab = llama_vocab_n_tokens(vocab);
++            int chain[steps] = {};
++            bool allowed[steps][k];
++            // Never infer column identities from earlier calls or from n-gram
++            // proposals. Fall back to the ordinary draft on an unfamiliar row.
++            for (int d = 0; d < steps; ++d) {
++                const float * ids = lattice + (d+1)*stride;
++                chain[d] = -1;
++                for (int j = 0; j < k; ++j) {
++                    const float id = ids[j];
++                    if (!(id >= 0 && id < n_vocab) || id != std::floor(id) ||
++                            std::find(ids, ids+j, id) != ids+j) {
++                        return false;
++                    }
++                    allowed[d][j] = !llama_vocab_is_eog(vocab, (llama_token) id);
++                    if (draft[d] == (llama_token) id) {
++                        chain[d] = j;
++                    }
++                }
++                if (chain[d] < 0 || !allowed[d][chain[d]]) {
++                    return false;
++                }
++            }
++
++            std::vector<state> table(steps*k);
++            float baseline = 0;
++            for (int d = steps-1; d >= 0; --d) {
++                const float * ids = lattice + (d+1)*stride;
++                for (int p = 0; p < (d ? k : 1); ++p) {
++                    const float * scores = ids + k + p*k;
++                    const float top = *std::max_element(scores, scores+k);
++                    float prob[k], sum = 0;
++                    for (int j = 0; j < k; ++j) {
++                        prob[j] = std::exp((scores[j] - top)/temp);
++                        sum += prob[j];
++                    }
++                    if (!(sum > 0) || !std::isfinite(sum)) {
++                        return false;
++                    }
++                    if (p == (d ? chain[d-1] : 0)) {
++                        baseline = (prob[chain[d]]/sum)*(1.0f + baseline);
++                    }
++                    auto & best = table[d*k+p].best;
++                    best[0][0].value = 0;
++                    // A descending leaf count prevents adding the same token
++                    // twice. Any nonempty child consumes at least one leaf.
++                    for (int j = 0; j < k; ++j) {
++                        if (!allowed[d][j] || !(prob[j] > 0)) {
++                            continue;
++                        }
++                        const float w = prob[j]/sum;
++                        for (int l = max_leaves-1; l >= 0; --l) {
++                            for (int n = l; n < budget; ++n) {
++                                const auto & prev = best[l][n];
++                                if (prev.value < 0) {
++                                    continue;
++                                }
++                                auto extend = [&](int size, int extra, float tail) {
++                                    auto & dest = best[l+extra][n+size];
++                                    const float val = prev.value + w*(1.f + tail);
++                                    if (val > dest.value) {
++                                        dest.value = val;
++                                        dest.picks = (prev.picks << 12) | uint64_t(j | (size << 4) | (extra << 8));
++                                    }
++                                };
++                                extend(1, 1, 0.f);
++                                if (d == steps-1) {
++                                    continue;
++                                }
++                                const auto & sub = table[(d+1)*k+j].best;
++                                for (int e = 1; e <= max_leaves-l; ++e) {
++                                    const int cap = std::min(budget-n-1, e*(steps-d-1));
++                                    for (int a = e; a <= cap; ++a) {
++                                        if (sub[e][a].value >= 0) {
++                                            extend(a+1, e, sub[e][a].value);
++                                        }
++                                    }
++                                }
++                            }
++                        }
++                    }
++                }
++            }
++
++            static const float min_gain = std::getenv("GLIMMER_BRANCH_MIN")
++                ? std::atof(std::getenv("GLIMMER_BRANCH_MIN")) : 0.035f;
++            static const float overhead = std::getenv("GLIMMER_TREE_OVERHEAD")
++                ? std::atof(std::getenv("GLIMMER_TREE_OVERHEAD")) : 0.12f;
++            // Compare expected tokens per verifier call, including the bonus.
++            // 16 is an upper bound, not a requirement to double every call.
++            int chosen = 0, paths = 0;
++            float best_value = baseline + std::max(0.f, min_gain);
++            for (int n = steps; n <= budget; n += 8) {
++                const float cost = n == steps ? 1.f : 1.f + std::max(0.f, overhead);
++                for (int l = 2; l <= max_leaves; ++l) {
++                    const float val = (1.f + table[0].best[l][n].value)/cost - 1.f;
++                    if (val > best_value) {
++                        best_value = val;
++                        chosen = n;
++                        paths = l;
++                    }
++                }
++            }
++            if (!chosen) {
++                return false;
++            }
++            gain = table[0].best[paths][chosen].value - baseline;
++            nodes[0] = { anchor, -1, 0, 0, paths };
++            count = 1;
++            expand(table.data(), lattice, 0, 0, chosen, paths);
++            GGML_ASSERT(count == chosen+1 && leaves == paths);
++            return true;
++        }
++
++        void prepare(server_slot & slot, common_batch & rows, const llama_vocab * vocab,
++                     const float * lattice, float temp, int limit) {
++            // Only a single ordinary causal, text-only decode is eligible.
++            // The original slot, its prompt and its draft stay intact until
++            // the target has succeeded. A failed allocation can retry them.
++            const llama_pos pos = rows.tokens.front().pos[0];
++            auto * mem = llama_get_memory(slot.ctx_tgt);
++            if (rows.n_pos != 1 || !llama_get_causal_attn(slot.ctx_tgt) ||
++                    pos < 0 || pos + limit > slot.n_ctx || llama_memory_seq_pos_max(mem, 0) != pos-1) {
++                return;
++            }
++            for (int s = 1; s < max_leaves; ++s) {
++                if (llama_memory_seq_pos_max(mem, s) != -1) {
++                    return;
++                }
++            }
++            for (int i = 0; i < 8; ++i) {
++                const auto & row = rows.tokens[i];
++                if (row.pos[0] != pos+i || !row.output || !row.seq_ids_extra.empty() ||
++                        row.span || row.attn_scope || row.embd.data || row.state.data ||
++                        row.embd_row >= 0 || row.state_row >= 0) {
++                    return;
++                }
++            }
++            if (!build(lattice, slot.spec_draft, vocab, temp, limit, rows.tokens.front().id)) {
++                return;
++            }
++            rows.clear();
++            for (int i = 0; i < count; ++i) {
++                const auto & node = nodes[i];
++                rows.add(node.id, pos + node.depth, node.first, true);
++                for (int s = node.first + 1; s < node.end; ++s) {
++                    rows.add_seq(i, s);
++                }
++            }
++            scratch = mem;
++            prefix.attach(scratch, pos, leaves);
++        }
++
++        void select(server_slot & slot, const common_batch & rows) {
++            // Raw logits only choose a path. The ordinary target sampler still
++            // verifies every token with its own grammar, bias and penalties.
++            int path[steps+1] = {};
++            int last = 0;
++            while (last < steps) {
++                const int parent = path[last];
++                int next = -1;
++                const float * logits = nullptr;
++                for (int i = parent+1; i < count; ++i) {
++                    if (nodes[i].parent != parent) {
++                        continue;
++                    }
++                    if (next < 0) {
++                        next = i;
++                        continue;
++                    }
++                    if (!logits) {
++                        logits = llama_get_logits_ith(slot.ctx_tgt, parent);
++                    }
++                    if (logits && logits[nodes[i].id] > logits[nodes[next].id]) {
++                        next = i;
++                    }
++                }
++                if (next < 0) {
++                    break;
++                }
++                path[++last] = next;
++            }
++            const int winner = nodes[path[last]].first;
++            const llama_pos start = rows.tokens[0].pos[0];
++            GGML_ASSERT(last > 0 && nodes[path[last]].end == winner+1);
++            if (winner != 0) {
++                // The selected sequence still holds a reference to the anchor
++                // and every shared node, even as we detach the old path.
++                GGML_ASSERT(llama_memory_seq_rm(scratch, 0, start, -1));
++                llama_memory_seq_cp(scratch, winner, 0, start, -1);
++            }
++            clear_tags();
++            GGML_ASSERT(llama_memory_seq_pos_max(llama_get_memory(slot.ctx_tgt), 0) == start+last);
++            slot.prompt.tokens.keep_first(slot.prompt.tokens.size() - slot.spec_draft.size());
++            slot.spec_draft.clear();
++            slot.spec_i_batch.assign(path, path+last+1);
++            for (int i = 1; i <= last; ++i) {
++                slot.spec_draft.push_back(nodes[path[i]].id);
++            }
++            slot.prompt.tokens.insert(slot.spec_draft);
++            // Seven proposals were already counted during normal drafting.
++            slot.stats.n_draft_tokens += count - 8;
++            if (std::getenv("GLIMMER_BRANCH_TRACE")) {
++                SLT_INF(slot, "tree rows=%d leaves=%d winner=%d depth=%d expected_gain=%.3f\n",
++                        count, leaves, winner, last, gain);
++            }
++        }
++    };
++
++    // Reassign the least valuable end of a 7-token chain to a second
++    // continuation. The drafter already computed scores for every predecessor.
++    // Probability estimates affect the proposal only, never target acceptance.
++    struct glimmer_branch {
++        glimmer_tree tree;
++        glimmer_prefix_guard prefix;
++        int shared = 0; // guesses before the fork, excluding the anchor
++        int main_n = 7;
++        llama_token alt[3] = {};
++        llama_memory_t scratch = nullptr;
++
++        ~glimmer_branch() {
++            prefix.release();
++            if (scratch) {
++                // Covers failed decodes, exceptions and retries as well.
++                llama_memory_seq_rm(scratch, 1, -1, -1);
++            }
++        }
++
++        void plan(const float * lattice, const llama_tokens & draft, const llama_vocab * vocab, float temp) {
++            constexpr int n = 7, k = 16, stride = 6656;
++            const int n_vocab = llama_vocab_n_tokens(vocab);
++            int choices[n] = {};
++            float reach[n+1] = { 1.0f };
++            auto row = [&](int i) { return lattice + (i+1)*stride; };
++            auto scores = [&](int i, int p) { return row(i) + k + p*k; };
++            auto probability = [temp](const float * s, int j) {
++                const float top = *std::max_element(s, s + k);
++                float sum = 0.0f;
++                for (int l = 0; l < k; ++l) {
++                    sum += std::exp((s[l] - top)/temp);
++                }
++                return std::exp((s[j] - top)/temp)/sum;
++            };
++            for (int i = 0; i < n; ++i) {
++                const float * ids = row(i);
++                const auto j = std::find(ids, ids + k, (float) draft[i]) - ids;
++                if (j == k || llama_vocab_is_eog(vocab, draft[i])) {
++                    return;
++                }
++                choices[i] = (int) j;
++                reach[i+1] = reach[i]*probability(scores(i, i ? choices[i-1] : 0), (int) j);
++            }
++
++            // Expected gain = sum of probabilities of reaching new nodes minus
++            // the corresponding sum for the dropped tail. Leave a small margin
++            // for the cost of tagging and removing the temporary KV sequence.
++            static const float min_gain = std::getenv("GLIMMER_BRANCH_MIN")
++                ? std::atof(std::getenv("GLIMMER_BRANCH_MIN")) : 0.035f;
++            float best = std::max(0.0f, min_gain);
++            for (int split = 0; split < n-1; ++split) {
++                const float * s = scores(split, split ? choices[split-1] : 0);
++                int second = choices[split] == 0 ? 1 : 0;
++                for (int j = 0; j < k; ++j) {
++                    if (j != choices[split] && s[j] > s[second]) {
++                        second = j;
++                    }
++                }
++                int pred = second;
++                float mass = reach[split]*probability(s, pred);
++                float gain = 0;
++                llama_token path[3];
++                for (int j = 0; j < 3 && split + j + 1 < n; ++j) {
++                    if (j > 0) {
++                        const float * next = scores(split+j, pred);
++                        pred = (int) (std::max_element(next, next+k) - next);
++                        mass *= probability(next, pred);
++                    }
++                    const float token = row(split+j)[pred];
++                    if (!(token >= 0 && token < n_vocab) || token != std::floor(token)) {
++                        break;
++                    }
++                    path[j] = (llama_token) token;
++                    if (llama_vocab_is_eog(vocab, path[j])) {
++                        break;
++                    }
++                    gain += mass - reach[n-j];
++                    if (gain > best) {
++                        best = gain;
++                        shared = split;
++                        main_n = n-1-j;
++                        std::copy(path, path+j+1, alt);
++                    }
++                }
++            }
++        }
++
++        void prepare(server_slot & slot, common_batch & rows, const llama_vocab * vocab, float temp, int tree_rows) {
++            if (!slot.task || slot.task->type != SERVER_TASK_TYPE_COMPLETION ||
++                    slot.state != SLOT_STATE_GENERATING || slot.id != 0 ||
++                    slot.task->params.sampling.temp != 0.0f || slot.task->params.sampling.backend_sampling ||
++                    slot.spec_is_replay || !slot.spec_draft_q.empty() || slot.spec_draft.size() != 7 ||
++                    slot.spec_i_batch.size() != 8 || !rows.has_token() || rows.has_embd()) {
++                return;
++            }
++            // Explicit tagging gets expensive on long histories. The read-only
++            // prefix view shares the existing rows without editing their tags.
++            static const int limit = std::getenv("GLIMMER_BRANCH_LIMIT") ?
++                std::atoi(std::getenv("GLIMMER_BRANCH_LIMIT")) : (glimmer_prefix_guard::enabled() ? 262144 : 16384);
++            if (rows.tokens.front().pos[0] >= limit) {
++                return;
++            }
++            for (int i = 0; i < 8; ++i) {
++                if (slot.spec_i_batch[i] != i || rows.tokens[i].seq_id != 0 ||
++                        (i && rows.tokens[i].id != slot.spec_draft[i-1])) {
++                    return;
++                }
++            }
++            const float * lattice = llama_get_embeddings_nextn(slot.ctx_dft);
++            if (!lattice) {
++                return;
++            }
++            if (tree_rows) {
++                tree.prepare(slot, rows, vocab, lattice, temp, tree_rows);
++                return;
++            }
++            plan(lattice, slot.spec_draft, vocab, temp);
++            if (main_n == 7) {
++                return;
++            }
++
++            // Coupled prefix, then disjoint continuation rows. The regular
++            // per-sequence causal and sliding masks isolate both continuations.
++            scratch = llama_get_memory(slot.ctx_tgt);
++            prefix.attach(scratch, rows.tokens.front().pos[0], 2);
++            for (int i = 0; i <= shared; ++i) {
++                rows.add_seq(i, 1);
++            }
++            for (int i = main_n+1; i < 8; ++i) {
++                auto & r = rows.tokens[i];
++                r.seq_id = 1;
++                r.id = alt[i-main_n-1];
++                r.pos[0] = rows.tokens[shared].pos[0] + (i-main_n);
++            }
++        }
++
++        void select(server_slot & slot, const common_batch & rows) {
++            // Comparing just the two raw target logits selects a candidate
++            // path cheaply. The normal sampler still verifies the entire path.
++            // Grammar, bias or a different target argmax can reject either.
++            const float * logits = llama_get_logits_ith(slot.ctx_tgt, shared);
++            const bool take_alt = logits && logits[alt[0]] > logits[slot.spec_draft[shared]];
++            const llama_pos fork_pos = rows.tokens[shared].pos[0] + 1;
++            if (take_alt) {
++                GGML_ASSERT(llama_memory_seq_rm(scratch, 0, fork_pos, -1));
++                llama_memory_seq_cp(scratch, 1, 0, fork_pos, -1);
++            }
++            GGML_ASSERT(llama_memory_seq_rm(scratch, 1, -1, -1));
++            scratch = nullptr;
++
++            // Keep the physical indices of the selected path. They select
++            // both the verifier logits and the target features for injection.
++            slot.prompt.tokens.keep_first(slot.prompt.tokens.size() - slot.spec_draft.size());
++            slot.spec_draft.clear();
++            slot.spec_i_batch.clear();
++            const int last = take_alt ? shared + 7 - main_n : main_n;
++            for (int i = 0; i <= last; ++i) {
++                const int src = take_alt && i > shared ? i + main_n - shared : i;
++                slot.spec_i_batch.push_back(src);
++                if (i) {
++                    slot.spec_draft.push_back(rows.tokens[src].id);
++                }
++            }
++            slot.prompt.tokens.insert(slot.spec_draft);
++            GGML_ASSERT(llama_memory_seq_pos_max(llama_get_memory(slot.ctx_tgt), 0) == rows.tokens[0].pos[0] + last);
++            if (std::getenv("GLIMMER_BRANCH_TRACE")) {
++                SLT_INF(slot, "branch shared=%d primary=%d alternative=%d routed=%s\n",
++                        shared, main_n, 7-main_n, take_alt ? "alternative" : "primary");
++            }
++        }
++
++        // DFlash2's device-row injection, matching common_speculative_impl_draft_dflash::process
++        // for one short text-only block. Its rows need not be physically contiguous.
++        // The DFlash2 head uses no additional per-step context state beyond its KV.
++        static bool inject(const server_slot & slot, const common_batch & rows) {
++            common_batch input(slot.ctx_dft);
++            for (int32_t row : slot.spec_i_batch) {
++                const llama_pos p = rows.tokens[row].pos[0];
++                const llama_pos pos[] = { p, p, p, 0 };
++                input.add_embd_row(row, pos, slot.id, false);
++            }
++            return llama_process(slot.ctx_dft, LLAMA_PROCESS_TYPE_DECODE, input.get()) == 0;
++        }
++    };
++
+     // returns true = success ; false = retry with smaller batch size
+     // throw std::runtime_error on fatal error
+     bool decode(int32_t & n_batch, int32_t off) {
+@@ -5088,6 +5662,16 @@
+         bool has_output = false;
+         for (int i = off; i < off + batch.view.size(); ++i) {
+             has_output |= batch.tokens[i].output;
++        }
++
++        const int logical_rows = batch.view.size();
++        glimmer_branch branch;
++        // A prompt-copy proposal must not read the assistant's stale lattice,
++        // even if its length coincides with the seven-token neural draft.
++        if (glimmer_branch_temp > 0.0f && off == 0 && slots.size() == 1 &&
++                batch.size() == 8 && batch.view.size() == 8 &&
++                common_speculative_last_type(spec.get(), 0) == COMMON_SPECULATIVE_TYPE_DRAFT_DFLASH2) {
++            branch.prepare(slots.front(), batch.view, vocab, glimmer_branch_temp, glimmer_tree_rows);
+         }
+ 
+         // yield to the queue, so we can still handle metrics tasks while decoding
+@@ -5100,6 +5684,24 @@
+             }
+         });
+ 
++        // No alias is retained while sampling, promoting a winning branch,
++        // performing retries or handling any other request.
++        branch.prefix.release();
++        branch.tree.prefix.release();
++
++        // Result 1 means no KV slot and the decoder restored the previous
++        // state. Drop all temporary tags and retry the original intact chain
++        // before the server considers splitting this speculative batch.
++        if (ret == 1 && branch.tree.scratch) {
++            branch.tree.clear_tags();
++            batch.render(off, logical_rows);
++            queue_tasks.yield_to_queue([&]() {
++                ret = llama_process(ctx_tgt, LLAMA_PROCESS_TYPE_DECODE, batch.view.get());
++                if (ret == 0 && has_output) {
++                    llama_synchronize(ctx_tgt);
++                }
++            });
++        }
+         if (ret != 0) {
+             // a failing batch is retried in halves, so with a single token the one at `off` is the one that cannot
+             // get a cell and no smaller batch can fit: make room by pausing a request.
+@@ -5162,7 +5764,15 @@
+             return false; // retry with the updated n_batch
+         } else {
+             // success, apply batch metrics
+-            metrics_post_decode(off, batch.view.size(), has_output);
++            // This function indexes batch.tokens, which has only the logical rows.
++            metrics_post_decode(off, logical_rows, has_output);
++        }
++
++        const bool tree_active = branch.tree.scratch != nullptr;
++        if (tree_active) {
++            branch.tree.select(slots.front(), batch.view);
++        } else if (branch.scratch) {
++            branch.select(slots.front(), batch.view);
+         }
+ 
+         // TODO: avoid restoring the draft context and re-evaluating the drafted tokens when not needed [TAG_SPEC_AVOID_DRAFT_REEVAL]
+@@ -5171,7 +5781,9 @@
+         if (spec) {
+             bool ok = true;
+             queue_tasks.yield_to_queue([&]() {
+-                ok = common_speculative_process(spec.get(), batch.view);
++                ok = (tree_active || branch.main_n < 7)
++                    ? glimmer_branch::inject(slots.front(), batch.view)
++                    : common_speculative_process(spec.get(), batch.view);
+             });
+ 
+             if (!ok) {
+diff --git a/tools/server/server-slot-sched.cpp b/tools/server/server-slot-sched.cpp
+--- a/tools/server/server-slot-sched.cpp
++++ b/tools/server/server-slot-sched.cpp
+@@ -8,6 +8,7 @@
+ 
+ #include <algorithm>
+ #include <cstdint>
++#include <cstdlib>
+ #include <cstring>
+ #include <fstream>
+ #include <iterator>
+@@ -29,7 +30,12 @@
+     // a state or a checkpoint is useful when its pos_min is below this threshold
+     const auto pos_min_thold = std::max(0, n_swa > 0 ? pos_eval - n_swa + 2 : pos_eval);
+ 
+-    if (pos_min < pos_min_thold) {
++    // With a short prompt the exclusive threshold above saturates at zero.
++    // If the cache actually starts at row zero, all required SWA rows exist.
++    // Ignore tiny coincidences such as two unrelated chat headers.
++    static const bool glimmer_reuse = std::getenv("GLIMMER_SWA_REUSE") != nullptr;
++    if (pos_min < pos_min_thold || (glimmer_reuse && n_swa > 0 &&
++            pos_eval >= 0 && pos_min == 0 && n_prefix >= 64)) {
+         return res;
+     }
+ 
+diff --git a/src/llama-kv-cache.cpp b/src/llama-kv-cache.cpp
+--- a/src/llama-kv-cache.cpp
++++ b/src/llama-kv-cache.cpp
+@@ -656,7 +656,10 @@
+             p1 = std::numeric_limits<llama_pos>::max();
+         }
+ 
+-        for (uint32_t i = 0; i < cells.size(); ++i) {
++        // A verification branch is often short inside a large allocation.
++        // Tagging the destination never makes an empty cell occupied.
++        const uint32_t used_end = cells.used_max_p1();
++        for (uint32_t i = 0; i < used_end; ++i) {
+             if (!cells.pos_in(i, p0, p1)) {
+                 continue;
+             }
+@@ -1546,7 +1549,14 @@
+         // a cell shared by several sequences of the slice is counted once per sequence, an upper bound is enough
+         uint32_t n = 0;
+         for (const llama_seq_id seq_id : slices[s].seq_ids) {
+-            n += slices[s].p_min < 0 ? cells.seq_n_cells(seq_id) : cells.seq_n_cells(seq_id, slices[s].p_min);
++            llama_pos begin = slices[s].p_min;
++            if (glimmer_prefix.tagged_control && seq_id > 0 && seq_id < glimmer_prefix.leaves) {
++                // The audit tags duplicate sequence-zero rows. Count them
++                // only once when sizing this one shared-root union.
++                GGML_ASSERT(n_slices == 1 && ubatch.n_seq_id[0] == glimmer_prefix.leaves);
++                begin = std::max(begin, glimmer_prefix.end);
++            }
++            n += begin < 0 ? cells.seq_n_cells(seq_id) : cells.seq_n_cells(seq_id, begin);
+         }
+ 
+         n_max = std::max(n_max, std::min(n, cells.used_max_p1()));
+@@ -1828,6 +1838,7 @@
+ }
+ 
+ struct args_set_input_attn_mask {
++    llama_kv_cache::glimmer_prefix_view prefix;
+     const llama_hparams & hparams;
+     const llama_ubatch  * ubatch;
+ 
+@@ -1959,7 +1970,12 @@
+                 }
+ 
+                 // mask the token if not the same sequence
+-                if (!cells.seq_has(j, seq_id)) {
++                // A verifier has one root tagged with all of its leaves.
++                // The row list includes sequence zero. Older rows may use
++                // that tag, while new rows must match their own path.
++                if (!cells.seq_has(j, seq_id) &&
++                        !(!args.prefix.tagged_control && seq_id > 0 && seq_id < args.prefix.leaves &&
++                          cells.pos_get(j) < args.prefix.end && cells.seq_has(j, 0))) {
+                     goto skip;
+                 }
+ 
+@@ -2102,6 +2118,7 @@
+         //const int64_t t_start = ggml_time_us();
+ 
+         const args_set_input_attn_mask args = {
++            /*.prefix           =*/ glimmer_prefix,
+             /*.hparams          =*/ hparams,
+             /*.ubatch           =*/ ubatch,
+             /*.v_cells          =*/ v_cells,
+diff --git a/src/llama-kv-cache-iswa.cpp b/src/llama-kv-cache-iswa.cpp
+--- a/src/llama-kv-cache-iswa.cpp
++++ b/src/llama-kv-cache-iswa.cpp
+@@ -1,4 +1,5 @@
+ #include "llama-kv-cache-iswa.h"
++#include "llama-glimmer.h"
+ 
+ #include "llama-impl.h"
+ #include "llama-batch.h"
+@@ -6,6 +7,7 @@
+ 
+ #include <algorithm>
+ #include <cassert>
++#include <cstdlib>
+ 
+ //
+ // llama_kv_cache_iswa
+@@ -72,6 +74,18 @@
+     //       https://github.com/ggml-org/llama.cpp/issues/17037
+     uint32_t size_swa = GGML_PAD(std::min(size_base, hparams.n_swa*(unified ? n_seq_max : 1) + n_ubatch), 256);
+ 
++    // Reserve a modest rewind margin for both Glimmer and its assistant.
++    // The model's logical 2048-token attention mask is unchanged.
++    if (!swa_full && hparams.n_swa == 2048 && (hparams.n_layer() == 52 || hparams.n_layer() == 5)) {
++        if (const char * keep = std::getenv("GLIMMER_SWA_KEEP")) {
++            const long extra = std::strtol(keep, nullptr, 10);
++            if (extra > 0 && extra <= 32768) {
++                const uint32_t want = GGML_PAD(hparams.n_swa + n_ubatch + uint32_t(extra), 256);
++                size_swa = std::min(size_base, std::max(size_swa, want));
++            }
++        }
++    }
++
+     // when using full-size SWA cache, we set the SWA cache size to be equal to the base cache size
+     if (swa_full) {
+         LLAMA_LOG_WARN("%s: using full-size SWA cache (ref: %s)\n",
+@@ -139,12 +153,46 @@
+     kv_swa ->seq_div(seq_id, p0, p1, d);
+ }
+ 
++bool llama_glimmer_prefix(llama_memory_t mem, llama_pos end, int leaves) {
++    auto * cache = dynamic_cast<llama_kv_cache_iswa *>(mem);
++    if (!cache) return false;
++    auto * base = cache->get_base();
++    auto * swa  = cache->get_swa();
++    if (leaves) {
++        if (end <= 0 || leaves < 2 || leaves > 4 ||
++                base->get_n_seq_max() < uint32_t(leaves) || swa->get_n_seq_max() < uint32_t(leaves) ||
++                base->get_n_stream() != 1 || swa->get_n_stream() != 1 ||
++                base->glimmer_prefix.leaves || swa->glimmer_prefix.leaves ||
++                base->seq_pos_max(0) != end-1 || swa->seq_pos_max(0) != end-1) {
++            return false;
++        }
++        for (int s = 1; s < leaves; ++s) {
++            if (base->seq_pos_max(s) != -1 || swa->seq_pos_max(s) != -1) return false;
++        }
++    }
++    // A diagnostic control can physically attach every tag while keeping
++    // exactly the same number of padded KV rows as the prefix view. It uses
++    // the original tag tests for visibility and the real positions below.
++    static const bool audit = std::getenv("GLIMMER_BRANCH_AUDIT") != nullptr;
++    if (audit && leaves) {
++        for (int s = 1; s < leaves; ++s) cache->seq_cp(0, s, -1, -1);
++    }
++    base->glimmer_prefix = swa->glimmer_prefix = {end, leaves, audit && leaves > 0};
++    return true;
++}
++
+ llama_pos llama_kv_cache_iswa::seq_pos_min(llama_seq_id seq_id) const {
+     // the base cache is a superset of the SWA cache, so we can just check the SWA cache
++    if (!kv_swa->glimmer_prefix.tagged_control && seq_id > 0 && seq_id < kv_swa->glimmer_prefix.leaves) {
++        return kv_swa->seq_pos_min(0);
++    }
+     return kv_swa->seq_pos_min(seq_id);
+ }
+ 
+ llama_pos llama_kv_cache_iswa::seq_pos_max(llama_seq_id seq_id) const {
++    if (!kv_swa->glimmer_prefix.tagged_control && seq_id > 0 && seq_id < kv_swa->glimmer_prefix.leaves) {
++        return std::max(kv_swa->glimmer_prefix.end-1, kv_swa->seq_pos_max(seq_id));
++    }
+     return kv_swa->seq_pos_max(seq_id);
+ }
+ 
+diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
+--- a/src/llama-graph.cpp
++++ b/src/llama-graph.cpp
+@@ -19,6 +19,7 @@
+ 
+ #include <cassert>
+ #include <cmath>
++#include <cstdlib>
+ #include <algorithm>
+ #include <array>
+ #include <cstring>
+@@ -69,12 +70,25 @@
+     return res;
+ }
+ 
++// For one active Glimmer history, long full-attention lists are effectively
++// dense. Keep the gathered layout for small windows and sparse row sets.
++// The same choice is mandatory for graph reuse and graph construction.
++static uint32_t glimmer_mask_rows(const llama_kv_cache_context * mctx, const llama_cparams & cparams) {
++    if (!cparams.fused_kv_rows || !cparams.kv_unified) return 0;
++    const uint32_t rows = mctx->get_n_kv_rows();
++    static const bool dense = std::getenv("GLIMMER_DENSE_FULL") != nullptr;
++    if (dense && rows >= 8192 && uint64_t(rows)*4 >= uint64_t(mctx->get_n_kv())*3) {
++        return 0;
++    }
++    return rows;
++}
++
+ static bool can_reuse_attn_mask(
+         const llm_attn_mask & attn_mask,
+         const llama_kv_cache_context * mctx,
+         const llama_ubatch & ubatch,
+         const llama_cparams & cparams) {
+-    const uint32_t n_kv_rows = cparams.fused_kv_rows && cparams.kv_unified ? mctx->get_n_kv_rows() : 0;
++    const uint32_t n_kv_rows = glimmer_mask_rows(mctx, cparams);
+     const uint32_t n_slices  = llama_kv_cache::get_n_kv_slices(ubatch);
+     const auto     n_tokens  = ubatch.n_tokens;
+ 
+@@ -111,7 +125,7 @@
+ 
+     attn_mask.n_kv = mctx->get_n_kv();
+ 
+-    const uint32_t n_kv_rows = cparams.fused_kv_rows && cparams.kv_unified ? mctx->get_n_kv_rows() : 0;
++    const uint32_t n_kv_rows = glimmer_mask_rows(mctx, cparams);
+ 
+     if (n_kv_rows == 0) {
+         attn_mask.rows = nullptr;
+diff --git a/src/llama-kv-cache.h b/src/llama-kv-cache.h
+--- a/src/llama-kv-cache.h
++++ b/src/llama-kv-cache.h
+@@ -174,6 +174,14 @@
+     uint32_t get_n_seq_max() const;
+     uint32_t get_n_stream() const;
+ 
++    // Temporary read access to a verifier's common prefix. Only the owning
++    // cache is affected, never another slot, model or worker thread.
++    struct glimmer_prefix_view {
++        llama_pos end = 0;
++        int leaves = 0;
++        bool tagged_control = false;
++    } glimmer_prefix;
++
+     bool get_has_shift() const;
+ 
+     ggml_type type_k() const;
+diff --git a/include/llama-glimmer.h b/include/llama-glimmer.h
+new file mode 100644
+--- /dev/null
++++ b/include/llama-glimmer.h
+@@ -0,0 +1,7 @@
++#pragma once
++#include "llama.h"
++
++// Internal to this tuned build. Attach a read-only prefix of sequence zero
++// to empty verification branches for the duration of a single target decode.
++// No KV storage or tags are copied. Passing zero leaves ends the operation.
++extern "C" LLAMA_API bool llama_glimmer_prefix(llama_memory_t mem, llama_pos end, int leaves);
